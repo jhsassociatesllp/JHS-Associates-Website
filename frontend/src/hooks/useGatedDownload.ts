@@ -20,31 +20,46 @@ export function useGatedDownload() {
       return
     }
 
-    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } })
-
-    if (res.status === 401 || res.status === 403) {
-      openAuthModal('download this document')
-      throw new Error('Please sign in to download this document.')
-    }
-    if (!res.ok) {
-      throw new Error('Could not open this document right now. Please try again.')
-    }
-
-    const blob = await res.blob()
-    const blobUrl = URL.createObjectURL(blob)
-
-    if (mode === 'download') {
-      const link = document.createElement('a')
-      link.href = blobUrl
-      link.download = filename
-      document.body.appendChild(link)
-      link.click()
-      link.remove()
-    } else {
-      window.open(blobUrl, '_blank', 'noopener,noreferrer')
+    // The new tab has to be opened now, while this is still the visitor's click:
+    // browsers block a tab that is opened only after the file has downloaded.
+    const tab = mode === 'view' ? window.open('', '_blank') : null
+    if (tab) {
+      tab.opener = null
+      tab.document.title = filename
+      tab.document.body.textContent = 'Opening document…'
     }
 
-    window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000)
+    try {
+      const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } })
+
+      if (res.status === 401 || res.status === 403) {
+        openAuthModal('download this document')
+        throw new Error('Please sign in to download this document.')
+      }
+      if (!res.ok) {
+        throw new Error('Could not open this document right now. Please try again.')
+      }
+
+      const blob = await res.blob()
+      const blobUrl = URL.createObjectURL(blob)
+
+      if (tab) {
+        if (!tab.closed) tab.location.replace(blobUrl)
+      } else {
+        // "download", or the browser allowed no new tab at all: save the file instead
+        const link = document.createElement('a')
+        link.href = blobUrl
+        link.download = filename
+        document.body.appendChild(link)
+        link.click()
+        link.remove()
+      }
+
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000)
+    } catch (err) {
+      tab?.close()
+      throw err
+    }
   }, [user, token, openAuthModal])
 
   return { openFile, isSignedIn: !!user }

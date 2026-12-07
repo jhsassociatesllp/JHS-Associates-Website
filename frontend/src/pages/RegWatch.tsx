@@ -109,7 +109,7 @@ export default function RegWatch() {
                     </div>
                     <div className="rw-card__hover-actions">
                       <button type="button" className="rw-card__view-btn" onClick={() => handleOpen(item, 'view')}>
-                        Read update <ArrowRight size={16} />
+                        Read <ArrowRight size={16} />
                       </button>
                       <button
                         type="button"

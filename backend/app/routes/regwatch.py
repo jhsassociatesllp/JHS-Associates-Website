@@ -3,7 +3,7 @@ from io import BytesIO
 from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response, StreamingResponse
 
 from app.auth.deps import get_current_user, require_roles
 from app.controllers import activity as activity_ctrl
@@ -60,9 +60,9 @@ async def get_pdf(pdf_id: str, user: dict = Depends(get_current_user)):
         await activity_ctrl.log_download(user, "reg_watch", pdf_id, item.get("title") or filename)
     except Exception:
         pass
-    return StreamingResponse(BytesIO(content), media_type="application/pdf",
-                             headers={"Content-Disposition": content_disposition(filename),
-                                      "Cache-Control": "private, max-age=3600"})
+    return Response(content=content, media_type="application/pdf",
+                    headers={"Content-Disposition": content_disposition(filename),
+                             "Cache-Control": "private, max-age=3600"})
 
 
 # ── admin (Admin / Super Admin only) ─────────────────────────────────────────
@@ -82,9 +82,9 @@ async def admin_pdf(item_id: str, admin: AdminInDB = Depends(admin_access)):
         content, filename, _ = await ctrl.read_file(item["pdf_id"])
     except ctrl.RegWatchError as exc:
         _fail(exc)
-    return StreamingResponse(BytesIO(content), media_type="application/pdf",
-                             headers={"Content-Disposition": content_disposition(filename),
-                                      "Cache-Control": "no-store"})
+    return Response(content=content, media_type="application/pdf",
+                    headers={"Content-Disposition": content_disposition(filename),
+                             "Cache-Control": "no-store"})
 
 
 @router.post("/admin", status_code=status.HTTP_201_CREATED)

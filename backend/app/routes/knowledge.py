@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File,
 from app.controllers import notify as notify_ctrl
 from app.auth.deps import require_roles
 from app.schemas.admin import AdminInDB, AdminRole
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response, StreamingResponse
 from app.auth.deps import get_current_user
 from app.controllers import activity as activity_ctrl
 from app.schemas.knowledge import KnowledgeCreate, KnowledgeUpdate, KnowledgeResponse
@@ -83,8 +83,8 @@ async def get_pdf(pdf_id: str, user: dict = Depends(get_current_user)):
         content, filename, _ = await knowledge_ctrl.get_file_from_gridfs(pdf_id)
         title = await knowledge_ctrl.get_title_by_pdf_id(pdf_id)
         await activity_ctrl.log_download(user, "knowledge", pdf_id, title or filename)
-        return StreamingResponse(
-            BytesIO(content),
+        return Response(
+            content=content,
             media_type="application/pdf",
             headers={"Content-Disposition": content_disposition(filename),
                      "Cache-Control": "public, max-age=86400"}

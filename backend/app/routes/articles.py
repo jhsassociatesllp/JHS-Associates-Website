@@ -1,7 +1,7 @@
 import logging
 from fastapi import APIRouter, HTTPException, status, UploadFile, File, Form, Depends
 from app.controllers import notify as notify_ctrl
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response, StreamingResponse
 from app.schemas.article import ArticleCreate, ArticleUpdate, ArticleResponse
 from app.controllers import article as article_ctrl
 from app.controllers import activity as activity_ctrl
@@ -89,8 +89,8 @@ async def get_pdf(pdf_id: str, user: dict = Depends(get_current_user)):
         content, filename, _ = await article_ctrl.get_file_from_gridfs(pdf_id)
         title = await article_ctrl.get_title_by_pdf_id(pdf_id)
         await activity_ctrl.log_download(user, "article", pdf_id, title or filename)
-        return StreamingResponse(
-            BytesIO(content),
+        return Response(
+            content=content,
             media_type="application/pdf",
             headers={"Content-Disposition": content_disposition(filename),
                      "Cache-Control": "public, max-age=86400"}

@@ -24,6 +24,9 @@ import CookieConsent from './components/common/CookieConsent'
 
 const SOP_URL = 'https://mediumslateblue-louse-618680.hostingersite.com/samplesopdel/'
 
+// The chat assistant icon is hidden for now. Change to true to show it again.
+const SHOW_CHATBOT: boolean = false
+
 // Shows the SOP page full-screen while the address bar stays on /SOP
 function SopPage() {
   return (
@@ -337,7 +340,7 @@ export default function App() {
       </Suspense>
       <Footer />
       <QuickActionsFab />
-      <ChatBot />
+      {SHOW_CHATBOT && <ChatBot />}
     </SiteAuthProvider>
   )
 }

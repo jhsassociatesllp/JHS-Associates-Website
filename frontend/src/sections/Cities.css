@@ -267,3 +267,33 @@
     height: 320px;
   }
 }
+
+/* With 7 cards the last row is not full, so keep it in the middle. */
+.cities__grid.cities__grid--centered {
+  --cols: 4;
+  --space: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space);
+}
+
+.cities__grid--centered > .cities__card {
+  width: calc((100% - (var(--cols) - 1) * var(--space)) / var(--cols));
+}
+
+@media (max-width: 1199px) {
+  .cities__grid.cities__grid--centered { --cols: 3; }
+}
+
+@media (max-width: 768px) {
+  .cities__grid.cities__grid--centered { --cols: 2; }
+}
+
+@media (max-width: 767px) {
+  .cities__grid.cities__grid--centered { --space: 20px; }
+}
+
+@media (max-width: 500px) {
+  .cities__grid.cities__grid--centered { --cols: 1; }
+}

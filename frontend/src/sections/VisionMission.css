@@ -1,560 +1,679 @@
 /* =============================================
-   Our Vision & Mission Section
+   Our Vision & Mission, values and Gold Standards
    ============================================= */
 
 .vision-mission {
+  --vm-red: #d62049;
+  --vm-navy: #1e3a5f;
+  --vm-gold: #f2b01e;
+  --vm-ink: #172033;
+  --vm-muted: #4d586b;
+  --vm-line: #e4e8ef;
+
   position: relative;
-  background-color: #ffffff;
-  padding: 60px 48px 20px;
-  font-family: var(--font-body, "DM Sans", "Helvetica Neue", sans-serif);
+  padding: 88px 48px 96px;
   overflow: hidden;
+  font-family: var(--font-body, "DM Sans", "Helvetica Neue", sans-serif);
+  color: var(--vm-ink);
+  /* a faint dotted ground, fading out before the next block */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 0, #ffffff 520px),
+    radial-gradient(rgba(30, 58, 95, 0.13) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    #ffffff;
 }
 
-.vision-mission__container {
-  display: flex;
+.vision-mission ol,
+.vision-mission ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ───────── Vision & Mission ───────── */
+
+.vision-mission__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 96px);
   align-items: center;
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
-  gap: 80px;
 }
 
-/* ─────────────────────────────────────────────
-   LEFT SIDE (GRAPHIC)
-   ───────────────────────────────────────────── */
-
-.vision-mission__left {
-  flex: 0 0 45%;
+/* the picture sits in an arch, with a red outline stepped out behind it */
+.vision-mission__figure {
   position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-self: center;
+  width: min(100%, 420px);
+  margin: 0;
+  aspect-ratio: 5 / 5.2;
 }
 
-.vision-mission__graphic {
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-  aspect-ratio: 1 / 1;
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-start;
-}
-
-/* Outer thick maroon ring */
-.vision-mission__ring {
-  position: relative;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  background: #D62049;
-  /* Deep maroon */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 2;
-  box-shadow: 0 20px 40px rgba(176, 30, 46, 0.15);
-}
-
-/* White border spacing inside the ring */
-.vision-mission__ring::before {
+.vision-mission__figure::before,
+.vision-mission__figure::after {
   content: "";
   position: absolute;
-  width: 340px;
-  height: 340px;
-  border-radius: 50%;
-  background: transparent;
-  border: 15px solid #ffffff;
-  z-index: 3;
+  border-radius: 999px 999px 18px 18px;
 }
 
-/* The actual image container inside the ring */
-.vision-mission__image-wrapper {
-  position: absolute;
-  width: 310px;
-  height: 310px;
-  top: 45px;
-  left: 45px;
+.vision-mission__figure::before {
+  inset: 0;
+  translate: -22px 22px;
+  border: 2px solid var(--vm-red);
+}
+
+.vision-mission__figure::after {
+  right: -14px;
+  bottom: -14px;
+  width: 74px;
+  height: 74px;
   border-radius: 50%;
-  overflow: hidden;
-  z-index: 4;
+  background: var(--vm-gold);
+  z-index: 2;
 }
 
 .vision-mission__image {
+  position: relative;
+  z-index: 1;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* transition: transform 0.8s ease; */
-}
-
-/* .vision-mission__graphic:hover .vision-mission__image {
-  transform: scale(1.05);
-} */
-
-/* Big off-white decorative circle overlapping the bottom-right */
-.vision-mission__deco-circle {
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  background: #f4f6f8;
-  border-radius: 50%;
-  bottom: -60px;
-  right: -20px;
-  z-index: 1;
-}
-
-/* ─────────────────────────────────────────────
-   RIGHT SIDE (CONTENT)
-   ───────────────────────────────────────────── */
-
-.vision-mission__right {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+  border-radius: 999px 999px 18px 18px;
+  background: #0b5183; /* the picture's own blue, so the arch is never empty */
+  box-shadow: 0 30px 50px -24px rgba(30, 58, 95, 0.5);
 }
 
 .vision-mission__title {
+  margin: 0 0 36px;
   font-family: var(--font-display, "Arial Black", sans-serif);
-  font-size: clamp(36px, 4vw, 56px);
-  line-height: 1.1;
+  font-size: clamp(36px, 4.4vw, 60px);
   font-weight: 900;
-  margin: 0 0 40px 0;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
-  color: #D62049;
+  color: var(--vm-red);
 }
 
-.vision-mission__title-amp {
-  font-size: 0.9em;
+.vision-mission__statement {
+  position: relative;
+  padding: 0 0 0 28px;
+  border-left: 3px solid var(--vm-red);
 }
 
-/* Two columns layout */
-.vision-mission__row {
-  display: flex;
-  gap: 40px;
-  margin-bottom: 60px;
-  border-bottom: 1px solid #e0e5ea;
-  padding-bottom: 40px;
+.vision-mission__statement + .vision-mission__statement {
+  margin-top: 30px;
 }
 
-.vision-mission__col {
-  flex: 1;
+.vision-mission__statement--mission {
+  border-left-color: var(--vm-navy);
 }
 
-.vision-mission__icon {
-  margin-bottom: 16px;
-  color: #D62049;
+/* a ring where each rule begins */
+.vision-mission__statement::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: -8px;
+  width: 13px;
+  height: 13px;
+  border: 3px solid var(--vm-red);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.vision-mission__statement--mission::before {
+  border-color: var(--vm-navy);
 }
 
 .vision-mission__subtitle {
-  font-size: 22px;
+  margin: 0 0 8px;
+  font-size: 18px;
   font-weight: 700;
-  color: #1a1a1a;
-  margin: 0 0 12px 0;
+  color: var(--vm-red);
+}
+
+.vision-mission__statement--mission .vision-mission__subtitle {
+  color: var(--vm-navy);
 }
 
 .vision-mission__text {
-  font-size: 15px;
-  line-height: 1.6;
-  color: #4a4a4a;
+  max-width: 34ch;
   margin: 0;
+  font-size: clamp(19px, 1.8vw, 25px);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
-/* ─────────────────────────────────────────────
-   VALUES GRAPHIC
-   ───────────────────────────────────────────── */
+/* ───────── Flow: mission to vision ───────── */
+
+.vision-mission__flow {
+  position: relative;
+  max-width: 1200px;
+  margin: 112px auto 0;
+}
+
+.vision-mission__flow-line {
+  position: absolute;
+  top: 27px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--vm-navy), var(--vm-red));
+}
+
+.vision-mission__steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.vision-mission__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 14px;
+  text-align: center;
+}
+
+.vision-mission__node {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  border: 3px solid var(--vm-navy);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--vm-navy);
+  box-shadow: 0 0 0 8px #fff;
+}
+
+.vision-mission__step strong {
+  max-width: 20ch;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.vision-mission__step em {
+  margin-top: 8px;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--vm-red);
+}
+
+.vision-mission__step--goal .vision-mission__node {
+  border-color: var(--vm-red);
+  background: var(--vm-red);
+  color: #fff;
+  font-size: 22px;
+  box-shadow: 0 0 0 8px #fff, 0 0 0 10px rgba(214, 32, 73, 0.35);
+}
+
+/* the three means branch off under the third step */
+.vision-mission__means {
+  position: relative;
+  margin-top: 16px !important;
+  padding-top: 22px !important;
+}
+
+.vision-mission__means::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 16px;
+  border-left: 2px dashed #b9c3d3;
+}
+
+.vision-mission__means li {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--vm-muted);
+}
+
+.vision-mission__means li + li {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--vm-line);
+}
+
+/* ───────── Values wheel ───────── */
 
 .vision-mission__values {
-  position: relative;
-  width: 100%;
-  height: 220px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 20px;
-   margin-bottom: 0;
-}
-
-.vision-mission__orbit {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-}
-
-.vision-mission__values-center {
-  position: relative;
-  width: 120px;
-  height: 120px;
-  background: #1e3a5f;
-  /* Dark Navy */
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: #fff;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.2;
-  z-index: 2;
-  box-shadow: 0 10px 20px rgba(30, 58, 95, 0.2);
-}
-
-.value-node {
-  position: absolute;
-  font-size: 13px;
-  font-weight: 600;
-  color: #4a4a4a;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 8px;
-  z-index: 3;
+  max-width: 900px;
+  margin: 96px auto 0;
 }
 
-.value-node .dot {
-  width: 8px;
-  height: 8px;
-  background: #5ab1e4;
-  /* Light Blue dots */
+.vision-mission__wheel {
+  position: relative;
+  width: clamp(130px, 30vw, 320px);
+  aspect-ratio: 1;
+}
+
+.vision-mission__wheel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.vision-mission__wheel-orbit {
+  fill: none;
+  stroke: #c9d2e0;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 6;
+  transform-origin: 120px 120px;
+  animation: vm-turn 90s linear infinite;
+}
+
+@keyframes vm-turn {
+  to { transform: rotate(360deg); }
+}
+
+.vision-mission__slice {
+  fill: none;
+  stroke-width: 34;
+  cursor: pointer;
+  transition: stroke-width 0.25s ease, opacity 0.25s ease;
+}
+
+.vision-mission__slice--navy { stroke: var(--vm-navy); }
+.vision-mission__slice--red { stroke: var(--vm-red); }
+
+.vision-mission__slice.is-active {
+  stroke-width: 46;
+}
+
+.vision-mission__hub {
+  position: absolute;
+  inset: 24%;
+  display: grid;
+  place-content: center;
+  margin: 0;
   border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 14px 30px -12px rgba(30, 58, 95, 0.4);
+  font-size: clamp(15px, 2vw, 24px);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--vm-navy);
 }
 
-/* Absolute positions orbiting around the center */
-.node-1 {
-  top: 10%;
-  left: 10%;
+.vision-mission__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(24px, 6vw, 74px);
 }
 
-.node-2 {
-  top: 10%;
-  right: 10%;
+.vision-mission__side--left { align-items: flex-end; }
+.vision-mission__side--right { align-items: flex-start; }
+
+/* the middle label on each side steps outwards, following the curve of the wheel */
+.vision-mission__side--left li:nth-child(2) { margin-right: clamp(0px, 2vw, 28px); }
+.vision-mission__side--right li:nth-child(2) { margin-left: clamp(0px, 2vw, 28px); }
+
+.vision-mission__value {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--vm-muted);
+  cursor: default;
+  transition: color 0.25s ease;
+}
+
+.vision-mission__value::after {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: #c9d2e0;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.vision-mission__side--right .vision-mission__value {
   flex-direction: row-reverse;
 }
 
-.node-3 {
-  top: 45%;
-  right: 5%;
-  flex-direction: row-reverse;
+.vision-mission__value.is-active,
+.vision-mission__value:hover {
+  color: var(--vm-red);
 }
 
-.node-4 {
-  bottom: 10%;
-  right: 15%;
-  flex-direction: row-reverse;
+.vision-mission__value.is-active::after,
+.vision-mission__value:hover::after {
+  width: 52px;
+  background: var(--vm-red);
 }
 
-.node-5 {
-  bottom: 10%;
-  left: 15%;
+.vision-mission__value:focus-visible {
+  outline: 2px solid var(--vm-red);
+  outline-offset: 4px;
 }
 
-.node-6 {
-  top: 45%;
-  left: 5%;
-}
-
-/* ─────────────────────────────────────────────
-   JHS GOLD STANDARD SECTION
-   ───────────────────────────────────────────── */
+/* ───────── JHS Gold Standards ───────── */
 
 .gold-standard {
-  background: #ffffff;
-  padding: 40px 48px 80px;
-  margin-top: 0;
-  border-top: 1px solid #e5e7eb;
-}
-
-.gold-standard__container {
-  max-width: 1400px;
-  margin: 0 auto;
+  max-width: 1240px;
+  margin: 104px auto 0;
+  padding-top: 72px;
+  border-top: 1px solid var(--vm-line);
 }
 
 .gold-standard__header {
+  margin-bottom: 56px;
   text-align: center;
-  margin-bottom: 60px;
 }
 
 .gold-standard__title {
+  margin: 0;
   font-family: var(--font-display, "Arial Black", sans-serif);
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(30px, 4vw, 48px);
   font-weight: 900;
   line-height: 1.2;
-  margin: 0;
-  text-transform: uppercase;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
-.gold-standard__title-jhs {
-  color: #1e3a5f;
-}
+.gold-standard__title-jhs { color: var(--vm-navy); }
+.gold-standard__title-gold { color: var(--vm-gold); }
+.gold-standard__title-standard { color: var(--vm-red); }
 
-.gold-standard__title-gold {
-  color: #fbbf24;
-  /* color: #D62049; */
-  text-shadow: 2px 2px 4px rgba(251, 191, 36, 0.2);
-}
-
-.gold-standard__title-standard {
-  color: #D62049;
-}
-
-.gold-standard__badges {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 0;
-  flex-wrap: wrap;
-  max-width: 1200px;
-  margin: 0 auto;
+.gold-standard__track {
   position: relative;
 }
 
-.gold-standard__badge {
+/* one gold thread runs through all five seals */
+.gold-standard__thread {
+  position: absolute;
+  top: 75px;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background: var(--vm-gold);
+}
+
+.gold-standard__stages {
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.gold-standard__stage {
   display: flex;
   flex-direction: column;
   align-items: center;
-  flex: 0 0 auto;
-  width: 200px;
-  margin: 0 -15px;
-  z-index: 1;
-  transition: transform 0.3s ease, z-index 0s 0.15s;
+  padding: 0 16px;
 }
 
-.gold-standard__badge:hover {
-  transform: translateY(-8px);
-  z-index: 10;
-  transition: transform 0.3s ease, z-index 0s 0s;
+.gold-standard__stage + .gold-standard__stage {
+  /* hairline between neighbours, below the thread */
+  background: linear-gradient(var(--vm-line), var(--vm-line)) left bottom / 1px calc(100% - 176px) no-repeat;
 }
 
-.gold-standard__circle {
-  width: 140px;
-  height: 140px;
+.gold-standard__seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  padding: 18px;
   border-radius: 50%;
-  border: 4px dashed;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: #fff;
+  box-shadow: 0 0 0 8px #fff;
   text-align: center;
-  font-size: 15px;
+}
+
+.gold-standard__seal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px dashed var(--vm-navy);
+  border-radius: 50%;
+  transition: rotate 0.8s ease, border-color 0.3s ease;
+}
+
+.gold-standard__stage:nth-child(even) .gold-standard__seal::before {
+  border-color: var(--vm-red);
+}
+
+.gold-standard__stage:hover .gold-standard__seal::before {
+  rotate: 60deg;
+  border-color: var(--vm-gold);
+}
+
+.gold-standard__seal h3 {
+  margin: 0;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.3;
-  color: #1a1a1a;
-  background: #f9fafb;
-  position: relative;
-  transition: all 0.3s ease;
-  padding: 20px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  color: var(--vm-ink);
+  text-wrap: balance;
 }
 
-.gold-standard__badge:nth-child(odd) .gold-standard__circle {
-  border-color: #1e3a5f;
-}
-
-.gold-standard__badge:nth-child(even) .gold-standard__circle {
-  border-color: #D62049;
-}
-
-.gold-standard__badge:hover .gold-standard__circle {
-  background: #ffffff;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-  transform: scale(1.05);
-}
-
-.gold-standard__badge:nth-child(odd):hover .gold-standard__circle {
-  border-color: #1e3a5f;
-  border-style: solid;
-}
-
-.gold-standard__badge:nth-child(even):hover .gold-standard__circle {
-  border-color: #D62049;
-  border-style: solid;
-}
-
-.gold-standard__details {
-  margin-top: 24px;
-  padding: 20px;
-  background: #ffffff;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 12px;
+.vision-mission .gold-standard__list {
   width: 100%;
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.gold-standard__badge:hover .gold-standard__details {
-  opacity: 1;
-  max-height: 300px;
-  border-color: #D62049;
-}
-
-.gold-standard__list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  margin-top: 32px;
 }
 
 .gold-standard__list li {
-  font-size: 13px;
-  line-height: 1.6;
-  color: #4b5563;
-  padding-left: 18px;
   position: relative;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--vm-muted);
+}
+
+.gold-standard__list li + li {
+  margin-top: 12px;
 }
 
 .gold-standard__list li::before {
-  content: "●";
+  content: "";
   position: absolute;
+  top: 8px;
   left: 0;
-  color: #D62049;
-  font-size: 10px;
-  top: 2px;
+  width: 7px;
+  height: 7px;
+  background: var(--vm-gold);
+  rotate: 45deg;
 }
 
-/* Responsive Adjustments */
+/* ───────── Smaller screens ───────── */
+
 @media (max-width: 1024px) {
-  .vision-mission__container {
-    flex-direction: column;
-    gap: 60px;
+  .vision-mission__intro {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .vision-mission__left {
+  .vision-mission__figure {
+    width: min(78%, 380px);
+  }
+
+  .vision-mission__words {
+    justify-self: center;
     width: 100%;
+    max-width: 600px;
   }
 
-  .gold-standard__badges {
-    gap: 20px;
+  /* Gold Standards become one vertical thread: seal on the left, points beside it */
+  .gold-standard__thread {
+    top: 40px;
+    bottom: 40px;
+    left: 63px;
+    right: auto;
+    width: 3px;
+    height: auto;
   }
 
-  .gold-standard__badge {
-    margin: 0;
-    width: 180px;
+  .gold-standard__stages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    max-width: 640px;
+    margin: 0 auto;
   }
 
-  .gold-standard__circle {
-    width: 120px;
-    height: 120px;
+  .gold-standard__stage {
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+    padding: 0;
+  }
+
+  .gold-standard__stage + .gold-standard__stage {
+    background: none;
+  }
+
+  .gold-standard__seal {
+    flex: 0 0 130px;
+    width: 130px;
+    height: 130px;
+    padding: 12px;
+  }
+
+  .gold-standard__seal h3 {
     font-size: 14px;
-    padding: 16px;
+  }
+
+  .vision-mission .gold-standard__list {
+    margin-top: 0;
   }
 }
 
 @media (max-width: 768px) {
   .vision-mission {
-    padding: 60px 24px;
-    margin-top: 0;
+    padding: 64px 24px 72px;
   }
 
-  .vision-mission__row {
-    flex-direction: column;
-    gap: 30px;
+  .vision-mission__flow {
+    max-width: 420px;
+    margin-top: 80px;
   }
 
-  .vision-mission__ring {
-    width: 300px;
-    height: 300px;
+  /* the flow turns downwards */
+  .vision-mission__flow-line {
+    top: 28px;
+    bottom: 60px;
+    left: 27px;
+    right: auto;
+    width: 3px;
+    height: auto;
+    background: linear-gradient(180deg, var(--vm-navy), var(--vm-red));
   }
 
-  .vision-mission__ring::before {
-    width: 250px;
-    height: 250px;
-    border-width: 10px;
+  .vision-mission__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
   }
 
-  .vision-mission__image-wrapper {
-    width: 230px;
-    height: 230px;
-    top: 35px;
-    left: 35px;
+  .vision-mission__step {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 22px;
+    align-items: center;
+    padding: 0;
+    text-align: left;
   }
 
-  .vision-mission__deco-circle {
-    width: 300px;
-    height: 300px;
+  .vision-mission__node {
+    grid-row: span 2;
+    align-self: start;
+    margin: 0;
+    box-shadow: 0 0 0 6px #fff;
+  }
+
+  .vision-mission__step strong {
+    max-width: none;
+  }
+
+  .vision-mission__step > strong:only-of-type:last-child {
+    grid-row: span 2;
+  }
+
+  .vision-mission__step em {
+    margin-top: 2px;
+  }
+
+  .vision-mission__means {
+    grid-column: 2;
+    margin-top: 8px !important;
+    padding-top: 0 !important;
+  }
+
+  .vision-mission__means::before {
+    display: none;
   }
 
   .vision-mission__values {
-    height: auto;
-    min-height: 250px;
-  }
-
-  .value-node {
-    font-size: 11px;
+    margin-top: 72px;
   }
 
   .gold-standard {
-    padding: 60px 24px;
-    margin-top: 40px;
-  }
-
-  .gold-standard__header {
-    margin-bottom: 40px;
-  }
-
-  .gold-standard__badges {
-    flex-direction: column;
-    align-items: center;
-    gap: 32px;
-  }
-
-  .gold-standard__badge {
-    width: 100%;
-    max-width: 320px;
-    margin: 0;
-  }
-
-  .gold-standard__circle {
-    width: 140px;
-    height: 140px;
-    font-size: 15px;
-  }
-
-  .gold-standard__details {
-    margin-top: 16px;
-    padding: 16px;
-  }
-
-  .gold-standard__list li {
-    font-size: 13px;
+    margin-top: 72px;
+    padding-top: 56px;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .vision-mission {
-    padding: 30px 16px 10px;
+    padding: 48px 16px 56px;
   }
 
-  .gold-standard {
-    padding: 30px 16px;
+  .vision-mission__value {
+    gap: 6px;
+    font-size: 12.5px;
   }
 
-  .gold-standard__title {
-    font-size: 28px;
+  .vision-mission__value::after,
+  .vision-mission__value.is-active::after,
+  .vision-mission__value:hover::after {
+    width: 8px;
   }
 
-  .gold-standard__badge {
-    max-width: 280px;
+  .vision-mission__side--left li:nth-child(2),
+  .vision-mission__side--right li:nth-child(2) {
+    margin: 0;
   }
 
-  .gold-standard__circle {
-    width: 120px;
-    height: 120px;
-    font-size: 13px;
-    padding: 12px;
-    border-width: 3px;
+  .gold-standard__thread {
+    left: 50%;
+    translate: -50% 0;
   }
 
-  .gold-standard__details {
-    padding: 14px;
+  .gold-standard__stage {
+    flex-direction: column;
+    gap: 18px;
   }
 
-  .gold-standard__list li {
-    font-size: 12px;
+  .gold-standard__seal {
+    flex-basis: auto;
+  }
+
+  .vision-mission .gold-standard__list {
+    padding: 14px 4px;
+    background: #fff; /* keeps the thread from crossing the words */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vision-mission__wheel-orbit {
+    animation: none;
   }
 }

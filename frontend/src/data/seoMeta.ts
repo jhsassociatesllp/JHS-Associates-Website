@@ -1,3 +1,5 @@
+import { SHOW_GLOBAL_OFFICE } from './features'
+
 export const SITE_NAME = 'JHS'
 export const SITE_URL = 'https://jhsassociates.in'
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/Uploads/logo.webp`
@@ -40,7 +42,7 @@ export const SEO_META: Record<string, RouteMeta> = {
   '/city/mumbai': { title: `Mumbai Office${suffix}`, description: 'JHS Mumbai office — chartered accountancy, tax and advisory services in Mumbai.' },
   '/city/delhi': { title: `Delhi Office${suffix}`, description: 'JHS Delhi office — chartered accountancy, tax and advisory services in Delhi NCR.' },
   '/city/bengaluru': { title: `Bengaluru Office${suffix}`, description: 'JHS Bengaluru office — chartered accountancy, tax and advisory services in Bengaluru.' },
-  '/city/global': { title: `Global Presence${suffix}`, description: 'JHS global presence and international advisory network.' },
+  ...(SHOW_GLOBAL_OFFICE ? { '/city/global': { title: `Global Presence${suffix}`, description: 'JHS global presence and international advisory network.' } } : {}),
   '/city/gujarat': { title: `Gujarat Office${suffix}`, description: 'JHS Gujarat office — chartered accountancy, tax and advisory services in Gujarat.' },
   '/city/hyderabad': { title: `Hyderabad Office${suffix}`, description: 'JHS Hyderabad office — chartered accountancy, tax and advisory services in Hyderabad.' },
   '/city/kolkata': { title: `Kolkata Office${suffix}`, description: 'JHS Kolkata office — chartered accountancy, tax and advisory services in Kolkata.' },

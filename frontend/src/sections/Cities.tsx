@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./Cities.css";
 import { imageUrl } from '../utils/imageUrl'
+import { SHOW_GLOBAL_OFFICE } from '../data/features'
 
 const citiesList = [
   {
@@ -56,6 +57,8 @@ const citiesList = [
     image: imageUrl('Kolkata.webp'),
   }
 ];
+
+const shownCities = citiesList.filter((city) => SHOW_GLOBAL_OFFICE || city.slug !== "global");
 
 export default function Cities() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -115,8 +118,8 @@ export default function Cities() {
           </p>
         </div>
 
-        <div className="cities__grid">
-          {citiesList.map((city, index) => (
+        <div className={SHOW_GLOBAL_OFFICE ? "cities__grid" : "cities__grid cities__grid--centered"}>
+          {shownCities.map((city, index) => (
             <div
               key={city.name}
               className="cities__card"

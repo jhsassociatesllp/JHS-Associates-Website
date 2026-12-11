@@ -4,6 +4,7 @@ import './OurOffices.css'
 import { imageUrl } from '../../utils/imageUrl'
 import { mapEmbedUrlFor } from '../../utils/mapEmbedUrl'
 import MapEmbed from '../common/MapEmbed'
+import { SHOW_GLOBAL_OFFICE } from '../../data/features'
 
 /* ─── Office Data ─────────────────────────────────────────── */
 interface OfficeBranch {
@@ -133,6 +134,8 @@ const OFFICES: OfficeCity[] = [
   }
 ]
 
+const SHOWN_OFFICES = OFFICES.filter(o => SHOW_GLOBAL_OFFICE || o.city !== 'Global')
+
 /* ─── Icons ───────────────────────────────────────────────── */
 const IconPin = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -179,7 +182,7 @@ export default function OurOffices() {
           {/* <p className="oo-hero__eyebrow">JHS</p> */}
           <h1 className="oo-hero__title">Our Offices</h1>
           <p className="oo-hero__sub">
-            10 cities · 14+ locations · Pan-India &amp; Global
+            10 cities · 14+ locations · {SHOW_GLOBAL_OFFICE ? 'Pan-India & Global' : 'Pan-India'}
           </p>
         </div>
         {/* Stats bar */}
@@ -200,7 +203,7 @@ export default function OurOffices() {
 
           {/* City tab bar */}
           <div className="oo-tabs">
-            {OFFICES.map(o => (
+            {SHOWN_OFFICES.map(o => (
               <button
                 key={o.city}
                 className={`oo-tab ${activeCity === o.city ? 'oo-tab--active' : ''}`}

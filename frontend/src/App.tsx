@@ -21,7 +21,7 @@ import VisionMission from './sections/VisionMission'
 import Insights from './sections/Insights'
 import FAQ from './sections/FAQ'
 import CookieConsent from './components/common/CookieConsent'
-import { PRIVACY_TOOLS } from './data/features'
+import { PRIVACY_TOOLS, SHOW_GLOBAL_OFFICE } from './data/features'
 
 // The chat assistant icon is hidden for now. Change to true to show it again.
 const SHOW_CHATBOT: boolean = false
@@ -207,7 +207,7 @@ export default function App() {
           <Route path="/city/mumbai" element={<Mumbai />} />
           <Route path="/city/delhi" element={<Delhi />} />
           <Route path="/city/bengaluru" element={<Bengaluru />} />
-          <Route path="/city/global" element={<Global />} />
+          <Route path="/city/global" element={SHOW_GLOBAL_OFFICE ? <Global /> : <NotFound />} />
           <Route path="/city/gujarat" element={<Gujarat />} />
           <Route path="/city/ahmedabad" element={<Navigate to="/city/gujarat" replace />} />
           <Route path="/city/hyderabad" element={<Hyderabad />} />

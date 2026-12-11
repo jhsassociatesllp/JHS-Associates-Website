@@ -82,7 +82,7 @@ async def get_consulting_user_by_id(user_id: str) -> Optional[dict]:
 async def create_consultation_request(data: ConsultationRequestCreate, user: dict) -> dict:
     db = get_database()
     now = datetime.now(timezone.utc)
-    payload = data.model_dump()
+    payload = data.model_dump(exclude={"consent_version", "notice_version", "consent_items"})
     payload.update(
         {
             "user_id": user["id"],

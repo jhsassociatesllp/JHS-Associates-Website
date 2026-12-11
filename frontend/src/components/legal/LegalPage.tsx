@@ -11,6 +11,7 @@ export type LegalBlock =
   | { type: 'dl'; items: { term: string; desc: string }[] }
   | { type: 'table'; headers: string[]; rows: string[][] }
   | { type: 'image'; src: string; alt: string; caption?: string }
+  | { type: 'link'; to: string; label: string }
 
 interface LegalPageProps {
   eyebrow: string
@@ -99,6 +100,8 @@ function LegalBlockRenderer({ block }: { block: LegalBlock }) {
           {block.caption && <figcaption>{block.caption}</figcaption>}
         </figure>
       )
+    case 'link':
+      return <p className="legal-p"><Link to={block.to}>{block.label}</Link></p>
     default:
       return null
   }

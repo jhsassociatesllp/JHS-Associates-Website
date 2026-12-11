@@ -96,17 +96,26 @@ async def export_feedback(
     query, label = _date_query(date_from, date_to)
     docs = await _rows("feedback", query)
     headers = (["Sr. No", "Date (IST)", "Time (IST)", "Client", "Submitted by", "Designation", "Nature of assignment", "Period", "Reporting to", "SPOC"]
-               + [title for _, title in FEEDBACK_RATINGS] + ["Would refer", "Delighted by service", "Testimonial", "References"])
+               + [title for _, title in FEEDBACK_RATINGS] + ["Would refer", "Delighted by service", "Testimonial", "Publication consent", "References"])
     rows = []
     for i, d in enumerate(docs, 1):
         date, time = ist_parts(d.get("created_at"))
         refs = "; ".join(
-            ", ".join(x for x in (r.get("name_designation"), r.get("company_name"), r.get("phone"), r.get("email")) if x)
+            "OBJECTED - DO NOT CONTACT (details erased)" if r.get("contact_status") == "objected"
+            else ", ".join(x for x in (r.get("name_designation"), r.get("company_name"), r.get("phone"), r.get("email")) if x)
+            + {"notice_sent": " [notice sent]", "not_contacted": " [notice not sent yet]"}.get(r.get("contact_status"), "")
             for r in (d.get("references") or [])
         )
+        publication = d.get("testimonial_publication")
+        if not d.get("testimonial"):
+            publication_text = ""
+        elif publication is None:
+            publication_text = "NOT RECORDED - do not publish"
+        else:
+            publication_text = "Given" if publication.get("consent") else "NOT GIVEN - do not publish"
         rows.append([i, date, time, d.get("client_name", ""), d.get("name", ""), d.get("designation", ""), d.get("nature_of_assignment", ""),
                      d.get("period_of_assignment") or "", d.get("assignment_reporting", ""), d.get("assignment_spoc") or ""]
                     + [d.get(key, "") for key, _ in FEEDBACK_RATINGS]
-                    + [d.get("would_refer") or "", d.get("delighted_by_service") or "", d.get("testimonial") or "", refs])
-    body, count = build_xlsx("Client feedback", headers, rows, [7, 12, 10, 28, 22, 20, 32, 16, 14, 18] + [14] * len(FEEDBACK_RATINGS) + [12, 14, 60, 50])
+                    + [d.get("would_refer") or "", d.get("delighted_by_service") or "", d.get("testimonial") or "", publication_text, refs])
+    body, count = build_xlsx("Client feedback", headers, rows, [7, 12, 10, 28, 22, 20, 32, 16, 14, 18] + [14] * len(FEEDBACK_RATINGS) + [12, 14, 60, 22, 50])
     return xlsx_response(body, count, f"JHS_Client_Feedback_{label}.xlsx")

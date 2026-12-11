@@ -2,9 +2,12 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import './Feedback.css'
-import { ConsentCheck, CharCount, Honeypot } from '../components/common/FormExtras'
+import { CharCount, Honeypot } from '../components/common/FormExtras'
+import ConsentBlock, { ConsentItem } from '../components/common/ConsentBlock'
+import { useConsent } from '../hooks/useConsent'
 import { useTurnstile } from '../components/common/useTurnstile'
 import { LIMITS, apiErrorMessage, hasMarkup, validateEmail, validatePhone } from '../utils/formRules'
+import { FORM_CONSENT_VERSION } from '../data/consent'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL as string
 
@@ -20,7 +23,7 @@ export default function Feedback() {
   const navigate = useNavigate()
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
-  const [consent, setConsent] = useState(false)
+  const consent = useConsent('feedback', FORM_CONSENT_VERSION)
   const [consentError, setConsentError] = useState('')
   const [honeypot, setHoneypot] = useState('')
   const turnstile = useTurnstile()
@@ -106,6 +109,9 @@ export default function Feedback() {
     )
   }
 
+  // a referee is another person: the submitter must say they may share these details
+  const hasReferee = references.some(r => r.companyName.trim() || r.nameDesignation.trim() || r.phone.trim() || r.email.trim())
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (submitting) return // ignore a second click while the first is still being sent
@@ -114,7 +120,11 @@ export default function Feedback() {
     if (textFields.some(hasMarkup)) { setSubmitError('Please remove the < and > characters from the text boxes.'); return }
     const badRef = references.find(r => (r.email && validateEmail(r.email)) || (r.phone && validatePhone(r.phone)))
     if (badRef) { setSubmitError('Please check the phone number and email of your references.'); return }
-    if (!consent) { setConsentError('Please accept the Privacy Policy to continue'); return }
+    if (consent.problem) { setConsentError(consent.problem); return }
+    if (consent.notice && hasReferee && !consent.ticked.includes('referees_permission')) {
+      setSubmitError("Please confirm you have your referees' permission, or remove their details.")
+      return
+    }
     setSubmitting(true)
     setSubmitError('')
 
@@ -162,7 +172,7 @@ export default function Feedback() {
         testimonial: formData.testimonial,
         name: formData.name,
         designation: formData.designation,
-        consent,
+        ...consent.payload,
         website: honeypot,
         cf_turnstile_token: turnstile.token || null,
       }
@@ -577,6 +587,11 @@ export default function Feedback() {
                 </button>
               )}
             </div>
+            {hasReferee && (
+              <div className="cn">
+                <ConsentItem consent={consent} id="fb-consent" itemId="referees_permission" mustTick />
+              </div>
+            )}
           </section>
 
           {/* Testimonial */}
@@ -593,6 +608,9 @@ export default function Feedback() {
                 placeholder="Share your experience with our services..."
               />
               <CharCount value={formData.testimonial} max={LIMITS.longMessage} />
+              <div className="cn">
+                <ConsentItem consent={consent} id="fb-consent" itemId="publish_testimonial" />
+              </div>
             </div>
           </section>
 
@@ -629,8 +647,8 @@ export default function Feedback() {
 
           <Honeypot value={honeypot} onChange={setHoneypot} />
           {turnstile.widget}
-          <ConsentCheck id="fb-consent" checked={consent} error={consentError}
-            onChange={(v) => { setConsent(v); if (v) setConsentError('') }} />
+          <ConsentBlock consent={consent} id="fb-consent" error={consentError}
+            onTick={() => setConsentError('')} skip={['referees_permission', 'publish_testimonial']} />
 
           {/* Submit Button */}
           <div className="form-actions">

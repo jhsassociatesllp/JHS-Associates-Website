@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, LogOut, User } from 'lucide-react'
+import { ChevronDown, Database, LogOut, User } from 'lucide-react'
 import { useSiteAuth } from '../../context/SiteAuthContext'
+import { Link } from 'react-router-dom'
+import { PRIVACY_TOOLS } from '../../data/features'
 
 /**
  * Signed-in account chip (avatar + first name) with a small menu.
@@ -47,6 +49,11 @@ export default function AccountMenu({ className = '' }: { className?: string }) 
         <div className="nb__account-menu" role="menu">
           <span className="nb__account-label">Signed in as</span>
           <span className="nb__account-email">{user.email}</span>
+          {PRIVACY_TOOLS && (
+            <Link to="/my-account" className="nb__account-logout" role="menuitem" onClick={() => setOpen(false)}>
+              <Database size={14} /> My data
+            </Link>
+          )}
           <button
             type="button"
             className="nb__account-logout"

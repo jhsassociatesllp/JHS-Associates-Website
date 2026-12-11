@@ -31,6 +31,12 @@ services:
       MSG91_AUTH_KEY: ${MSG91_AUTH_KEY:-}
       MSG91_TEMPLATE_ID: ${MSG91_TEMPLATE_ID:-}
       TURNSTILE_SECRET: ${TURNSTILE_SECRET:-}
+      # Rights / grievance form and account data (on for staging until Legal approves)
+      PRIVACY_TOOLS_ENABLED: ${PRIVACY_TOOLS_ENABLED:-false}
+      # Automatic erasure of old records: off until the firm approves it
+      RETENTION_ERASURE_ENABLED: ${RETENTION_ERASURE_ENABLED:-false}
+      # Notice and separate consent ticks on every form (staging only until the wording is approved).
+      CONSENT_NOTICES_ENABLED: ${CONSENT_NOTICES_ENABLED:-false}
 
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -50,6 +56,7 @@ services:
       args:
         VITE_API_BASE_URL: ${VITE_API_BASE_URL}
         VITE_TURNSTILE_SITE_KEY: ${VITE_TURNSTILE_SITE_KEY:-}
+        VITE_PRIVACY_TOOLS: ${PRIVACY_TOOLS_ENABLED:-false}
 
     expose:
       - "80"

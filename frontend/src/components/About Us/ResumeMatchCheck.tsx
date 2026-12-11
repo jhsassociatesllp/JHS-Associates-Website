@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import ConsentBlock from '../common/ConsentBlock'
+import { useConsent } from '../../hooks/useConsent'
 import './ResumeMatchCheck.css'
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '/api'
@@ -28,6 +30,7 @@ export default function ResumeMatchCheck({ jobId, file, token, onUnauthorized }:
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<CheckResult | null>(null)
   const [error, setError] = useState('')
+  const consent = useConsent('resume_check', null)
 
   if (!file) return null
   if (!jobId) {
@@ -36,12 +39,14 @@ export default function ResumeMatchCheck({ jobId, file, token, onUnauthorized }:
 
   const run = async () => {
     if (!token) return
+    if (consent.problem) { setError(consent.problem); return }
     setLoading(true)
     setError('')
     try {
       const body = new FormData()
       body.append('job_id', jobId)
       body.append('resume', file)
+      consent.appendTo(body)
       const res = await fetch(`${API_BASE_URL}/careers/ats-check`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
@@ -62,6 +67,7 @@ export default function ResumeMatchCheck({ jobId, file, token, onUnauthorized }:
 
   return (
     <div className="rmc">
+      {!result && <ConsentBlock consent={consent} id="rmc-consent" blocksForm={false} onTick={() => setError('')} />}
       {!result && (
         <button type="button" className="rmc-btn" onClick={run} disabled={loading}>
           {loading ? 'Checking your resume…' : 'Check my resume match'}

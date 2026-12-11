@@ -7,7 +7,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL as string
 interface User {
   id: string;
   email: string;
-  role: 'admin' | 'super_admin' | 'hr_admin';
+  role: 'admin' | 'super_admin' | 'hr_admin' | 'grievance_officer';
   name: string;
   last_login?: string;
 }
@@ -135,9 +135,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     
     const permissions = {
       // Super Admin has access to everything
-      super_admin: ['dashboard', 'articles', 'blogs', 'knowledge', 'white_papers', 'regulatory', 'reg_watch', 'podcasts', 'notifications', 'excellencia', 'newsletters', 'leadership', 'catalog', 'cookies', 'events', 'contacts', 'alumni', 'feedback', 'careers', 'appointments', 'proposals', 'users', 'email_check'],
+      super_admin: ['dashboard', 'articles', 'blogs', 'knowledge', 'white_papers', 'regulatory', 'reg_watch', 'podcasts', 'notifications', 'excellencia', 'newsletters', 'leadership', 'catalog', 'cookies', 'events', 'contacts', 'alumni', 'feedback', 'careers', 'appointments', 'proposals', 'users', 'email_check', 'consent_records', 'rights_requests', 'data_retention'],
       // HR Admin has access to HR features only (NO content management)
-      hr_admin: ['dashboard', 'contacts', 'alumni', 'feedback', 'careers', 'appointments', 'proposals', 'users'],
+      hr_admin: ['dashboard', 'contacts', 'alumni', 'feedback', 'careers', 'appointments', 'proposals', 'users', 'consent_records', 'rights_requests'],
+      // Grievance Officer: consent records and the rights / grievance queue
+      grievance_officer: ['consent_records', 'rights_requests'],
       // Regular Admin only has content access (NO HR features)
       admin: ['dashboard', 'articles', 'blogs', 'knowledge', 'white_papers', 'regulatory', 'reg_watch', 'podcasts', 'notifications', 'excellencia', 'newsletters', 'leadership', 'catalog', 'cookies', 'events']
     };

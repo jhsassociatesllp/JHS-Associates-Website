@@ -9,6 +9,8 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Reques
 from pydantic import ValidationError
 
 from app.auth.deps import get_current_applicant, get_current_user, require_roles
+from app.utils import consent_notices
+from app.controllers import consent_record
 from app.auth.security import create_access_token
 from app.controllers import applicant as applicant_ctrl
 from app.controllers import career as career_ctrl
@@ -85,6 +87,7 @@ def _check_rate(user_id: str) -> None:
 @router.post("/auth/google", response_model=GoogleAuthResponse)
 async def careers_google_signin(data: GoogleAuthRequest):
     google_payload = applicant_ctrl.verify_google_credential(data.credential)
+    await consent_notices.refuse_new_person("career_applicants", google_payload["email"])
     applicant = await applicant_ctrl.upsert_applicant_from_google(google_payload)
 
     token = create_access_token(
@@ -125,9 +128,11 @@ async def public_job_detail(job_id: str):
     status_code=status.HTTP_201_CREATED,
 )
 async def submit_application(
+    request: Request,
     data: ApplicationCreate,
     applicant: dict = Depends(get_current_user),
 ):
+    consent_notices.require("career_application", data.notice_version, data.consent_version, data.consent_items)
     try:
         application = await career_ctrl.create_application(data, applicant=applicant)
     except ValueError:
@@ -135,6 +140,13 @@ async def submit_application(
 
     if not application:
         raise HTTPException(status_code=404, detail="Open job not found")
+    record_id = await consent_record.record(request, "career_application", application, name=data.full_name,
+                                            email=data.email, account_email=applicant["email"], phone=data.phone,
+                                            consent_version=data.consent_version, notice_version=data.notice_version,
+                                            consent_items=data.consent_items)
+    if record_id:
+        await career_ctrl.tag_resume(application, record_id)
+        application["consent_record_id"] = record_id
     return application
 
 
@@ -162,6 +174,9 @@ async def submit_application_with_resume(
     how_heard: str = Form(...),
     how_heard_detail: Optional[str] = Form(None),
     consent: bool = Form(False),
+    consent_version: Optional[str] = Form(None),
+    notice_version: Optional[str] = Form(None),
+    consent_items: list[str] = Form(default=[]),
     website: Optional[str] = Form(None),
     cf_turnstile_token: Optional[str] = Form(None),
     resume: UploadFile = File(...),
@@ -175,11 +190,13 @@ async def submit_application_with_resume(
             place_of_residence=place_of_residence, highest_qualification=highest_qualification,
             highest_qualification_other=highest_qualification_other, profile=profile, profile_other=profile_other,
             current_ctc=current_ctc, expected_ctc=expected_ctc, how_heard=how_heard,
-            how_heard_detail=how_heard_detail, consent=consent,
+            how_heard_detail=how_heard_detail, consent=consent, consent_version=consent_version,
+            notice_version=notice_version, consent_items=consent_items,
         )
     except ValidationError as exc:
         raise HTTPException(status_code=422, detail=[{"loc": list(e["loc"]), "msg": e["msg"].replace("Value error, ", "")} for e in exc.errors()])
-    await guard_form(request, FormGuard(website=website, cf_turnstile_token=cf_turnstile_token, consent=True), "careers", per_hour=20, per_minute=5)
+    await guard_form(request, FormGuard(website=website, cf_turnstile_token=cf_turnstile_token, consent=data.consent), "careers", per_hour=20, per_minute=5)
+    consent_notices.require("career_application", data.notice_version, data.consent_version, data.consent_items)
 
     if not (resume.filename or "").lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Resume must be a PDF file (name ending in .pdf)")
@@ -199,17 +216,29 @@ async def submit_application_with_resume(
 
     if not application:
         raise HTTPException(status_code=404, detail="Open job not found")
+    record_id = await consent_record.record(request, "career_application", application, name=data.full_name,
+                                            email=data.email, account_email=applicant["email"], phone=data.phone,
+                                            consent_version=data.consent_version, notice_version=data.notice_version,
+                                            consent_items=data.consent_items)
+    if record_id:
+        await career_ctrl.tag_resume(application, record_id)
+        application["consent_record_id"] = record_id
     return application
 
 
 @router.post("/ats-check")
 async def ats_resume_check(
+    request: Request,
     job_id: str = Form(...),
     resume: UploadFile = File(...),
+    consent_version: Optional[str] = Form(None),
+    notice_version: Optional[str] = Form(None),
+    consent_items: list[str] = Form(default=[]),
     applicant: dict = Depends(get_current_user),
 ):
     """Pre-submit check for candidates: how well does this resume match the vacancy?
     Nothing is stored. Returns guidance only; the stored score is computed again on submit."""
+    consent_notices.require("resume_check", notice_version, consent_version, consent_items)
     _check_rate(str(applicant["id"]))
     data = await resume.read(MAX_RESUME_SIZE + 1)
     _validate_pdf(resume.content_type, data)
@@ -220,6 +249,9 @@ async def ats_resume_check(
     if not job:
         raise HTTPException(status_code=404, detail="Open job not found")
 
+    if consent_notices.enabled():
+        await consent_record.record(request, "resume_check", job_id, name=applicant.get("name"), email=applicant["email"],
+                                    consent_version=consent_version, notice_version=notice_version, consent_items=consent_items)
     result = await career_ctrl.score_resume_bytes(data, job)
     return {
         "score": result["score"],

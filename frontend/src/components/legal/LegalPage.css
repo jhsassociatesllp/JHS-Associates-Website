@@ -1,9 +1,9 @@
+@import '../../assets/fonts/dm-sans-300-400-500-600-700-800.css';
 /* ============================================================
    LegalPage.css — shared layout for Privacy Policy, Terms &
    Conditions and Terms of Business. Matches the JHS navy/red
    DM Sans theme used across the About Us / Offices pages.
    ============================================================ */
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&display=swap");
 
 :root {
   --lg-navy: #0f2340;

@@ -17,6 +17,10 @@ interface Reference {
   name_designation: string;
   phone: string;
   email: string;
+  ref_id?: string;
+  contact_status?: '' | 'not_contacted' | 'notice_sent' | 'objected';
+  notice_sent_at?: string | null;
+  objected_at?: string | null;
 }
 
 interface Feedback {
@@ -54,6 +58,8 @@ interface Feedback {
   
   references: Reference[];
   testimonial: string;
+  // null / missing = no tick was offered when this was sent (not recorded)
+  testimonial_publication?: { consent: boolean; at: string } | null;
   
   name: string;
   designation: string;
@@ -124,6 +130,35 @@ const AdminFeedback: React.FC = () => {
     return validRatings.length > 0 
       ? (validRatings.reduce((a, b) => a + b, 0) / validRatings.length).toFixed(1)
       : '0';
+  };
+
+  // Where a testimonial stands: it may be published only with the submitter's own tick
+  const publication = (f: Feedback) =>
+    !f.testimonial_publication
+      ? { tone: 'unknown', text: 'Publication consent not recorded. Do not publish until it is confirmed.' }
+      : f.testimonial_publication.consent
+        ? { tone: 'yes', text: `Publication consent given on ${formatExact(f.testimonial_publication.at)}. May be published with the submitter's name and designation.` }
+        : { tone: 'no', text: 'No publication consent. Do not publish.' };
+
+  // First contact with a referee: send the privacy notice before the firm uses their details
+  const sendNotice = async (feedbackId: string, refId: string) => {
+    if (!window.confirm('Send the privacy notice to this person now?')) return;
+    try {
+      const response = await fetch(`${API_BASE_URL}/feedback/${feedbackId}/references/${refId}/notice`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}` },
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        alert(body.detail || 'The notice could not be sent.');
+        return;
+      }
+      alert('Notice sent.');
+      fetchFeedbacks();
+    } catch (error) {
+      console.error('Error sending notice:', error);
+      alert('The notice could not be sent.');
+    }
   };
 
   // Format time ago helper
@@ -416,22 +451,40 @@ const AdminFeedback: React.FC = () => {
                   {activeFeedback.testimonial && (
                     <section className="feedback-detail-section">
                       <h4>Testimonial</h4>
+                      <div className={`publication-flag publication-flag--${publication(activeFeedback).tone}`} role="status">
+                        {publication(activeFeedback).text}
+                      </div>
                       <div className="testimonial-box">
                         "{activeFeedback.testimonial}"
                       </div>
                     </section>
                   )}
 
-                  {activeFeedback.references && activeFeedback.references.length > 0 && activeFeedback.references[0].company_name && (
+                  {activeFeedback.references && activeFeedback.references.some(r => r.contact_status === 'objected' || r.company_name || r.name_designation || r.email || r.phone) && (
                     <section className="feedback-detail-section">
                       <h4>References</h4>
                       {activeFeedback.references.map((ref, idx) => (
-                        ref.company_name && (
+                        ref.contact_status === 'objected' ? (
+                          <div key={idx} className="reference-box reference-box--objected">
+                            <p><strong>Objected. Do not contact.</strong> Their details were erased{ref.objected_at ? ` on ${formatExact(ref.objected_at)}` : ''}.</p>
+                          </div>
+                        ) : (ref.company_name || ref.name_designation || ref.email || ref.phone) && (
                           <div key={idx} className="reference-box">
                             <p><strong>Company:</strong> {ref.company_name}</p>
                             <p><strong>Contact:</strong> {ref.name_designation}</p>
                             <p><strong>Phone:</strong> {ref.phone}</p>
                             <p><strong>Email:</strong> {ref.email}</p>
+                            <p>
+                              <strong>Privacy notice:</strong>{' '}
+                              {ref.contact_status === 'notice_sent'
+                                ? `Sent${ref.notice_sent_at ? ` on ${formatExact(ref.notice_sent_at)}` : ''}`
+                                : ref.ref_id ? 'Not sent yet. Send it before first contacting this person.' : 'Added before notices were tracked. Not recorded.'}
+                              {ref.ref_id && ref.contact_status === 'not_contacted' && ref.email && (
+                                <button type="button" className="reference-notice-btn" onClick={() => sendNotice(activeFeedback.id, ref.ref_id as string)}>
+                                  Send privacy notice
+                                </button>
+                              )}
+                            </p>
                           </div>
                         )
                       ))}

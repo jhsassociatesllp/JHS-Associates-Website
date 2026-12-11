@@ -598,6 +598,10 @@ async def notify_hr_new_feedback(data: dict) -> None:
         + _row("Would Refer", data.get("would_refer", "—"))
         + _row("Delighted by Service", data.get("delighted_by_service", "—"))
         + _row("Testimonial", data.get("testimonial") or "—")
+        + (_row("Publication consent",
+                "Not recorded - do not publish" if data.get("testimonial_publication") is None
+                else ("Given" if data["testimonial_publication"].get("consent") else "Not given - do not publish"))
+           if data.get("testimonial") else "")
     )
     hr_html = _wrap_html("New Client Feedback Received", rows)
     _fire_and_forget(

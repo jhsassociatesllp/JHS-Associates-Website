@@ -51,8 +51,10 @@ check(f"F-01: all {len(writes)} PUT / PATCH / DELETE calls without a login are r
 # every state-changing POST except the public forms / sign-in also needs a login
 PUBLIC_POST = {
     "/api/auth/signup", "/api/auth/login", "/api/auth/google", "/api/admin/login", "/api/admin/login-form",
-    "/api/contact/", "/api/alumni/", "/api/feedback/", "/api/cookie-consent/", "/api/careers/auth/google", "/api/consulting/auth/google",
+    "/api/contact/", "/api/alumni/", "/api/feedback/", "/api/feedback/referee-objection", "/api/cookie-consent/", "/api/careers/auth/google", "/api/consulting/auth/google",
     "/api/events/{event_id}/register", "/api/notifications/unsubscribe", "/api/notifications/resubscribe", "/api/notifications/unsubscribe-one-click",
+    # DPDP: the rights / grievance form, the confirm link in its email, and the browser's blocked-content report
+    "/api/rights/requests", "/api/rights/confirm", "/api/csp-report",
 }
 posts = [p for p, ops in spec["paths"].items() for m, op in ops.items() if m == "post" and p not in PUBLIC_POST]
 bad = {p: c.post(fill(p), json={}).status_code for p in posts}

@@ -1,9 +1,9 @@
+@import '../assets/fonts/dm-sans-300-400-500-600-700.css';
 /* =============================================
    Stats / Insights Poster — JHS Associates
    Light theme · Navy blue · Clean & compact
    ============================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap");
 
 
 /* --- Variables --- */
@@ -529,4 +529,8 @@
 } */
 .stats__stat-number {
   font-variant-numeric: tabular-nums;
+}
+
+.stats__count::after {
+  content: attr(data-shown);
 }

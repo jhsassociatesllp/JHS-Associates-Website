@@ -1,10 +1,10 @@
+@import '../assets/fonts/dm-sans-400-500-600-700.css';
 /* ═══════════════════════════════════════════════════════════
    REQUEST FOR PROPOSAL — JHS & Associates
    Hero on top → assurance strip → form card below
    (matches the sector-page style: full-width hero, content below)
    ═══════════════════════════════════════════════════════════ */
 
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap");
 
 :root {
   --rfp-navy: #1e3a5f;

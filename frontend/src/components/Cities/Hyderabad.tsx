@@ -7,6 +7,7 @@ import { mapEmbedUrl } from '../../utils/mapEmbedUrl'
 import { copyToClipboard } from '../../utils/copyToClipboard'
 import CityPartnerAvatar from './CityPartnerAvatar'
 import { useCityPartners } from '../../data/leadership'
+import MapEmbed from '../common/MapEmbed'
 
 const FALLBACK_PARTNERS = [
   { name: 'Pradeep', image: imageUrl('NM Pradeep.webp'), qualifications: 'CA, CMA ', designation: 'Indirect Tax & Advisory ', email: 'pradeep@jhsassociates.in', linkedin: 'https://www.linkedin.com/in/pradeep-jhs' },
@@ -267,7 +268,7 @@ export default function Hyderabad() {
               <a href={`https://maps.google.com/?q=${encodeURIComponent(activeLocation.address)}`} target="_blank" rel="noopener noreferrer" className="hyd-map-directions-btn">Get Directions →</a>
             </div>
             <div className="hyd-map-wrap">
-              <iframe title={`JHS ${activeLocation.name}`} src={activeLocation.mapUrl} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <MapEmbed title={`JHS ${activeLocation.name}`} src={activeLocation.mapUrl} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             </div>
           </div>
         </div>

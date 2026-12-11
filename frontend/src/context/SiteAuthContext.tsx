@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
+import { SIGNUP_CONSENT_VERSION } from '../data/consent'
 
 export interface SiteUser {
   id: string
@@ -17,6 +18,9 @@ interface SignupInput {
   email: string
   password: string
   agree_terms: boolean
+  consent_version?: string
+  notice_version?: string
+  consent_items?: string[]
 }
 
 interface SiteAuthContextValue {
@@ -29,7 +33,8 @@ interface SiteAuthContextValue {
   closeAuthModal: () => void
   login: (email: string, password: string) => Promise<void>
   signup: (data: SignupInput) => Promise<void>
-  loginWithGoogle: (credential: string) => Promise<void>
+  /** Resolves to 'consent_needed' when this would be a new account and the notice must be accepted first. */
+  loginWithGoogle: (credential: string, consent?: Record<string, unknown>) => Promise<'signed_in' | 'consent_needed'>
   logout: () => void
 }
 
@@ -140,20 +145,22 @@ export function SiteAuthProvider({ children }: { children: ReactNode }) {
     const res = await fetch(`${API_BASE_URL}/auth/signup`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
+      body: JSON.stringify({ consent_version: SIGNUP_CONSENT_VERSION, ...data }),
     })
     // Signing up only creates the account; the visitor then signs in with it.
     if (!res.ok) await throwApiError(res)
   }, [])
 
-  const loginWithGoogle = useCallback(async (credential: string) => {
+  const loginWithGoogle = useCallback(async (credential: string, consent?: Record<string, unknown>) => {
     const res = await fetch(`${API_BASE_URL}/auth/google`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ credential }),
+      body: JSON.stringify({ credential, ...consent }),
     })
+    if (res.status === 428) return 'consent_needed'
     const data = await parseAuthResponse(res)
     persist(data.token, data.user)
+    return 'signed_in'
   }, [persist])
 
   const openAuthModal = useCallback((intent = '') => {

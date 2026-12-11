@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { X, CalendarCheck, CheckCircle2, Loader2, AlertCircle, MapPin } from 'lucide-react'
 import { useSiteAuth } from '../../context/SiteAuthContext'
+import ConsentBlock from './ConsentBlock'
+import { useConsent } from '../../hooks/useConsent'
 import './BookConsultationModal.css'
 
 export interface ConsultationPartner {
@@ -30,6 +32,7 @@ export default function BookConsultationModal({ partner, onClose, source = 'serv
   const [step, setStep] = useState<'select' | 'submitting' | 'success' | 'error'>('select')
   const [errorMessage, setErrorMessage] = useState('')
   const pendingSubmitRef = useRef(false)
+  const consent = useConsent('consultation_request', null)
 
   const submitRequest = async (authToken: string) => {
     setStep('submitting')
@@ -47,6 +50,7 @@ export default function BookConsultationModal({ partner, onClose, source = 'serv
           appointment_type: appointmentType,
           source,
           source_page: window.location.pathname,
+          ...consent.payload,
         }),
       })
       if (res.status === 401 || res.status === 403) {
@@ -78,6 +82,8 @@ export default function BookConsultationModal({ partner, onClose, source = 'serv
   }, [user, token])
 
   const handleRequestNow = () => {
+    if (consent.problem) { setErrorMessage(consent.problem); return }
+    setErrorMessage('')
     if (user && token) {
       pendingSubmitRef.current = false
       void submitRequest(token)
@@ -120,6 +126,8 @@ export default function BookConsultationModal({ partner, onClose, source = 'serv
                 <option key={type} value={type}>{type}</option>
               ))}
             </select>
+
+            <ConsentBlock consent={consent} id="bcm-consent" onTick={() => setErrorMessage('')} />
 
             <div className="bcm-request-box">
               <p className="bcm-request-box__title">Appointment available only on request</p>

@@ -3,9 +3,13 @@ import type { FormEvent } from 'react'
 import { bundledUrl, imageUrl } from '../../utils/imageUrl'
 import { useSiteAuth } from '../../context/SiteAuthContext'
 import ResumeMatchCheck from './ResumeMatchCheck'
-import { ConsentCheck, CharCount, Honeypot } from '../common/FormExtras'
+import { CharCount, Honeypot } from '../common/FormExtras'
+import ConsentBlock from '../common/ConsentBlock'
+import { useConsent } from '../../hooks/useConsent'
 import { useTurnstile } from '../common/useTurnstile'
 import { LIMITS, apiErrorMessage, validateEmail, validateName, validateText } from '../../utils/formRules'
+import { FORM_CONSENT_VERSION } from '../../data/consent'
+import CAREERS_FONTS from '../../assets/fonts/dm-sans-optical-300to800.css?inline'
 
 /* ─── Types ─────────────────────────────────────────────── */
 type ApplicationForm = {
@@ -90,8 +94,7 @@ const HOW_HEARD_DETAIL_LABEL: Record<string, string> = {
 
 /* ─── Responsive CSS injected once ──────────────────────── */
 const RESPONSIVE_CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..800&display=swap');
-
+${CAREERS_FONTS}
   * { box-sizing: border-box; }
 
   /* ── Hero ── */
@@ -153,7 +156,7 @@ export default function Careers() {
   const [formData, setFormData] = useState<ApplicationForm>(emptyForm)
   const [resumeFile, setResumeFile] = useState<File | null>(null)
   const [errors, setErrors] = useState<FormErrors>({})
-  const [consent, setConsent] = useState(false)
+  const consent = useConsent('career_application', FORM_CONSENT_VERSION)
   const [honeypot, setHoneypot] = useState('')
   const turnstile = useTurnstile()
 
@@ -266,7 +269,7 @@ export default function Careers() {
     if (!resumeFile) e.resume = 'Resume (PDF) is required'
     else if (!/\.pdf$/i.test(resumeFile.name)) e.resume = 'Only PDF files are accepted'
     else if (resumeFile.size > 5 * 1024 * 1024) e.resume = 'The PDF must be 5 MB or smaller'
-    if (!consent) e.consent = 'Please accept the Privacy Policy to continue'
+    if (consent.problem) e.consent = consent.problem
 
     setErrors(e)
     return Object.keys(e).length === 0
@@ -294,7 +297,7 @@ export default function Careers() {
       payload.append('how_heard', formData.how_heard)
       payload.append('how_heard_detail', howHeardDetailLabel ? formData.how_heard_detail : '')
       payload.append('cover_letter', formData.remark)
-      payload.append('consent', 'true')
+      consent.appendTo(payload)
       payload.append('website', honeypot)
       if (turnstile.token) payload.append('cf_turnstile_token', turnstile.token)
       payload.append('resume', resumeFile as File)
@@ -310,7 +313,7 @@ export default function Careers() {
         throw new Error(apiErrorMessage(body, ''))
       }
       setFormData(c => ({ ...emptyForm, full_name: c.full_name, email: c.email }))
-      setResumeFile(null); setErrors({}); setConsent(false); turnstile.reset()
+      setResumeFile(null); setErrors({}); consent.reset(); turnstile.reset()
       setMessage('Application submitted successfully. Our HR team will review it soon.')
     } catch (err) {
       turnstile.reset()
@@ -639,6 +642,9 @@ export default function Careers() {
               )}
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                {/* With the notices on, the notice and consent sit right before the file picker */}
+                <ConsentBlock consent={consent} id="career-consent" error={errors.consent} fallback={null}
+                  onTick={() => setErrors(prev => ({ ...prev, consent: undefined }))} />
                 <label style={ss.formLabel} htmlFor="career-resume">Resume (PDF) *</label>
                 <label style={errors.resume ? { ...ss.uploadLabel, ...ss.uploadLabelError } : ss.uploadLabel}>
                   {resumeFile ? `✓ ${resumeFile.name}` : '📎 Upload PDF'}
@@ -684,10 +690,12 @@ export default function Careers() {
 
             <Honeypot value={honeypot} onChange={setHoneypot} />
             {turnstile.widget}
-            <div style={{ marginTop: '0.8rem' }}>
-              <ConsentCheck id="career-consent" checked={consent} error={errors.consent}
-                onChange={(v) => { setConsent(v); if (v && errors.consent) setErrors(prev => ({ ...prev, consent: undefined })) }} />
-            </div>
+            {!consent.notice && (
+              <div style={{ marginTop: '0.8rem' }}>
+                <ConsentBlock consent={consent} id="career-consent" error={errors.consent}
+                  onTick={() => setErrors(prev => ({ ...prev, consent: undefined }))} />
+              </div>
+            )}
 
             <button type="submit" className="careers-apply-btn" style={{ ...ss.applyBtn, width: '100%', padding: '0.88rem', marginTop: '1rem', fontSize: '0.9rem', display: 'block', textAlign: 'center', opacity: submitting ? 0.65 : 1, cursor: submitting ? 'not-allowed' : 'pointer' }} disabled={submitting}>
               {submitting ? 'Submitting…' : 'Submit Application'}

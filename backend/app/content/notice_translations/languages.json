@@ -1,0 +1,8 @@
+{
+  "_note": "Languages offered on the notices. A language shows its own text only when its file <code>.json beside this one is approved; until then visitors who pick it see the English notice and the sentence below. Legal supplies both the sentence and the translations.",
+  "availability_statement": "[Placeholder – Legal to supply] This notice is not yet available in the language you chose. The English notice is shown.",
+  "languages": [
+    {"code": "hi", "label": "हिन्दी"},
+    {"code": "mr", "label": "मराठी"}
+  ]
+}

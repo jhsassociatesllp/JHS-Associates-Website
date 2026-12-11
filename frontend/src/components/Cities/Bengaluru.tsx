@@ -7,6 +7,7 @@ import { mapEmbedUrl } from '../../utils/mapEmbedUrl'
 import { copyToClipboard } from '../../utils/copyToClipboard'
 import CityPartnerAvatar from './CityPartnerAvatar'
 import { useCityPartners } from '../../data/leadership'
+import MapEmbed from '../common/MapEmbed'
 
 const FALLBACK_PARTNERS = [
   { name: 'Narayan Rao Malla', image: imageUrl('Narayana-Rao-Malla-removebg-preview.webp'), qualifications: 'FCA', designation: ' Internal Audit & Risk Advisory', email: 'narayana.malla@jhsassociates.in', linkedin: 'https://www.linkedin.com/in/narayana-rao-malla' },
@@ -275,7 +276,7 @@ export default function Bengaluru() {
               <a href={`https://maps.google.com/?q=${encodeURIComponent(activeLocation.address)}`} target="_blank" rel="noopener noreferrer" className="blr-map-directions-btn">Get Directions →</a>
             </div>
             <div className="blr-map-wrap">
-              <iframe title={`JHS ${activeLocation.name}`} src={activeLocation.mapUrl} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <MapEmbed title={`JHS ${activeLocation.name}`} src={activeLocation.mapUrl} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             </div>
           </div>
         </div>

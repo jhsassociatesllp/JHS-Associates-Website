@@ -11,9 +11,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PUBLIC = {
     "/api/auth/signup", "/api/auth/login", "/api/auth/google",
     "/api/admin/login", "/api/admin/login-form",
-    "/api/contact/", "/api/alumni/", "/api/feedback/", "/api/cookie-consent/",
+    "/api/contact/", "/api/alumni/", "/api/feedback/", "/api/feedback/referee-objection", "/api/cookie-consent/",
     "/api/careers/auth/google", "/api/consulting/auth/google",
     "/api/events/{event_id}/register",
+    # DPDP: the rights / grievance form, the confirm link in its email, and the browser's blocked-content report
+    "/api/rights/requests", "/api/rights/confirm", "/api/csp-report",
     "/api/notifications/unsubscribe", "/api/notifications/resubscribe", "/api/notifications/unsubscribe-one-click",
 }
 

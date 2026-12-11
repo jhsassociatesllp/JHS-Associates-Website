@@ -121,6 +121,7 @@ export const SEO_META: Record<string, RouteMeta> = {
   // Contact / Feedback / Legal
   '/contact': { title: `Contact Us${suffix}`, description: 'Get in touch with JHS for assurance, tax, consulting and advisory services.' },
   '/feedback': { title: `Client Feedback${suffix}`, description: 'Share your feedback about working with JHS.' },
+  '/sub-processors': { title: `Our Processors${suffix}`, description: 'The companies that process personal data on behalf of JHS & Associates LLP.' },
   '/privacy-policy': { title: `Privacy Policy${suffix}`, description: 'The privacy policy governing use of the JHS website.' },
   '/terms-and-conditions': { title: `Terms & Conditions${suffix}`, description: 'Terms and conditions for use of the JHS website.' },
   '/terms-of-business': { title: `Terms of Business${suffix}`, description: 'Terms of business governing engagements with JHS.' },

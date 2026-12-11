@@ -56,7 +56,14 @@ function CountUp({ value, start }: { value: string; start: boolean }) {
     return () => cancelAnimationFrame(raf);
   }, [start, target]);
 
-  return <>{(grouped ? shown.toLocaleString("en-US") : String(shown)) + suffix}</>;
+  // Screen readers, search engines and text views always get the real figure. The moving number is
+  // drawn by CSS from data-shown, so it is never part of the page's text.
+  return (
+    <>
+      <span className="sr-only">{value}</span>
+      <span className="stats__count" aria-hidden="true" data-shown={(grouped ? shown.toLocaleString("en-US") : String(shown)) + suffix} />
+    </>
+  );
 }
 
 export default function Stats() {
@@ -178,7 +185,7 @@ export default function Stats() {
             <div className="stats__stat" key={i}>
               <div className="stats__stat-icon">{s.icon}</div>
               <div className="stats__stat-content">
-                <span className="stats__stat-number" aria-label={s.number}><CountUp value={s.number} start={isVisible} /></span>
+                <span className="stats__stat-number"><CountUp value={s.number} start={isVisible} /></span>
                 <span className="stats__stat-label">{s.label}</span>
               </div>
             </div>

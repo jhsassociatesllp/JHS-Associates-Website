@@ -46,6 +46,17 @@ jobs:
           python tests/test_vapt_report_oct2026.py
           python tests/test_rate_limit.py
 
+  outside-services:
+    name: New outside addresses on the website
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node frontend/scripts/check-outside-services.mjs
+      - run: node frontend/scripts/check-sub-processors.mjs
+
   python-dependencies:
     name: Python library vulnerabilities
     runs-on: ubuntu-latest

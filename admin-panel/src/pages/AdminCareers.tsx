@@ -54,6 +54,9 @@ type HrEmailStatus = {
 type Application = {
   id: string;
   hr_email_status?: HrEmailStatus | null;
+  // when the application and its résumé are due to be erased (Privacy Policy: unsuccessful candidates, one year)
+  retention?: { state: 'held' | 'open' | 'scheduled' | 'due'; deadline: string | null; reason: string; period: string; erasure_enabled: boolean } | null;
+  consent_record_id?: string | null;
   job_id?: string;
   job_title?: string;
   full_name: string;
@@ -1004,6 +1007,18 @@ const AdminCareers: React.FC = () => {
                 <Typography sx={{ color: '#6b7280', fontSize: 13 }}>Applied</Typography>
                 <Typography sx={{ textAlign: 'right' }}>{formatExact(viewApplication.created_at)}</Typography>
               </Stack>
+              {viewApplication.retention && (
+                <Stack direction="row" justifyContent="space-between" spacing={2}>
+                  <Typography sx={{ color: '#6b7280', fontSize: 13 }}>Resume kept until</Typography>
+                  <Typography sx={{ textAlign: 'right', fontWeight: 600, color: viewApplication.retention.state === 'due' ? '#b91c1c' : '#334155' }}>
+                    {viewApplication.retention.state === 'held'
+                      ? viewApplication.retention.reason
+                      : viewApplication.retention.deadline
+                        ? `${formatExact(viewApplication.retention.deadline)}${viewApplication.retention.state === 'due' ? ' (due now)' : ''}${viewApplication.retention.erasure_enabled ? '' : ' (automatic erasure is not switched on yet)'}`
+                        : 'No date yet. The one-year period starts when the application is rejected.'}
+                  </Typography>
+                </Stack>
+              )}
               <Stack>
                 <Typography sx={{ color: '#6b7280', fontSize: 13, mb: 0.5 }}>Remark</Typography>
                 <Typography sx={{ whiteSpace: 'pre-wrap' }}>{viewApplication.cover_letter || '—'}</Typography>

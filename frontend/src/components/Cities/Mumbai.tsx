@@ -8,6 +8,7 @@ import { mapEmbedUrlFor } from '../../utils/mapEmbedUrl'
 import { copyToClipboard } from '../../utils/copyToClipboard'
 import CityPartnerAvatar from './CityPartnerAvatar'
 import { useCityPartners } from '../../data/leadership'
+import MapEmbed from '../common/MapEmbed'
 
 /* ─── Partner Image Imports ─────────────────────────── */
 
@@ -385,7 +386,7 @@ export default function Mumbai() {
               <a href={`https://maps.google.com/?q=${encodeURIComponent(activeLocation.address)}`} target="_blank" rel="noopener noreferrer" className="mum-map-directions-btn">Get Directions →</a>
             </div>
             <div className="mum-map-wrap">
-              <iframe title={`JHS Mumbai ${activeLocation.name}`} src={activeLocation.mapUrl} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <MapEmbed title={`JHS Mumbai ${activeLocation.name}`} src={activeLocation.mapUrl} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             </div>
           </div>
         </div>

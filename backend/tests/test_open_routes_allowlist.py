@@ -33,6 +33,11 @@ PUBLIC_ON_PURPOSE = {
     ("POST", "/api/consulting/auth/google"),
     ("POST", "/api/contact/"),
     ("POST", "/api/cookie-consent/"),
+    ("POST", "/api/csp-report"),             # browsers report blocked content; stores no visitor data
+    ("GET", "/api/consent-notices"),         # the text printed on the forms
+    ("GET", "/api/rights/config"),
+    ("POST", "/api/rights/requests"),        # the public rights / grievance form
+    ("POST", "/api/rights/confirm"),         # the link in the acknowledgement email
     ("GET", "/api/events/"),
     ("GET", "/api/events/{event_id}"),
     ("GET", "/api/events/image/{image_id}"),
@@ -41,6 +46,7 @@ PUBLIC_ON_PURPOSE = {
     ("GET", "/api/excellencia/image/{image_id}"),
     ("GET", "/api/excellencia/{excellencia_id}"),
     ("POST", "/api/feedback/"),
+    ("POST", "/api/feedback/referee-objection"),   # the link in the notice sent to a referee
     ("GET", "/api/knowledge/"),
     ("GET", "/api/knowledge/image/{image_id}"),
     ("GET", "/api/knowledge/{knowledge_id}"),

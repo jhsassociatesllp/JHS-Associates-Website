@@ -24,10 +24,12 @@ const isGoogleReady = () =>
  * already present and marks "ready" immediately, before the script has
  * actually finished executing.
  */
-export function useGoogleIdentity(): boolean {
+export function useGoogleIdentity(enabled: boolean): boolean {
   const [ready, setReady] = useState(isGoogleReady)
 
   useEffect(() => {
+    // Nothing is requested from Google until the visitor opens a screen that needs it (DPDP).
+    if (!enabled) return
     if (isGoogleReady()) {
       setReady(true)
       return
@@ -54,7 +56,7 @@ export function useGoogleIdentity(): boolean {
       cancelled = true
       window.clearInterval(interval)
     }
-  }, [])
+  }, [enabled])
 
   return ready
 }

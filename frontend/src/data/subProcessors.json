@@ -1,0 +1,7 @@
+{
+  "_note": "Legal-controlled content. Fill this in only from Legal's approved processor file: one entry per processor, each with the contract reference Legal holds. Then set version, last_updated (e.g. \"1st January 2027\") and approved to true. npm run check:sub-processors checks the shape.",
+  "version": "sub-processors-placeholder-1",
+  "approved": false,
+  "last_updated": null,
+  "processors": []
+}

@@ -284,7 +284,7 @@ async def register(event_id: str, data: RegistrationCreate, ip: str) -> tuple[di
         "designation": data.designation,
         "city": data.city,
         "attended": False,
-        "consent": True,
+        "consent": data.consent,
         "ip_hash": hash_ip(ip),
         "created_at": now,
         "submitted_at_ist": submitted_at_ist(now),

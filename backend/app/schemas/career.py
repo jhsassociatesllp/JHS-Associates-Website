@@ -4,6 +4,7 @@ from typing import Any, Literal, Optional
 from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
 from app.utils.validation import Email, Name, Phone, ShortText, _text, optional_blank_to_none
+from app.utils.consent_texts import check_consent_version
 
 
 JobStatus = Literal["draft", "open", "closed"]
@@ -90,6 +91,14 @@ class ApplicationCreate(BaseModel):
     how_heard: HowHeard
     how_heard_detail: Optional[_text(1, 200)] = None
     consent: bool = False
+    consent_version: Optional[str] = Field(None, max_length=60)
+    notice_version: Optional[str] = Field(None, max_length=60)
+    consent_items: list[str] = Field(default_factory=list, max_length=10)
+
+    @field_validator("consent_version")
+    @classmethod
+    def _consent_version(cls, v: Optional[str]) -> Optional[str]:
+        return check_consent_version(v)
 
     @field_validator(
         "job_id", "current_location", "experience_years", "cover_letter", "place_of_residence",
@@ -154,6 +163,9 @@ class ApplicationResponse(ApplicationFields):
     ats_scored_at: Optional[datetime] = None
     # how the "new application" email to HR went: {to, ok, results[{to, ok, method, error}], at}
     hr_email_status: Optional[dict[str, Any]] = None
+    # when this application is due to be erased {state, deadline, reason, period, erasure_enabled}
+    retention: Optional[dict[str, Any]] = None
+    consent_record_id: Optional[str] = None
     status: ApplicationStatus
     created_at: datetime
     updated_at: datetime

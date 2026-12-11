@@ -34,6 +34,9 @@ class ConsultationRequestCreate(BaseModel):
     message: Optional[str] = Field(None, max_length=2000)
     source: BookingSource = "services_card"
     source_page: Optional[str] = Field(None, max_length=200)
+    consent_version: Optional[str] = Field(None, max_length=60)
+    notice_version: Optional[str] = Field(None, max_length=60)
+    consent_items: list[str] = Field(default_factory=list, max_length=10)
 
     @field_validator("source_page")
     @classmethod

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { EVENT_CONSENT_VERSION } from './consent'
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '/api'
 
@@ -132,6 +133,9 @@ export interface RegistrationInput {
   city: string
   consent: boolean
   website: string
+  consent_version?: string
+  notice_version?: string
+  consent_items?: string[]
 }
 
 export async function registerForEvent(id: string, input: RegistrationInput): Promise<RegistrationResult> {
@@ -139,6 +143,7 @@ export async function registerForEvent(id: string, input: RegistrationInput): Pr
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
+      consent_version: EVENT_CONSENT_VERSION,
       ...input,
       organization: input.organization || null,
       designation: input.designation || null,

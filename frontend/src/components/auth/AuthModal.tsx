@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { X, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react'
 import { useSiteAuth } from '../../context/SiteAuthContext'
 import { useGoogleIdentity, getGoogleIdentity } from '../../hooks/useGoogleIdentity'
+import ConsentBlock from '../common/ConsentBlock'
+import { useConsent } from '../../hooks/useConsent'
+import { SIGNUP_CONSENT_VERSION } from '../../data/consent'
 import './AuthModal.css'
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID as string
@@ -19,9 +22,14 @@ export default function AuthModal() {
   const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [agreeTerms, setAgreeTerms] = useState(false)
+  const consent = useConsent('signup', SIGNUP_CONSENT_VERSION, {
+    active: isAuthModalOpen,
+    legacyMessage: 'Please agree to the Terms & Conditions and Privacy Policy.',
+  })
+  /** A Google sign-in that would create an account, waiting for the notice to be accepted. */
+  const [googleCredential, setGoogleCredential] = useState('')
 
-  const googleReady = useGoogleIdentity()
+  const googleReady = useGoogleIdentity(isAuthModalOpen)
   const googleButtonRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -29,14 +37,20 @@ export default function AuthModal() {
       setError('')
       setNotice('')
       setMode('signin')
+      setGoogleCredential('')
+      consent.reset()
     }
-  }, [isAuthModalOpen])
+  }, [isAuthModalOpen, consent.reset])
 
   const onGoogleCredential = async (response: { credential: string }) => {
     setError('')
     setSubmitting(true)
     try {
-      await loginWithGoogle(response.credential)
+      if (await loginWithGoogle(response.credential) === 'consent_needed') {
+        consent.reset()
+        setGoogleCredential(response.credential)
+        return
+      }
       closeAuthModal()
     } catch {
       setError('Google sign-in failed. Please try again.')
@@ -55,12 +69,12 @@ export default function AuthModal() {
       theme: 'outline', size: 'large', width: 320, text: 'continue_with',
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAuthModalOpen, googleReady, mode])
+  }, [isAuthModalOpen, googleReady, mode, googleCredential])
 
   if (!isAuthModalOpen) return null
 
   const resetFields = () => {
-    setFirstName(''); setLastName(''); setEmail(''); setPassword(''); setAgreeTerms(false)
+    setFirstName(''); setLastName(''); setEmail(''); setPassword(''); consent.reset()
   }
 
   const switchMode = (next: Mode) => {
@@ -74,21 +88,21 @@ export default function AuthModal() {
     e.preventDefault()
     setError('')
 
-    if (mode === 'signup' && !agreeTerms) {
-      setError('Please agree to the Terms & Conditions and Privacy Policy.')
+    if (mode === 'signup' && consent.problem) {
+      setError(consent.problem)
       return
     }
 
     setSubmitting(true)
     try {
       if (mode === 'signup') {
-        await signup({ first_name: firstName, last_name: lastName, email, password, agree_terms: agreeTerms })
+        await signup({ first_name: firstName, last_name: lastName, email, password, ...consent.payload, agree_terms: consent.ok })
         // Account created - now ask them to sign in with it (the email stays filled in).
         setMode('signin')
         setPassword('')
         setFirstName('')
         setLastName('')
-        setAgreeTerms(false)
+        consent.reset()
         setNotice('Account created successfully. Please sign in to continue.')
         return
       }
@@ -96,6 +110,21 @@ export default function AuthModal() {
       closeAuthModal()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const finishGoogleSignup = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (consent.problem) { setError(consent.problem); return }
+    setError('')
+    setSubmitting(true)
+    try {
+      await loginWithGoogle(googleCredential, consent.payload)
+      closeAuthModal()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google sign-in failed. Please try again.')
     } finally {
       setSubmitting(false)
     }
@@ -114,11 +143,21 @@ export default function AuthModal() {
           <X size={18} />
         </button>
 
-        <h2 className="am-title">{mode === 'signup' ? 'Sign Up For An Account' : 'Log In To Your Account'}</h2>
+        <h2 className="am-title">{mode === 'signup' || googleCredential ? 'Sign Up For An Account' : 'Log In To Your Account'}</h2>
         {authModalIntent && (
           <p className="am-intent">Sign in to {authModalIntent}</p>
         )}
 
+        {googleCredential ? (
+        <form className="am-form" onSubmit={finishGoogleSignup}>
+          <ConsentBlock consent={consent} id="am-google-consent" onTick={() => setError('')} />
+          {error && <p className="am-error"><AlertCircle size={13} /> {error}</p>}
+          <button type="submit" className="am-submit" disabled={submitting}>
+            {submitting ? <Loader2 size={16} className="am-spin" /> : 'CREATE ACCOUNT'}
+          </button>
+          <button type="button" className="am-switch" onClick={() => { setGoogleCredential(''); setError('') }}>Cancel</button>
+        </form>
+        ) : (
         <form className="am-form" onSubmit={handleSubmit}>
           {mode === 'signup' && (
             <div className="am-row">
@@ -152,15 +191,17 @@ export default function AuthModal() {
           </label>
 
           {mode === 'signup' && (
-            <label className="am-terms">
-              <input type="checkbox" checked={agreeTerms} onChange={(e) => setAgreeTerms(e.target.checked)} />
-              <span>
-                I agree to the JHS{' '}
-                <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>{' '}
-                and{' '}
-                <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
-              </span>
-            </label>
+            <ConsentBlock consent={consent} id="am-consent" onTick={() => setError('')} fallback={(
+              <label className="am-terms">
+                <input type="checkbox" checked={consent.checked} onChange={(e) => consent.setChecked(e.target.checked)} />
+                <span>
+                  I agree to the JHS{' '}
+                  <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>{' '}
+                  and{' '}
+                  <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+                </span>
+              </label>
+            )} />
           )}
 
           {notice && !error && <p className="am-notice"><CheckCircle2 size={14} /> {notice}</p>}
@@ -182,6 +223,7 @@ export default function AuthModal() {
             <p className="am-error"><AlertCircle size={13} /> Google Sign-In is not configured.</p>
           )}
         </form>
+        )}
       </div>
     </div>
   )

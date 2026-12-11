@@ -2,6 +2,8 @@ from app.utils.validation import GUARD_FIELDS
 from app.utils.timestamps import submitted_at_ist
 from app.database.connection import get_database
 from app.schemas.feedback import FeedbackCreate, FeedbackResponse
+from app.controllers import referee
+from app.utils import consent_notices
 from app.services.email_service import notify_hr_new_feedback
 from datetime import datetime, timezone
 
@@ -12,6 +14,13 @@ async def create_feedback(feedback: FeedbackCreate) -> FeedbackResponse:
     # Prepare document
     feedback_dict = feedback.model_dump(exclude=GUARD_FIELDS)
     feedback_dict["consent_at"] = datetime.now(timezone.utc)
+    # Referees: only filled rows, each with an id and a contact status (see controllers/referee.py)
+    feedback_dict["references"] = await referee.prepare(feedback_dict.get("references") or [])
+    # Publication of the testimonial needs its own tick. Without the notices no tick is offered: "not recorded".
+    if consent_notices.enabled():
+        feedback_dict["testimonial_publication"] = {
+            "consent": bool(feedback_dict.get("testimonial")) and "publish_testimonial" in (feedback.consent_items or []),
+            "at": datetime.now(timezone.utc)}
     feedback_dict["created_at"] = datetime.now(timezone.utc)
     feedback_dict["submitted_at_ist"] = submitted_at_ist(feedback_dict["created_at"])
     

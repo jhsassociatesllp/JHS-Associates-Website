@@ -52,6 +52,10 @@ from app.routes.email_health import router as email_health_router
 from app.routes.exports import router as exports_router
 from app.routes.dashboard import router as dashboard_router
 from app.routes.daily_report import router as daily_report_router
+from app.routes.consent_records import router as consent_records_router
+from app.routes.rights import router as rights_router
+from app.routes.csp_report import router as csp_report_router
+from app.routes.consent_notices import router as consent_notices_router
 
 
 @asynccontextmanager
@@ -71,7 +75,13 @@ async def lifespan(app: FastAPI):
     if settings.daily_report_enabled:
         from app.controllers.daily_report import worker_loop as daily_report_loop
         report_worker = asyncio.create_task(daily_report_loop())   # emails the Founder yesterday's report every morning
+    retention_worker = None
+    if settings.retention_erasure_enabled:
+        from app.controllers.retention import worker_loop as retention_loop
+        retention_worker = asyncio.create_task(retention_loop())   # erases records past their retention period
     yield
+    if retention_worker:
+        retention_worker.cancel()
     if worker:
         worker.cancel()
     if report_worker:
@@ -255,6 +265,10 @@ api_router.include_router(email_health_router) # EMAIL HEALTH (Super Admin only)
 api_router.include_router(exports_router)      # EXCEL EXPORTS (Super Admin / HR Admin)
 api_router.include_router(dashboard_router)    # LIVE DASHBOARD NUMBERS
 api_router.include_router(daily_report_router) # FOUNDER DAILY REPORT (test / preview)
+api_router.include_router(consent_records_router) # PROOF OF CONSENT (Super Admin / HR Admin)
+api_router.include_router(rights_router)          # RIGHTS REQUESTS, ACCOUNT DATA, RETENTION
+api_router.include_router(csp_report_router)      # CONTENT-SECURITY-POLICY REPORTS
+api_router.include_router(consent_notices_router) # FORM NOTICES
 
 app.include_router(api_router)
 

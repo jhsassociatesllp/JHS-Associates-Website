@@ -6,6 +6,8 @@ from typing import List, Optional
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile, status
 from app.utils.netutil import client_ip
+from app.utils import consent_notices
+from app.controllers import consent_record
 from fastapi.responses import Response, StreamingResponse
 
 from app.auth.deps import require_roles
@@ -200,6 +202,8 @@ async def register_for_event(event_id: str, data: RegistrationCreate, request: R
     if data.website.strip():
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid request")
 
+    consent_notices.require("event_registration", data.notice_version, data.consent_version, data.consent_items)
+
     try:
         view, doc, reference = await ctrl.register(event_id, data, ip)
     except ValueError:
@@ -207,6 +211,9 @@ async def register_for_event(event_id: str, data: RegistrationCreate, request: R
     except ctrl.RegistrationError as err:
         raise HTTPException(status_code=err.status_code, detail=err.detail)
 
+    await consent_record.record(request, "event_registration", f"{event_id}:{reference}", name=data.name,
+                                email=str(data.email), phone=data.phone, consent_version=data.consent_version,
+                                notice_version=data.notice_version, consent_items=data.consent_items)
     await notify_event_registration(doc, data.name, str(data.email), reference)
     return {
         "message": "You are registered",

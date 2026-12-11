@@ -1,0 +1,112 @@
+/* Notice panel and consent ticks, in the same look as the cookie banner */
+.cn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0 6px;
+  text-align: left;
+}
+
+.cn-notice {
+  padding: 14px 16px;
+  background: #f8fafd;
+  border: 1px solid #e3e9f3;
+  border-radius: 12px;
+}
+
+.cn-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f2340;
+}
+
+.cn-notice dl { margin: 0; }
+.cn-notice dl > div + div { margin-top: 6px; }
+
+.cn-notice dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1e3a5f;
+}
+
+.cn-notice dd {
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #4a5872;
+  overflow-wrap: anywhere;
+}
+
+.cn .cn-item {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #4a5872;
+  cursor: pointer;
+}
+
+.cn .cn-item input {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  margin: 3px 0 0;
+  padding: 0;
+  flex-shrink: 0;
+  accent-color: #1e3a5f;
+}
+
+.cn .cn-item a {
+  color: #1e3a5f;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.cn-item b { color: #D62049; }
+.cn-item em { color: #8a96aa; font-style: normal; }
+
+.cn-error {
+  font-size: 12px;
+  color: #D62049;
+}
+
+/* Language of the notice */
+.cn-lang {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.cn-lang__btn {
+  padding: 4px 12px;
+  border: 1px solid #c9d3e3;
+  border-radius: 100px;
+  background: #fff;
+  color: #1e3a5f;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cn-lang__btn--on {
+  background: #0f2340;
+  border-color: #0f2340;
+  color: #fff;
+}
+.cn-unavailable {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff6e0;
+  color: #6b4a00;
+  font-size: 12.5px;
+  line-height: 1.5;
+}

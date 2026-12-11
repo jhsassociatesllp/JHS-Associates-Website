@@ -8,6 +8,7 @@ import { mapEmbedUrl } from '../../utils/mapEmbedUrl'
 import { copyToClipboard } from '../../utils/copyToClipboard'
 import CityPartnerAvatar from './CityPartnerAvatar'
 import { useCityPartners } from '../../data/leadership'
+import MapEmbed from '../common/MapEmbed'
 
 /* ─── Partner Image Imports ─────────────────────────── */
 
@@ -396,7 +397,7 @@ export default function Gujarat() {
               <a href={`https://maps.google.com/?q=${encodeURIComponent(activeLocation.address)}`} target="_blank" rel="noopener noreferrer" className="ahm-map-directions-btn">Get Directions →</a>
             </div>
             <div className="ahm-map-wrap">
-              <iframe title={`JHS ${activeLocation.name} Office`} src={activeLocation.mapUrl} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <MapEmbed title={`JHS ${activeLocation.name} Office`} src={activeLocation.mapUrl} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             </div>
           </div>
         </div>

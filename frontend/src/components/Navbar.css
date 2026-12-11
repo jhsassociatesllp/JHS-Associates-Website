@@ -4,7 +4,6 @@
    Left: nav list  |  Right: 2-col sub-item grid
    ================================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
 /* ── Variables ─────────────────────────────────────────────── */
 :root {
@@ -335,6 +334,11 @@
   border: none;
   cursor: pointer;
   padding: 4px 2px;
+}
+
+a.nb__account-logout {
+  color: #0f2340;
+  text-decoration: none;
 }
 
 /* ================================================================

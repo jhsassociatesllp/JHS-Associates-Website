@@ -13,6 +13,7 @@ from fastapi import HTTPException, Request
 from pydantic import AfterValidator, BaseModel, EmailStr, Field, StringConstraints, field_validator
 
 from app.config.settings import settings
+from app.utils.consent_texts import check_consent_version
 from app.utils.netutil import client_ip, throttle
 
 
@@ -60,6 +61,14 @@ class FormGuard(BaseModel):
     website: Optional[str] = Field(None, max_length=200)             # honeypot: real users never see or fill it
     cf_turnstile_token: Optional[str] = Field(None, max_length=4096)
     consent: bool = False
+    consent_version: Optional[str] = Field(None, max_length=60)       # which wording the visitor ticked
+    notice_version: Optional[str] = Field(None, max_length=60)        # which notice was shown above the ticks
+    consent_items: list[str] = Field(default_factory=list, max_length=10)
+
+    @field_validator("consent_version")
+    @classmethod
+    def _consent_version(cls, value: Optional[str]) -> Optional[str]:
+        return check_consent_version(value)
 
     @field_validator("consent")
     @classmethod
@@ -69,7 +78,7 @@ class FormGuard(BaseModel):
         return value
 
 
-GUARD_FIELDS = {"website", "cf_turnstile_token"}
+GUARD_FIELDS = {"website", "cf_turnstile_token", "consent_version", "notice_version", "consent_items"}
 
 
 async def _verify_turnstile(token: Optional[str], ip: str) -> bool:

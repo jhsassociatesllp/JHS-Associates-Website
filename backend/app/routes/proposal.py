@@ -1,5 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from app.utils.validation import guard_form
+from app.utils import consent_notices
+from app.controllers import consent_record
 from app.auth.deps import get_current_user, require_roles
 from app.schemas.admin import AdminInDB, AdminRole
 from app.schemas.proposal import ProposalCreate, ProposalResponse, ProposalStatusUpdate
@@ -15,8 +17,11 @@ router = APIRouter(prefix="/proposal", tags=["Proposal"])
 @router.post("/", response_model=ProposalResponse, status_code=status.HTTP_201_CREATED)
 async def submit_proposal(request: Request, proposal: ProposalCreate, user: dict = Depends(get_current_user)):
     await guard_form(request, proposal, "proposal", per_hour=15, per_minute=3, dup=proposal.email + proposal.subject + proposal.message)
+    consent_notices.require("proposal", proposal.notice_version, proposal.consent_version, proposal.consent_items)
     try:
         result = await create_proposal(proposal, user)
+        await consent_record.record(request, "proposal", result, name=f"{proposal.first_name} {proposal.last_name}", email=proposal.email,
+                                    phone=proposal.phone, account_email=user["email"], consent_version=proposal.consent_version, notice_version=proposal.notice_version, consent_items=proposal.consent_items)
         return result
     except Exception as e:
         raise HTTPException(

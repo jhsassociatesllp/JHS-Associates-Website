@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "check:outside-services": "node scripts/check-outside-services.mjs",
+    "check:sub-processors": "node scripts/check-sub-processors.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -1,5 +1,13 @@
 import LegalPage from './LegalPage'
 import type { LegalBlock } from './LegalPage'
+import { COOKIE_TABLE_HEADERS, cookieTableRows } from '../../data/cookies'
+import { FIRM_ADDRESS } from '../../data/firm'
+import { PRIVACY_TOOLS, RIGHTS_PATH, SUBPROCESSORS_PATH } from '../../data/features'
+import { BOARD_COMPLAINT, PRIVACY_RIGHTS, RESPONSE_STANDARD } from '../../data/privacyRights'
+
+const PROCESSORS_LINK: LegalBlock[] = PRIVACY_TOOLS ? [{ type: 'link', to: SUBPROCESSORS_PATH, label: 'See the list of processors' }] : []
+
+const RIGHTS_LINK: LegalBlock[] = PRIVACY_TOOLS ? [{ type: 'link', to: RIGHTS_PATH, label: 'Exercise Your Rights / Raise a Grievance' }] : []
 
 const blocks: LegalBlock[] = [
   { type: 'p', text: "This Policy also explains Your privacy rights and how the law protects You. Please read it carefully before using the Service." },
@@ -22,7 +30,7 @@ const blocks: LegalBlock[] = [
       { term: "Device", desc: "Any device that can access the Service, such as a computer, cellphone, or digital tablet." },
       { term: "Digital Personal Data", desc: "Personal Data in digital form, as defined under the Digital Personal Data Protection Act, 2023 (“DPDP Act”)." },
       { term: "Engagement Data", desc: "Documents, financial records, and other information provided by a Client to the Firm for the purpose of, and in the course of, Professional Services rendered under an Engagement Letter." },
-      { term: "Firm (“the Firm”, “JHS”, “We”, “Us” or “Our”)", desc: "Refers to JHS & Associates LLP, having its registered office at B Wing, 4th Floor, Navkar Chambers, Marol Naka Metro Station, Andheri (East), Mumbai – 400059, Maharashtra, India." },
+      { term: "Firm (“the Firm”, “JHS”, “We”, “Us” or “Our”)", desc: `Refers to JHS & Associates LLP, having its registered office at ${FIRM_ADDRESS}, Maharashtra, India.` },
       { term: "Grievance Officer / Point of Contact", desc: "The person designated by the Firm under Section 14 of this Policy to address grievances relating to the processing of Personal Data and to act as the point of contact for Data Principals in relation to the exercise of their rights (Sections 8(9) and 8(10) of the DPDP Act)." },
       { term: "Personal Data", desc: "Any data about a living individual who is identifiable by or in relation to such data." },
       { term: "Processing", desc: "A wholly or partly automated operation or set of operations performed on Digital Personal Data, including collection, recording, organisation, structuring, storage, adaptation, retrieval, use, alignment, combination, indexing, sharing, disclosure, erasure, or destruction." },
@@ -107,6 +115,7 @@ const blocks: LegalBlock[] = [
       "In connection with a merger, restructuring, or sale of all or substantially all of the Firm’s assets, in which case Personal Data collected may be disclosed to the relevant successor entity, subject to this Policy.",
     ],
   },
+  ...PROCESSORS_LINK,
 
   { type: 'h2', text: "6. Data Transfer, Governing Law and Jurisdiction" },
   { type: 'h3', text: "6.1 Location of Processing" },
@@ -122,13 +131,8 @@ const blocks: LegalBlock[] = [
   { type: 'h3', text: "7.2 Categories of Cookies We Use" },
   {
     type: 'table',
-    headers: ["Category", "Purpose", "Cookies (name – provider – purpose – duration)", "Typical Duration"],
-    rows: [
-      ["Strictly Necessary", "Required for the Website to function (navigation, security, load balancing); cannot be disabled", "jhs_cookie_consent – JHS & Associates LLP (first-party) – remembers Your cookie choice, using an anonymous ID – 12 months\njhs_disclaimer_accepted – JHS & Associates LLP (first-party) – remembered the earlier disclaimer acknowledgement; no longer set, but may still exist in the browsers of earlier visitors – 12 months\nLocal storage: site_token, site_user – JHS & Associates LLP (first-party) – keep a signed-in visitor logged in; the sign-in expires after 24 hours – until sign-out", "Up to 12 months; sign-in storage until sign-out"],
-      ["Performance / Analytics", "Help Us understand how visitors use the Website, to improve content and navigation", "None currently set by the Website.", "Not applicable"],
-      ["Functional", "Remember Your preferences (e.g., language, region) to enhance Your experience", "jhs_lang (local storage) – JHS & Associates LLP (first-party) – remembers Your language, only if You allow preference cookies – until cleared\ngoogtrans – Google Translate – stores the language You choose, only if You change the language – browser session (controlled by Google)\ng_state – Google Sign-In – stores sign-in prompt state; set by Google's script on the Website – duration set by Google\nGoogle Maps – Google – may set its own cookies from within embedded map frames; these belong to Google – as set by Google", "Browser session, or until cleared; Google-set cookies as set by Google"],
-      ["Targeting / Marketing", "Used, where deployed, to measure the effectiveness of Our publications/outreach; deployed only with Your consent", "None currently set by the Website.", "Not applicable"],
-    ],
+    headers: COOKIE_TABLE_HEADERS,
+    rows: cookieTableRows(),
   },
   { type: 'h3', text: "7.3 Managing Your Cookie Preferences" },
   { type: 'p', text: "Where the Website deploys a cookie consent/preference tool, You may accept, reject, or customise non-essential cookie categories at any time through that tool. Independently of any such tool, You can instruct Your browser to refuse all Cookies, delete existing Cookies, or notify You when a Cookie is being set. If You do not accept certain Cookies, some parts of Our Service may not function as intended." },
@@ -154,18 +158,9 @@ const blocks: LegalBlock[] = [
 
   { type: 'h2', text: "10. Your Data Protection Rights" },
   { type: 'p', text: "Depending on applicable law, including the DPDP Act and rules made thereunder, You may have the following rights in relation to Your Personal Data:" },
-  {
-    type: 'ul',
-    items: [
-      "**Right to access:** Request a summary of the Personal Data We hold about You and the Processing activities undertaken in respect of it.",
-      "**Right to correction and completion:** Request correction of inaccurate or misleading Personal Data, completion of incomplete Personal Data, and updating of Personal Data.",
-      "**Right to erasure:** Request erasure of Personal Data that is no longer necessary for the purpose for which it was collected, subject to Our legal, regulatory, and professional retention obligations described in Section 4.",
-      "**Right to grievance redressal:** Register a grievance regarding the handling of Your Personal Data with Our Grievance Officer (Section 14) before escalating the matter to the Data Protection Board of India. We will respond to Your grievance within ninety (90) days of receiving it.",
-      "**Right to nominate:** Nominate another individual to exercise Your rights under the DPDP Act in the event of Your death or incapacity, by writing to Us at the contact details in Section 14.",
-      "**Right to withdraw consent:** Where Processing is based on Your consent, withdraw such consent at any time, as easily as it was given (for example, by writing to Us at the contact details in Section 14 or by using the unsubscribe link or cookie preference tool, where available), without affecting the lawfulness of Processing carried out before withdrawal, and without affecting Our right to continue Processing to the extent permitted on another lawful basis (for example, a legal obligation).",
-    ],
-  },
-  { type: 'p', text: "These rights may be limited in certain circumstances for example, where the Firm is required to retain Engagement Data to comply with statutory, regulatory, or professional obligations, including under the Companies Act, 2013, tax legislation, or standards issued by the ICAI. To exercise any of the above rights, or to make a grievance, please write to Us at the contact details in Section 14. If You remain dissatisfied with Our response, You may complain to the Data Protection Board of India in the manner prescribed under the DPDP Act and the rules made thereunder." },
+  { type: 'ul', items: PRIVACY_RIGHTS.map((r) => `**${r.title}:** ${r.text}`) },
+  { type: 'p', text: "These rights may be limited in certain circumstances for example, where the Firm is required to retain Engagement Data to comply with statutory, regulatory, or professional obligations, including under the Companies Act, 2013, tax legislation, or standards issued by the ICAI. To exercise any of the above rights, or to make a grievance, please write to Us at the contact details in Section 14. " + BOARD_COMPLAINT },
+  ...RIGHTS_LINK,
 
   { type: 'h2', text: "11. Security of Your Personal Data" },
   { type: 'p', text: "The security of Your Personal Data is important to Us. We use commercially reasonable administrative, technical, and organisational measures to protect Your Personal Data, and only authorised Firm personnel are provided access to Personal Data, subject to confidentiality obligations. However, no method of transmission over the internet, or method of electronic storage, is 100% secure, and We cannot guarantee its absolute security." },
@@ -185,10 +180,11 @@ const blocks: LegalBlock[] = [
     items: [
       "Grievance Officer: Maaz Quraishi",
       "Email: maaz.quraishi@jhsassociates.in",
-      "Address: JHS & Associates LLP, B Wing, 4th Floor, Navkar Chambers, Marol Naka Metro Station, Andheri (East), Mumbai - 400059, Maharashtra, India",
+      `Address: JHS & Associates LLP, ${FIRM_ADDRESS}, Maharashtra, India`,
     ],
   },
-  { type: 'p', text: "The Firm will acknowledge and respond to grievances within ninety (90) days of receipt, or within any shorter timeline prescribed under the DPDP Act and rules made thereunder." },
+  { type: 'p', text: RESPONSE_STANDARD },
+  ...RIGHTS_LINK,
 ]
 
 export default function PrivacyPolicy() {

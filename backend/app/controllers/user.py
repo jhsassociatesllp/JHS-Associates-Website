@@ -26,6 +26,11 @@ async def get_user_by_email(email: str) -> Optional[dict]:
     return await db[USERS_COLLECTION].find_one({"email": email})
 
 
+async def set_publications(email: str, wanted: bool) -> None:
+    """The optional tick at sign-up: refusing it must really mean no publication emails."""
+    await get_database()[USERS_COLLECTION].update_one({"email": email}, {"$set": {"notify_new_insights": wanted}})
+
+
 async def create_user_with_password(data: UserSignup) -> dict:
     db = get_database()
 

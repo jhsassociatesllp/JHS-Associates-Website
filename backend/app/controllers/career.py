@@ -8,6 +8,7 @@ from bson import ObjectId
 from bson.errors import InvalidId
 from motor.motor_asyncio import AsyncIOMotorGridFSBucket
 
+from app.config.settings import settings
 from app.database.connection import get_database
 from app.utils.timestamps import submitted_at_ist
 from app.schemas.career import (
@@ -17,6 +18,7 @@ from app.schemas.career import (
     JobUpdate,
 )
 from app.services import ats
+from app.utils.retention_rules import RULES
 from app.services.email_service import notify_hr_new_application
 
 logger = logging.getLogger(__name__)
@@ -36,6 +38,38 @@ def _object_id(value: str) -> ObjectId:
 def _serialize(doc: dict) -> dict:
     doc["id"] = str(doc.pop("_id"))
     return doc
+
+
+def _with_retention(doc: dict) -> dict:
+    """Adds when this application is due to be erased (HR sees the Policy's one-year promise)."""
+    from app.controllers import retention   # imported here: retention itself imports from the controllers
+    state, deadline, reason = retention.evaluate(APPLICATIONS_COLLECTION, {"_id": None, **doc}, datetime.now(timezone.utc))
+    doc["retention"] = {"state": state, "deadline": deadline, "reason": reason,
+                        "period": RULES["applications"]["policy_period"], "erasure_enabled": settings.retention_erasure_enabled}
+    return doc
+
+
+async def tag_resume(application: dict, consent_record_id: Optional[str] = None) -> None:
+    """The label on a stored résumé: where it came from, what it belongs to and which rule erases it.
+    Kept in step with the application (see update_application_status) so erasure can be checked file by file.
+    The application is already saved, so a failure here is logged, never shown to the applicant."""
+    try:
+        from app.controllers import retention
+        db = get_database()
+        application_id = application.get("id") or str(application["_id"])
+        if consent_record_id:
+            await db[APPLICATIONS_COLLECTION].update_one({"_id": _object_id(application_id)},
+                                                         {"$set": {"consent_record_id": consent_record_id}})
+        if not application.get("resume_file_id"):
+            return
+        _, deadline, _ = retention.evaluate(APPLICATIONS_COLLECTION, {"_id": None, **application}, datetime.now(timezone.utc))
+        tag = {"metadata.origin": "application", "metadata.application_id": application_id,
+               "metadata.retention_rule": "applications", "metadata.retention_deadline": deadline}
+        if consent_record_id:
+            tag["metadata.consent_record_id"] = consent_record_id
+        await db[RESUME_BUCKET + ".files"].update_one({"_id": _object_id(application["resume_file_id"])}, {"$set": tag})
+    except Exception:
+        logger.error("RESUME LABEL NOT SAVED: application=%s", application.get("id") or application.get("_id"), exc_info=True)
 
 
 async def create_job(data: JobCreate, created_by: Optional[str] = None) -> dict:
@@ -154,7 +188,7 @@ async def create_application(data: ApplicationCreate, applicant: Optional[dict] 
         return None
 
     now = datetime.now(timezone.utc)
-    payload = data.model_dump()
+    payload = data.model_dump(exclude={"consent_version", "notice_version", "consent_items"})
     payload["consent_at"] = now
     payload["job_title"] = job["title"] if job else None
     payload["status"] = "new"
@@ -187,7 +221,7 @@ async def create_application_with_resume(
         return None
 
     now = datetime.now(timezone.utc)
-    payload = data.model_dump()
+    payload = data.model_dump(exclude={"consent_version", "notice_version", "consent_items"})
     payload["consent_at"] = now
     payload["job_title"] = job["title"] if job else None
     payload["status"] = "new"
@@ -209,6 +243,8 @@ async def create_application_with_resume(
             "candidate_email": data.email,
             "content_type": resume_content_type,
             "uploaded_at": now,
+            "origin": "application",          # the only way a file is kept; the check-only path stores nothing
+            "retention_rule": "applications",
         },
     )
 
@@ -226,7 +262,8 @@ async def create_application_with_resume(
     await notify_hr_new_application(payload, job["title"] if job else "General Application")
 
     created = await db[APPLICATIONS_COLLECTION].find_one({"_id": result.inserted_id})
-    return _serialize(created)
+    await tag_resume(created)
+    return _with_retention(_serialize(created))
 
 
 async def list_applications(job_id: Optional[str] = None) -> list[dict]:
@@ -238,7 +275,7 @@ async def list_applications(job_id: Optional[str] = None) -> list[dict]:
     # Best ATS matches first (60%+ by score), then the rest, then unreadable resumes,
     # then applications with no vacancy; newest first within equal scores.
     applications.sort(key=_ats_sort_key)
-    return [_serialize(d) for d in applications]
+    return [_with_retention(_serialize(d)) for d in applications]
 
 
 async def update_application_status(
@@ -260,7 +297,9 @@ async def update_application_status(
         return None
 
     doc = await db[APPLICATIONS_COLLECTION].find_one({"_id": object_id})
-    return _serialize(doc) if doc else None
+    if doc:
+        await tag_resume(doc)   # the deadline starts when the application is rejected
+    return _with_retention(_serialize(doc)) if doc else None
 
 
 async def get_application_resume(application_id: str) -> Optional[dict]:

@@ -4,6 +4,8 @@ import { MapPin, Mail, Phone } from 'lucide-react'
 import { imageUrl } from '../utils/imageUrl'
 import LazyImage from './common/LazyImage'
 import { OPEN_COOKIE_SETTINGS } from './common/CookieConsent'
+import { FIRM_ADDRESS } from '../data/firm'
+import { PRIVACY_TOOLS, RIGHTS_PATH } from '../data/features'
 
 /* ─── Column Data ────────────────────────────────────── */
 const INSIGHTS = [
@@ -139,7 +141,7 @@ export default function Footer() {
             <ul className="footer__contact-list">
               <li>
                 <MapPin size={16} className="footer__contact-icon" />
-                <span>Unit No. B-406 to 410, Navkar Chambers, Marol Naka Metro, Andheri (East), Mumbai – 400059</span>
+                <span>{FIRM_ADDRESS}</span>
               </li>
               <li>
                 <Mail size={16} className="footer__contact-icon" />
@@ -161,6 +163,7 @@ export default function Footer() {
           {/* <p className="footer__copy">Copyright © {year} JHS All rights reserved. </p> */}
           <div className="footer__legal">
             <Link to="/privacy-policy">Privacy Policy</Link>
+            {PRIVACY_TOOLS && <Link to={RIGHTS_PATH}>Your Rights / Grievance</Link>}
             <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
             <Link to="/terms-of-business">Terms of Business</Link>
             <Link to="/posh-policy">POSH Policy</Link>

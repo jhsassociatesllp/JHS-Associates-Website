@@ -98,6 +98,16 @@ class Settings(BaseSettings):
     daily_report_recipients: str = "vasu.gadde@jhsassociates.in"   # comma-separated
     daily_report_hour: int = 10                                      # Indian time (IST), 0-23
 
+    # Privacy tools (DPDP Act): the public rights / grievance form and "my account data".
+    # On for staging; switch on for the live site once Legal has approved the response times and wording.
+    privacy_tools_enabled: bool = False
+    grievance_officer_email: str = "maaz.quraishi@jhsassociates.in"   # as published in the Privacy Policy, section 14
+    rights_response_days: int = 90                                      # the Policy's published figure
+    # Automatic erasure at the end of the retention periods. OFF: nothing is ever deleted until this is switched on.
+    retention_erasure_enabled: bool = False
+    # Notice panel and separate consent ticks on every form. Keep false on the live site until the wording is approved.
+    consent_notices_enabled: bool = False
+
     # MSG91 SMS (mobile OTP for appointment booking). Template id + auth key from MSG91.
     msg91_auth_key: str = ""
     msg91_template_id: str = ""

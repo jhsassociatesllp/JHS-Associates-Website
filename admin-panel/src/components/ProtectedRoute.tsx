@@ -1,9 +1,10 @@
 import { Box, CircularProgress } from '@mui/material';
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export const ProtectedRoute = () => {
-  const { isAuthenticated, initializing } = useAuth();
+  const { isAuthenticated, initializing, user } = useAuth();
+  const { pathname } = useLocation();
 
   // A stored token is still being verified against /admin/me — showing this
   // briefly instead of redirecting is what stops a page refresh (and the
@@ -19,6 +20,11 @@ export const ProtectedRoute = () => {
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
+  }
+
+  // The Grievance Officer has two pages; the server refuses everything else for this role anyway.
+  if (user?.role === 'grievance_officer' && pathname !== '/consent-records' && pathname !== '/rights-requests') {
+    return <Navigate to="/consent-records" replace />;
   }
 
   return <Outlet />;

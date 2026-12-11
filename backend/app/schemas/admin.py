@@ -6,6 +6,7 @@ class AdminRole(str, Enum):
     ADMIN = "admin"
     SUPER_ADMIN = "super_admin"
     HR_ADMIN = "hr_admin"
+    GRIEVANCE_OFFICER = "grievance_officer"   # may only view and export consent records
 
 class AdminLogin(BaseModel):
     email: EmailStr

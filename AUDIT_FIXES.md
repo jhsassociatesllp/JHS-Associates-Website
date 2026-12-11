@@ -37,7 +37,7 @@ Tests: `backend/tests/test_form_validation.py` and `backend/tests/test_logout_re
 1. **SEC-01 – lock staging.** Put staging behind Cloudflare Access (or nginx basic auth / IP allow-list). Add a 301 from port 80 to https on the aaPanel site. In Google Cloud, give staging its own OAuth client.
 2. **FRM-01 – Cloudflare.** Add WAF rate limiting for `/api/contact/`, `/api/proposal/`, `/api/careers/applications/upload` (e.g. 5/min, 30/h per IP). Create a Turnstile widget, then set GitHub secrets `TURNSTILE_SECRET` and `VITE_TURNSTILE_SITE_KEY`. Real client IP behind Cloudflare is `CF-Connecting-IP`.
 3. **Duplicate Permissions-Policy** on production: remove one of the two (origin or Cloudflare).
-4. **HDR-05** – the SOP page still embeds `mediumslateblue-louse-618680.hostingersite.com`; host that file on jhsassociates.in and change `SOP_URL` in `frontend/src/App.tsx` and the `frame-src` in `security-headers.conf`.
+4. **HDR-05** – done: the SOP page has been removed from the public website.
 5. **FRM-09 (rest)** – moving the session to an HttpOnly cookie (or 15–60 min token + refresh) is a larger change that touches login, CORS and CSRF; not done here.
 6. **FRM-08** – the page still says "Book an appointment" (no time slot, the team calls back). Rename to "Request a call back" if the owner prefers.
 7. **Section 11 – delete the test data** on staging (contact/proposal/career/appointment records, the résumés named `shell.php`, the test Google user).
@@ -90,7 +90,7 @@ Reports: (1) first security audit (`SECURITY_FIXES.md`), (2) v2 AI audit (top of
 3. Set GitHub secret `REQUIRE_SECRET_KEY` = `1` after `SECRET_KEY` is set (M1).
 4. Turnstile keys, Cloudflare rate limits (H6, FRM-01).
 5. Staging password / Cloudflare Access; admin panel behind Cloudflare Access or an IP allow-list (SEC-01, M8).
-6. HTTP to HTTPS redirect; duplicate Permissions-Policy; SOP page address (HDR-03/04/05).
+6. HTTP to HTTPS redirect; duplicate Permissions-Policy (HDR-03/04).
 7. Origin firewall to Cloudflare IPs only; MySQL 3306 / WHM / cPanel ports; MySQL 5.7 upgrade (CLOUD-01, HOST-01).
 8. DMARC `p=quarantine` (DNS).
 9. Google OAuth origins, deploy credentials hygiene (L5-L7).

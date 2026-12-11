@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
-import { ConsentCheck, CharCount, Honeypot } from '../common/FormExtras';
+import { CharCount, Honeypot } from '../common/FormExtras';
+import ConsentBlock from '../common/ConsentBlock'
+import { useConsent } from '../../hooks/useConsent'
 import { useTurnstile } from '../common/useTurnstile';
 import { LIMITS, apiErrorMessage, validateEmail, validateName, validatePhone, validateText } from '../../utils/formRules';
 import './SpotlightPages.css';
 import './Alumni.css';
 import { imageUrl } from '../../utils/imageUrl'
+import { FORM_CONSENT_VERSION } from '../../data/consent'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL as string
 
@@ -93,7 +96,7 @@ export default function Alumni() {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [consent, setConsent] = useState(false);
+  const consent = useConsent('alumni', FORM_CONSENT_VERSION);
   const [honeypot, setHoneypot] = useState('');
   const turnstile = useTurnstile();
 
@@ -116,7 +119,7 @@ export default function Alumni() {
       tenure: validateText(formData.tenure, 'Tenure', { required: true, min: 2 }) ?? '',
       last_role: validateText(formData.last_role, 'Last role', { required: true, min: 2 }) ?? '',
       message: validateText(formData.message, 'Message') ?? '',
-      consent: consent ? '' : 'Please accept the Privacy Policy to continue',
+      consent: consent.problem ?? '',
     };
     if (Object.values(found).some(Boolean)) { setErrors(found); return; }
     setLoading(true);
@@ -128,7 +131,7 @@ export default function Alumni() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ ...formData, consent, website: honeypot, cf_turnstile_token: turnstile.token || null }),
+        body: JSON.stringify({ ...formData, ...consent.payload, website: honeypot, cf_turnstile_token: turnstile.token || null }),
       });
 
       if (!response.ok) {
@@ -140,7 +143,7 @@ export default function Alumni() {
       setFormData({
         first_name: '', last_name: '', email: '', phone: '', company: '', designation: '', tenure: '', last_role: '', message: ''
       });
-      setConsent(false);
+      consent.reset();
       setErrors({});
       turnstile.reset();
       setTimeout(() => setSubmitted(false), 7000);
@@ -331,8 +334,8 @@ export default function Alumni() {
 
               <Honeypot value={honeypot} onChange={setHoneypot} />
               {turnstile.widget}
-              <ConsentCheck id="alumni-consent" checked={consent} error={errors.consent}
-                onChange={(v) => { setConsent(v); if (v && errors.consent) setErrors(prev => ({ ...prev, consent: '' })); }} />
+              <ConsentBlock consent={consent} id="alumni-consent" error={errors.consent}
+                onTick={() => setErrors(prev => ({ ...prev, consent: '' }))} />
 
               <button type="submit" className="alumni-form-submit" disabled={loading}>
                 {loading ? "Sending..." : "Send Connection Request"}

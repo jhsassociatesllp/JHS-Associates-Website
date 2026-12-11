@@ -4,6 +4,7 @@ import { imageUrl, videoUrl } from '../../utils/imageUrl'
 import { mapEmbedUrl } from '../../utils/mapEmbedUrl'
 import { copyToClipboard } from '../../utils/copyToClipboard'
 import { useCityPartners } from '../../data/leadership'
+import MapEmbed from '../common/MapEmbed'
 
 const FALLBACK_PARTNERS = [
   {
@@ -420,7 +421,7 @@ export default function Global() {
               <p className="glb-map-info-addr">{activeLocation.address}</p>
             </div>
             <div className="glb-map-wrap">
-              <iframe
+              <MapEmbed
                 title={`JHS ${activeLocation.name} Office`}
                 src={activeLocation.mapUrl}
                 allowFullScreen

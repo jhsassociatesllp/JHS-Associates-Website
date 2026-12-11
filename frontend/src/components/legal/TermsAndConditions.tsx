@@ -1,5 +1,6 @@
 import LegalPage from './LegalPage'
 import type { LegalBlock } from './LegalPage'
+import { FIRM_ADDRESS } from '../../data/firm'
 
 const blocks: LegalBlock[] = [
 
@@ -15,7 +16,7 @@ const blocks: LegalBlock[] = [
       { term: "Content", desc: "Refers to all text, articles, insights, alerts, downloadable material, graphics, and other information published on the Website." },
       { term: "Device", desc: "Any device that can access the Service, such as a computer, cellphone, or digital tablet." },
       { term: "Engagement Letter", desc: "A separate written agreement, letter of engagement, proposal, or contract executed between the Firm and a Client setting out the scope, fees, and terms of specific Professional Services." },
-      { term: "Firm (“the Firm”, “JHS”, “We”, “Us” or “Our”)", desc: "Refers to JHS & Associates LLP, a limited liability partnership registered under the Limited Liability Partnership Act, 2008 (LLPIN AAE-6757) and a firm of Chartered Accountants registered with the ICAI (Firm Registration No. 133288W/W100099), having its registered office at B Wing, 4th Floor, Navkar Chambers, Marol Naka Metro Station, Andheri (East), Mumbai – 400059, Maharashtra, India." },
+      { term: "Firm (“the Firm”, “JHS”, “We”, “Us” or “Our”)", desc: `Refers to JHS & Associates LLP, a limited liability partnership registered under the Limited Liability Partnership Act, 2008 (LLPIN AAE-6757) and a firm of Chartered Accountants registered with the ICAI (Firm Registration No. 133288W/W100099), having its registered office at ${FIRM_ADDRESS}, Maharashtra, India.` },
       { term: "ICAI", desc: "The Institute of Chartered Accountants of India, constituted under the Chartered Accountants Act, 1949." },
       { term: "Privacy Policy", desc: "The Privacy Policy of the Firm published on the Website, as updated from time to time." },
       { term: "Professional Services", desc: "Chartered accountancy, audit, tax, advisory, consulting, and related professional services rendered by the Firm to its Clients otherwise than through the Website." },
@@ -174,7 +175,7 @@ const blocks: LegalBlock[] = [
     items: [
       "Email: connect@jhsassociates.in",
       "Phone: +91 8097095057",
-      "Address: JHS & Associates LLP, B Wing, 4th Floor, Navkar Chambers, Marol Naka Metro Station, Andheri (East), Mumbai – 400059, Maharashtra, India",
+      `Address: JHS & Associates LLP, ${FIRM_ADDRESS}, Maharashtra, India`,
     ],
   },
   { type: 'p', text: "For any query or grievance relating to the processing of Your Personal Data, please contact the Grievance Officer / Data Protection Officer whose details are published in the Privacy Policy. Addresses of the Firm’s other offices are available on the Contact page of the Website." },

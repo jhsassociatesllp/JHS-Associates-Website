@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
@@ -21,22 +21,10 @@ import VisionMission from './sections/VisionMission'
 import Insights from './sections/Insights'
 import FAQ from './sections/FAQ'
 import CookieConsent from './components/common/CookieConsent'
-
-const SOP_URL = 'https://mediumslateblue-louse-618680.hostingersite.com/samplesopdel/'
+import { PRIVACY_TOOLS } from './data/features'
 
 // The chat assistant icon is hidden for now. Change to true to show it again.
 const SHOW_CHATBOT: boolean = false
-
-// Shows the SOP page full-screen while the address bar stays on /SOP
-function SopPage() {
-  return (
-    <iframe
-      src={SOP_URL}
-      title="JHS SOP"
-      style={{ position: 'fixed', inset: 0, width: '100%', height: '100%', border: 0 }}
-    />
-  )
-}
 
 // Legal pages
 const PrivacyPolicy = lazy(() => import('./components/legal/PrivacyPolicy'))
@@ -105,6 +93,10 @@ const Regulatory = lazy(() => import('./components/Insights/Regulatory'))
 const RegWatch = lazy(() => import('./pages/RegWatch'))
 const Unsubscribe = lazy(() => import('./pages/Unsubscribe'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const RightsRequest = lazy(() => import('./pages/RightsRequest'))
+const RefereeNotice = lazy(() => import('./pages/RefereeNotice'))
+const SubProcessors = lazy(() => import('./pages/SubProcessors'))
+const MyAccount = lazy(() => import('./pages/MyAccount'))
 
 // Spotlight pages
 const AIAutomation = lazy(() => import('./components/Spotlight/AIAutomation'))
@@ -194,9 +186,6 @@ export default function App() {
     patchDomForGoogleTranslate()
     initPersistedLanguage()
   }, [])
-
-  const { pathname } = useLocation()
-  if (pathname.toLowerCase().replace(/\/+$/, '') === '/sop') return <SopPage />
 
   return (
     <SiteAuthProvider>
@@ -310,13 +299,14 @@ export default function App() {
 
           {/* Legal */}
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/rights-and-grievance" element={PRIVACY_TOOLS ? <RightsRequest /> : <NotFound />} />
+          <Route path="/referee-notice" element={<RefereeNotice />} />
+          <Route path="/sub-processors" element={PRIVACY_TOOLS ? <SubProcessors /> : <NotFound />} />
+          <Route path="/my-account" element={PRIVACY_TOOLS ? <MyAccount /> : <NotFound />} />
           <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
           <Route path="/terms-of-business" element={<TermsOfBusiness />} />
           <Route path="/posh-policy" element={<PoshPolicy />} />
           <Route path="/compliance-calendar-2026" element={<ComplianceCalendar />} />
-
-          {/* SOP — jhsassociates.in/SOP opens the SOP page, URL unchanged */}
-          <Route path="/sop" element={<SopPage />} />
 
           {/* Request for Proposal */}
           <Route path="/approval-for-proposal" element={<RequestForProposal />} />

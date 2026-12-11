@@ -13,6 +13,9 @@ import {
   type RegistrationInput,
   type RegistrationResult,
 } from '../data/events'
+import ConsentBlock from '../components/common/ConsentBlock'
+import { useConsent } from '../hooks/useConsent'
+import { EVENT_CONSENT_VERSION } from '../data/consent'
 import './Events.css'
 
 const EMPTY: RegistrationInput = { name: '', email: '', phone: '', organization: '', designation: '', city: '', consent: false, website: '' }
@@ -24,7 +27,6 @@ function validate(f: RegistrationInput): Errors {
   if (f.name.trim().length < 2) e.name = 'Please enter your full name'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = 'Please enter a valid email address'
   if (!/^\+?[0-9][0-9\s\-()]{6,19}$/.test(f.phone.trim())) e.phone = 'Please enter a valid phone number'
-  if (!f.consent) e.consent = 'Please confirm to continue'
   return e
 }
 
@@ -37,6 +39,7 @@ export default function EventDetail() {
   const [submitting, setSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
   const [done, setDone] = useState<RegistrationResult | null>(null)
+  const consent = useConsent('event_registration', EVENT_CONSENT_VERSION, { legacyMessage: 'Please confirm to continue' })
 
   useEffect(() => { window.scrollTo({ top: 0 }) }, [id])
 
@@ -54,12 +57,13 @@ export default function EventDetail() {
     e.preventDefault()
     if (!event) return
     const found = validate(form)
+    if (consent.problem) found.consent = consent.problem
     setErrors(found)
     if (Object.keys(found).length) return
     setSubmitting(true)
     setFormError('')
     try {
-      const result = await registerForEvent(event.id, form)
+      const result = await registerForEvent(event.id, { ...form, ...consent.payload })
       setDone(result)
       setEvent(result.event)
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -219,11 +223,18 @@ export default function EventDetail() {
                   <input id="ev-city" value={form.city} onChange={(e) => set('city', e.target.value)} autoComplete="address-level2" maxLength={80} />
                 </div>
 
-                <label className="ev-consent">
-                  <input type="checkbox" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} />
-                  <span>I agree that JHS may contact me about this event and use these details to manage my registration, as described in the <Link to="/privacy-policy" target="_blank">Privacy Policy</Link>.</span>
-                </label>
-                {errors.consent && <span className="ev-err">{errors.consent}</span>}
+                <ConsentBlock consent={consent} id="ev-consent" error={errors.consent}
+                  onTick={() => setErrors((e) => ({ ...e, consent: undefined }))}
+                  fallback={(
+                    <>
+                      <label className="ev-consent">
+                        <input type="checkbox" checked={consent.checked} onChange={(e) => { consent.setChecked(e.target.checked); setErrors((x) => ({ ...x, consent: undefined })) }} />
+                        <span>I agree that JHS may contact me about this event and use these details to manage my registration, as described in the <Link to="/privacy-policy" target="_blank">Privacy Policy</Link>.</span>
+                      </label>
+                      {errors.consent && <span className="ev-err">{errors.consent}</span>}
+                    </>
+                  )}
+                />
 
                 {formError && <p className="ev-form-error" role="alert">{formError}</p>}
                 <button type="submit" className="ev-btn ev-btn--primary ev-btn--block" disabled={submitting}>

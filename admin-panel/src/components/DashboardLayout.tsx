@@ -23,6 +23,9 @@ import {
   Badge as LeadershipIcon,
   Category as CatalogIcon,
   PrivacyTip as CookieIcon,
+  FactCheck as ConsentIcon,
+  Gavel as RightsIcon,
+  AutoDelete as RetentionIcon,
   EventAvailable as EventsIcon,
   Timeline as ActivityIcon,
   Article as ArticleIcon,
@@ -98,6 +101,9 @@ const menuGroups = [
       { text: 'Email Check', icon: EmailCheckIcon, path: '/email-check', requiredFeature: 'email_check' },
       { text: 'Users', icon: PeopleIcon, path: '/users', requiredFeature: 'users' },
       { text: 'Cookie Consent', icon: CookieIcon, path: '/cookie-consent', requiredFeature: 'cookies' },
+      { text: 'Consent Records', icon: ConsentIcon, path: '/consent-records', requiredFeature: 'consent_records' },
+      { text: 'Rights Requests', icon: RightsIcon, path: '/rights-requests', requiredFeature: 'rights_requests' },
+      { text: 'Data Retention', icon: RetentionIcon, path: '/data-retention', requiredFeature: 'data_retention' },
     ],
   },
 ];
@@ -225,6 +231,7 @@ function SidebarContent({ onNavigate }: { onNavigate: (path: string) => void }) 
           <Typography sx={{ color: SIDEBAR_TEXT, fontSize: '0.7rem', lineHeight: 1.4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {user?.role === 'super_admin' ? '🔴 Super Admin' :
              user?.role === 'hr_admin' ? '🟡 HR Admin' :
+             user?.role === 'grievance_officer' ? '🔵 Grievance Officer' :
              '🟢 Content Admin'} • {user?.email}
           </Typography>
         </Box>
@@ -353,7 +360,8 @@ export default function DashboardLayout() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-  const roleLabel = user?.role === 'super_admin' ? 'Super Admin' : user?.role === 'hr_admin' ? 'HR Admin' : 'Content Admin';
+  const roleLabel = user?.role === 'super_admin' ? 'Super Admin' : user?.role === 'hr_admin' ? 'HR Admin'
+    : user?.role === 'grievance_officer' ? 'Grievance Officer' : 'Content Admin';
 
   const toggleFullscreen = () => {
     if (document.fullscreenElement) {

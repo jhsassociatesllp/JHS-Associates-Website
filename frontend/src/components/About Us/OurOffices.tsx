@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import './OurOffices.css'
 import { imageUrl } from '../../utils/imageUrl'
 import { mapEmbedUrlFor } from '../../utils/mapEmbedUrl'
+import MapEmbed from '../common/MapEmbed'
 
 /* ─── Office Data ─────────────────────────────────────────── */
 interface OfficeBranch {
@@ -283,7 +284,7 @@ export default function OurOffices() {
 
               <aside className="oo-office__map" key={`${activeOffice.city}-${activeBranchIdx}`}>
                 <div className="oo-office__frame">
-                  <iframe
+                  <MapEmbed
                     title={`JHS ${activeOffice.city} — ${activeBranch.name.trim()}`}
                     src={mapEmbedUrlFor(activeBranch)}
                     loading="lazy"

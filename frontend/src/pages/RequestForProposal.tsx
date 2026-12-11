@@ -2,9 +2,12 @@ import React, { useState, useEffect, useRef } from 'react'
 import './RequestForProposal.css'
 import { bundledUrl } from '../utils/imageUrl'
 import { useSiteAuth } from '../context/SiteAuthContext'
-import { ConsentCheck, CharCount, Honeypot } from '../components/common/FormExtras'
+import { CharCount, Honeypot } from '../components/common/FormExtras'
+import ConsentBlock from '../components/common/ConsentBlock'
+import { useConsent } from '../hooks/useConsent'
 import { useTurnstile } from '../components/common/useTurnstile'
 import { LIMITS, MIN_MESSAGE, apiErrorMessage, validateEmail, validateName, validatePhone, validateText } from '../utils/formRules'
+import { FORM_CONSENT_VERSION } from '../data/consent'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL as string
 
@@ -81,7 +84,7 @@ export default function RequestForProposal() {
   const [submitError, setSubmitError] = useState(false)
   const [loading, setLoading] = useState(false)
   const [submitErrorText, setSubmitErrorText] = useState('')
-  const [consent, setConsent] = useState(false)
+  const consent = useConsent('proposal', FORM_CONSENT_VERSION)
   const [honeypot, setHoneypot] = useState('')
   const turnstile = useTurnstile()
   const pageRef = useRef<HTMLDivElement>(null)
@@ -112,7 +115,7 @@ export default function RequestForProposal() {
       inquiry_reason: formData.inquiry_reason ? undefined : 'Please select an inquiry reason',
       subject: validateText(formData.subject, 'Subject', { required: true, min: 2 }),
       message: validateText(formData.message, 'Details', { required: true, min: MIN_MESSAGE }),
-      consent: consent ? undefined : 'Please accept the Privacy Policy to continue',
+      consent: consent.problem,
     }
     Object.keys(e).forEach((k) => { if (!e[k as keyof FormErrors]) delete e[k as keyof FormErrors] })
 
@@ -142,7 +145,7 @@ export default function RequestForProposal() {
       const response = await fetch(`${API_BASE_URL}/proposal/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ ...formData, consent, website: honeypot, cf_turnstile_token: turnstile.token || null }),
+        body: JSON.stringify({ ...formData, ...consent.payload, website: honeypot, cf_turnstile_token: turnstile.token || null }),
       })
 
       if (response.status === 401 || response.status === 403) {
@@ -164,7 +167,7 @@ export default function RequestForProposal() {
         subject: '',
         message: '',
       })
-      setConsent(false)
+      consent.reset()
       turnstile.reset()
       setTimeout(() => setSubmitted(false), 8000)
     } catch (error) {
@@ -482,8 +485,8 @@ export default function RequestForProposal() {
 
             <Honeypot value={honeypot} onChange={setHoneypot} />
             {turnstile.widget}
-            <ConsentCheck id="rfp-consent" checked={consent} error={errors.consent}
-              onChange={(v) => { setConsent(v); if (v && errors.consent) setErrors((prev) => ({ ...prev, consent: undefined })) }} />
+            <ConsentBlock consent={consent} id="rfp-consent" error={errors.consent}
+              onTick={() => setErrors((prev) => ({ ...prev, consent: undefined }))} />
 
             {/* Submit */}
             <div className="rfp-submit-row">

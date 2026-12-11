@@ -15,9 +15,12 @@ import { imageUrl } from '../utils/imageUrl'
 import { useLeadership } from '../data/leadership'
 import { useSiteAuth } from '../context/SiteAuthContext'
 import './BookAppointment.css'
-import { ConsentCheck, CharCount, Honeypot } from '../components/common/FormExtras'
+import { CharCount, Honeypot } from '../components/common/FormExtras'
+import ConsentBlock from '../components/common/ConsentBlock'
+import { useConsent } from '../hooks/useConsent'
 import { useTurnstile } from '../components/common/useTurnstile'
 import { LIMITS, apiErrorMessage, validateEmail, validateName, validateText } from '../utils/formRules'
+import { FORM_CONSENT_VERSION } from '../data/consent'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL as string
 
@@ -52,7 +55,7 @@ async function submitAppointment(
   payload: AppointmentData,
   token: string,
   otpToken: string,
-  guard: { honeypot: string; turnstile: string },
+  guard: { honeypot: string; turnstile: string; consent: Record<string, boolean | string | string[]> },
 ): Promise<string> {
   const response = await fetch(`${API_BASE_URL}/appointments/`, {
     method: 'POST',
@@ -67,7 +70,7 @@ async function submitAppointment(
       partner: payload.partner || null,
       source: 'book_appointment_page',
       source_page: window.location.pathname,
-      consent: true,
+      ...guard.consent,
       website: guard.honeypot,
       cf_turnstile_token: guard.turnstile || null,
     }),
@@ -139,7 +142,7 @@ export default function BookAppointment() {
   const [bookingConfirmed, setBookingConfirmed] = useState(false)
   const [referenceId, setReferenceId] = useState('')
   const [submitError, setSubmitError] = useState('')
-  const [consent, setConsent] = useState(false)
+  const consent = useConsent('appointment', FORM_CONSENT_VERSION)
   const [honeypot, setHoneypot] = useState('')
   const turnstile = useTurnstile()
   const pageRef = useRef<HTMLDivElement>(null)
@@ -280,15 +283,15 @@ export default function BookAppointment() {
   /* ── Step 5: Confirm ────────────────────────────────────── */
   const handleConfirm = async () => {
     if (!token) { openAuthModal('book an appointment'); return }
-    if (!consent) { setErrors({ consent: 'Please accept the Privacy Policy to continue' }); return }
+    if (consent.problem) { setErrors({ consent: consent.problem }); return }
     if (loading) return // ignore a second click while the first is still being sent
     setLoading(true)
     setSubmitError('')
     try {
-      const reference = await submitAppointment(data, token, otpToken, { honeypot, turnstile: turnstile.token })
+      const reference = await submitAppointment(data, token, otpToken, { honeypot, turnstile: turnstile.token, consent: consent.payload })
       setReferenceId(reference) // issued by the server; the same code is in the database and in the confirmation email
       setBookingConfirmed(true)
-      setConsent(false)
+      consent.reset()
       turnstile.reset()
     } catch (error) {
       if (error instanceof Error && error.message === 'session-expired') {
@@ -707,8 +710,8 @@ export default function BookAppointment() {
 
                   <Honeypot value={honeypot} onChange={setHoneypot} />
                   {turnstile.widget}
-                  <ConsentCheck id="bap-consent" checked={consent} error={errors.consent}
-                    onChange={(v) => { setConsent(v); if (v && errors.consent) clearError('consent') }} />
+                  <ConsentBlock consent={consent} id="bap-consent" error={errors.consent}
+                    onTick={() => clearError('consent')} />
 
                   {submitError && (
                     <p className="bap-error" role="alert" style={{ marginBottom: 14 }}>

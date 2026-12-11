@@ -1016,3 +1016,30 @@
 }
 
 .feedback-header-actions { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Testimonial publication consent and referees (DPDP) */
+.publication-flag {
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.publication-flag--yes { background: #e8f7ee; color: #166534; border: 1px solid #b7e4c7; }
+.publication-flag--no { background: #fdecec; color: #991b1b; border: 1px solid #f5b5b5; }
+.publication-flag--unknown { background: #fff6e0; color: #8a5a00; border: 1px solid #f1d38a; }
+
+.reference-box--objected { background: #fdecec; color: #991b1b; }
+.reference-notice-btn {
+  margin-left: 10px;
+  padding: 4px 12px;
+  border: 1px solid #696cff;
+  border-radius: 100px;
+  background: #fff;
+  color: #696cff;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.reference-notice-btn:hover { background: #696cff; color: #fff; }

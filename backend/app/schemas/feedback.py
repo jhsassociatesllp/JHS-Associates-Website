@@ -20,6 +20,14 @@ class ReferenceItem(BaseModel):
         return _no_markup(v.strip())
 
 
+class ReferenceOut(ReferenceItem):
+    """A referee as the admin panel sees one. contact_status: "" (none added), not_contacted, notice_sent, objected."""
+    ref_id: str = ""
+    contact_status: str = ""
+    notice_sent_at: Optional[datetime] = None
+    objected_at: Optional[datetime] = None
+
+
 class FeedbackCreate(FormGuard):
     # Basic Information
     client_name: _text(2, 200)
@@ -75,6 +83,12 @@ class FeedbackCreate(FormGuard):
         return optional_blank_to_none(v)
 
 
+class RefereeObjection(BaseModel):
+    feedback_id: str = Field(..., max_length=40)
+    ref_id: str = Field(..., max_length=40)
+    token: str = Field(..., max_length=100)
+
+
 class FeedbackResponse(BaseModel):
     id: str
     client_name: str
@@ -108,8 +122,10 @@ class FeedbackResponse(BaseModel):
     would_refer: str
     delighted_by_service: str
     
-    references: List[ReferenceItem]
+    references: List[ReferenceOut]
     testimonial: Optional[str]
+    # None = no tick was offered when this was sent ("not recorded"); otherwise {"consent": bool, "at": datetime}
+    testimonial_publication: Optional[dict] = None
     
     name: str
     designation: str

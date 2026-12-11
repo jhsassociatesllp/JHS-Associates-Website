@@ -1,5 +1,7 @@
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 from app.utils.validation import guard_form
+from app.utils import consent_notices
+from app.controllers import consent_record
 
 from app.auth.deps import get_current_user, require_roles
 from app.controllers import appointment as appointment_ctrl
@@ -24,12 +26,16 @@ async def submit_appointment(
     x_otp_token: str | None = Header(default=None),
 ):
     await guard_form(request, data, "appointment", per_hour=10, per_minute=3)
+    consent_notices.require("appointment", data.notice_version, data.consent_version, data.consent_items)
     # Two-step verification: the signed-in user must have just verified this mobile by OTP.
     try:
         await otp_ctrl.consume_token(user, data.mobile, x_otp_token)
     except otp_ctrl.OtpError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.detail)
-    return await appointment_ctrl.create_appointment(data, user)
+    appointment = await appointment_ctrl.create_appointment(data, user)
+    await consent_record.record(request, "appointment", appointment, name=data.full_name, email=data.email,
+                                phone=data.mobile, account_email=user["email"], consent_version=data.consent_version, notice_version=data.notice_version, consent_items=data.consent_items)
+    return appointment
 
 
 @router.get("/admin/summary")

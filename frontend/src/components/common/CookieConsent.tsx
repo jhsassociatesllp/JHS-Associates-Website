@@ -8,6 +8,7 @@ import {
   syncPendingConsent,
   type Consent,
 } from '../../utils/cookieConsent'
+import { BANNER_INTRO, COOKIE_CATEGORIES } from '../../data/cookies'
 import './CookieConsent.css'
 
 export const OPEN_COOKIE_SETTINGS = 'jhs:open-cookie-settings'
@@ -17,13 +18,14 @@ export default function CookieConsent() {
   const [consent, setConsent] = useState<Consent | null>(() => readConsent())
   const [reopened, setReopened] = useState(false)
   const [customizing, setCustomizing] = useState(false)
-  const [preferences, setPreferences] = useState(() => readConsent()?.p ?? true)
+  // OFF until the visitor switches it on (DPDP: consent needs a clear action); a saved choice is shown as saved
+  const [preferences, setPreferences] = useState(() => readConsent()?.p ?? false)
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
     const onReopen = () => {
       const current = readConsent()
-      setPreferences(current?.p ?? true)
+      setPreferences(current?.p ?? false)
       setCustomizing(true)
       setReopened(true)
     }
@@ -61,32 +63,37 @@ export default function CookieConsent() {
 
         {!customizing ? (
           <p className="ck-text">
-            We use essential cookies to keep the website working. With your permission we also use a
-            preference cookie to remember your language for 12 months. Read our{' '}
+            {BANNER_INTRO} Read our{' '}
             <Link to="/privacy-policy">Privacy Policy</Link>.
           </p>
         ) : (
           <div className="ck-options">
-            <div className="ck-option">
-              <div>
-                <strong>Strictly necessary</strong>
-                <p>Remembers your cookie choice and the website notice, and keeps you signed in. Always on.</p>
-              </div>
-              <span className="ck-lock"><Check size={14} /> Always on</span>
-            </div>
-            <label className="ck-option ck-option--toggle">
-              <div>
-                <strong>Preferences</strong>
-                <p>Remembers the language you choose, so the site opens the way you left it.</p>
-              </div>
-              <input
-                type="checkbox"
-                className="ck-switch"
-                checked={preferences}
-                onChange={(e) => setPreferences(e.target.checked)}
-                aria-label="Allow preference cookies"
-              />
-            </label>
+            {COOKIE_CATEGORIES.map(({ id, banner }) => {
+              if (!banner) return null
+              const text = (
+                <div>
+                  <strong>{banner.title}</strong>
+                  <p>{banner.description}</p>
+                </div>
+              )
+              return id === 'necessary' ? (
+                <div className="ck-option" key={id}>
+                  {text}
+                  <span className="ck-lock"><Check size={14} /> Always on</span>
+                </div>
+              ) : (
+                <label className="ck-option ck-option--toggle" key={id}>
+                  {text}
+                  <input
+                    type="checkbox"
+                    className="ck-switch"
+                    checked={preferences}
+                    onChange={(e) => setPreferences(e.target.checked)}
+                    aria-label="Allow preference cookies"
+                  />
+                </label>
+              )
+            })}
           </div>
         )}
 

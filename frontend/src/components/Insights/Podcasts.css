@@ -6,7 +6,7 @@
   min-height: 100vh;
   background-color: #f8fafc;
   /* the website's own font (same as the Regulatory and Excellencia pages) */
-  font-family: "Inter", "DM Sans", "Helvetica Neue", sans-serif;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
 }
 
 /* headings otherwise pick up a generic bold fallback font; use the page font instead */

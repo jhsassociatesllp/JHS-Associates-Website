@@ -36,8 +36,8 @@
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --dur: 0.35s;
 
-  --font: 'Montserrat', sans-serif;
-  --font-mono: 'Courier New', Courier, monospace;
+  --font: 'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-mono: 'DM Sans', 'Helvetica Neue', sans-serif;
 }
 
 *,

@@ -24,7 +24,7 @@
 
 .ld-page {
   background-color: var(--ld-gray-50);
-  font-family: "Inter", "DM Sans", "Helvetica Neue", sans-serif;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
   color: var(--ld-text-main);
   min-height: 100vh;
   line-height: 1.6;

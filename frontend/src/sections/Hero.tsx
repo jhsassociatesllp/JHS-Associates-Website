@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "./Hero.css";
 import { bundledUrl, imageUrl } from '../utils/imageUrl'
 import LanguageSwitcher from '../components/LanguageSwitcher'
+import { FIRM_DESIGNATION, FIRM_NAME } from '../data/firm'
 import { useSiteAuth } from '../context/SiteAuthContext'
 import AccountMenu from '../components/common/AccountMenu'
 import { EventMarquee } from './UpcomingEvent'
@@ -571,9 +572,9 @@ export default function Hero() {
       <div className="hero__header">
         <span className="hero__eyebrow">WELCOME TO JHS</span>
         <h1 className="hero__headline">
-          <span className="hero__headline-part hero__headline-part--lead">Building Trust</span>{" "}
-          <span className="hero__headline-part">Delivering Excellence</span>
-          <span className="hero__headline-part">Shaping Better Futures</span>
+          <span className="hero__headline-part hero__headline-part--lead">{FIRM_NAME}</span>{" "}
+          <span className="hero__headline-part">{FIRM_DESIGNATION}</span>{" "}
+          <span className="hero__headline-part">Audit, Tax and Advisory</span>
         </h1>
         {/* <span className="hero__badge">RESPONSIBLE AI</span> */}
       </div>

@@ -37,8 +37,8 @@
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --dur: 0.35s;
 
-  --font: "Inter", "DM Sans", "Helvetica Neue", sans-serif;
-  --font-mono: "Inter", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font: "DM Sans", "Helvetica Neue", sans-serif;
+  --font-mono: "DM Sans", "Helvetica Neue", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

@@ -29,8 +29,8 @@
    --shadow-lift: 0 16px 48px rgba(192, 57, 43, 0.14), 0 6px 16px rgba(0, 0, 0, 0.08);
    --ease: cubic-bezier(0.4, 0, 0.2, 1);
    --dur: 0.35s;
-   --font: 'Montserrat', sans-serif;
-   --font-mono: 'Courier New', Courier, monospace;
+   --font: 'DM Sans', 'Helvetica Neue', sans-serif;
+   --font-mono: 'DM Sans', 'Helvetica Neue', sans-serif;
  }
 
  *,

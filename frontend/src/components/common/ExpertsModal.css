@@ -27,7 +27,7 @@
   border-radius: 16px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
   padding: 26px;
-  font-family: "Inter", "DM Sans", "Helvetica Neue", sans-serif;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
   animation: exm-pop 0.22s ease;
 }
 

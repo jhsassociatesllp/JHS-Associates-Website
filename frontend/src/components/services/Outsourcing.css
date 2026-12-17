@@ -24,7 +24,7 @@
 
 .o-page {
   background: #ffffff;
-  font-family: "Inter", "DM Sans", "Helvetica Neue", sans-serif;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
   color: var(--o-text-main);
   min-height: 100vh;
   line-height: 1.6;

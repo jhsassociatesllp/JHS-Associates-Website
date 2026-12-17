@@ -96,7 +96,7 @@ const PARTNERS = {
     image: imageUrl('Pranal p.webp'),
     creds: 'FCA',
     location: 'Chennai',
-    linkedin: 'https://linkedin.com/',
+    linkedin: '',
     email: 'parnal@jhsassociates.in',
   },
   'G Chandrasekaran': {

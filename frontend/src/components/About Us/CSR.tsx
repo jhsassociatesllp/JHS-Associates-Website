@@ -45,7 +45,7 @@ export default function CSR() {
                 At JHS, we understand that true corporate success cannot be separated from societal well-being. Our Corporate Social Responsibility (CSR) initiatives are deeply ingrained in our firm’s DNA.
               </p>
               <p>
-                We focus our efforts on primarily three verticals: Education, Healthcare, and Environmental Sustainability. By partnering with leading grassroots NGOs, we ensure that our philanthropic contributions translate into measurable, real-world impact.
+                We focus our efforts on primarily three verticals: Education, Healthcare, and Environmental Sustainability. By partnering with grassroots NGOs, we ensure that our philanthropic contributions translate into measurable, real-world impact.
               </p>
             </div>
           </div>
@@ -63,8 +63,8 @@ export default function CSR() {
                 <p>Organizing annual medical camps and supporting local hospitals with critical medical infrastructure.</p>
               </div>
               <div className="ap-feature">
-                <h4>Pro-Bono Advisory</h4>
-                <p>Providing free financial and compliance advisory to selected charitable trusts and non-profits.</p>
+                <h4>Advisory Support</h4>
+                <p>Financial and compliance advice for selected charitable trusts and non-profits.</p>
               </div>
             </div>
           </div>

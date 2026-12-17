@@ -7,7 +7,7 @@ const MILESTONES = [
   {
     year: '1981',
     title: 'The Beginning',
-    desc: 'Establishment of JHS, laying the foundation for a practice built on professional integrity, client trust and technical excellence.',
+    desc: 'Establishment of JHS, laying the foundation for a practice built on professional integrity, independence and technical competence.',
   },
   {
     year: '1990 – 2000',
@@ -22,7 +22,7 @@ const MILESTONES = [
   {
     year: '2020',
     title: 'Technology Transformation Era',
-    desc: 'Adoption of data analytics, audit automation, dashboards, forensic tools, AI-enabled assurance methodologies and technology-led service delivery models to create scalable and insight-driven solutions. Launch of full-fledged Cyber Security Solutions, Data Privacy Assurance and receiving the coveted CERT-In empanelment.',
+    desc: 'Adoption of data analytics, audit automation, dashboards, forensic tools, AI-enabled assurance methodologies and technology-led service delivery models to create scalable and insight-driven solutions. Launch of full-fledged Cyber Security Solutions, Data Privacy Assurance and CERT-In empanelment.',
   },
   {
     year: '2020',
@@ -32,13 +32,13 @@ const MILESTONES = [
 ]
 
 const BODY_PARAGRAPHS = [
-  "JHS  is a professionally managed assurance, advisory and consulting firm that has been serving clients since 28 February 1981. Over more than four decades, JHS has evolved from a traditional chartered accountancy practice into a multi-disciplinary professional services organization that combines deep technical expertise with technology-enabled delivery and strategic business insights.",
-  "Today, JHS serves 1,000+ clients through a network of 14 offices across India, supported by 700+ people and 30 partners and advisory board members, providing a rare combination of local proximity and national reach. The firm's growth has been built on a simple philosophy: building trust, delivering excellence, and shaping better futures.",
-  'What differentiates JHS is its ability to provide an integrated platform of services under one roof. From Assurance, Risk Advisory, Taxation and Compliance to Corporate Finance, Outsourcing, Technology Assurance, Governance, Internal Audit, Forensics, ESG and Business Transformation, clients benefit from a partner-led model focused on practical outcomes rather than theoretical advice.',
-  'JHS has consistently positioned itself as a business enabler rather than a service provider. The firm partners with organizations across their growth journey, from incorporation and capital raising to expansion, governance enhancement, operational excellence and global growth. Its solutions are designed to reduce risk, improve efficiency, strengthen controls, simplify compliance and drive sustainable value creation.',
+  "JHS  is a professionally managed assurance, advisory and consulting firm that has been serving clients since 28 February 1981. Over more than four decades, JHS has evolved from a traditional chartered accountancy practice into a multi-disciplinary professional services organization that combines technical expertise with technology-enabled delivery.",
+  "Today, JHS serves 1,000+ clients through 14 offices across India, supported by 700+ people.",
+  'JHS provides a range of services under one roof: Assurance, Risk Advisory, Taxation and Compliance, Corporate Finance, Outsourcing, Technology Assurance, Governance, Internal Audit, Forensics, ESG and Business Transformation. Services are delivered through a partner-led model.',
+  'The firm works with organisations at different stages, from incorporation and capital raising to expansion, governance, operations and cross-border matters. Its services cover risk, controls, efficiency and compliance.',
   'The firm combines the stability of a legacy institution with the agility of a modern advisory practice. Through investments in analytics, automation, dashboards, AI-enabled assurance and digital transformation capabilities, JHS helps organizations respond to rapidly changing regulatory, technological and business environments.',
-  'A strong culture of integrity, objectivity, quality, mutual respect and result orientation forms the foundation of the organization. Diversity, inclusion and people development remain central to its philosophy, reflected in a workforce that actively promotes equal opportunity and professional growth. About 40% of the workforce at JHS comprises of women.',
-  "As India's businesses become more ambitious and globally connected, JHS continues to expand its capabilities and network. Backed by decades of trust, a multidisciplinary talent pool, and global affiliations, JHS aspires to be a globally respected professional services firm that helps clients navigate complexity, unlock growth opportunities and build resilient enterprises for the future.",
+  'A strong culture of integrity, objectivity, quality, mutual respect and result orientation forms the foundation of the organization. Diversity, inclusion and people development remain central to its philosophy, reflected in a workforce that actively promotes equal opportunity and professional growth. About 40% of the people at JHS are women.',
+  "As India's businesses become more ambitious and globally connected, JHS continues to expand its capabilities and network. With more than four decades of practice and a multidisciplinary team, JHS aims to help clients deal with complexity and build resilient enterprises.",
 ]
 
 // From the culture paragraph: "integrity, objectivity, quality, mutual respect and result orientation"
@@ -56,14 +56,14 @@ export default function OurStory() {
         <div className="ap-hero__content">
           <span className="story-eyebrow">Who We Are</span>
           <h2 className="story-title">The JHS Story</h2>
-          <p className="story-lead">Building Trust. Delivering Excellence. Shaping Better Futures.</p>
+          <p className="story-lead">Chartered Accountants since 1981.</p>
         </div>
 
         {/* Stats bar */}
         <div className="ap-hero__stats">
           <div className="story-stat">
             <span className="story-stat__num">45+</span>
-            <span className="story-stat__label">Years of Trust</span>
+            <span className="story-stat__label">Years of Practice</span>
           </div>
           <div className="story-stat">
             <span className="story-stat__num">14</span>
@@ -96,7 +96,7 @@ export default function OurStory() {
                 <span className="story-aside__value">28 February 1981</span>
               </div>
               <blockquote className="story-aside__quote">
-                A business enabler rather than a service provider.
+                Chartered Accountants providing audit, tax and advisory services.
               </blockquote>
             </aside>
 

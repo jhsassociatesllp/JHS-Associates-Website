@@ -180,12 +180,12 @@ const Manufacturing: React.FC = () => {
   ]
 
   const keyBenefits = [
-    'Reduced operational costs by 15-25%',
-    'Improved overall equipment effectiveness (OEE)',
-    'Enhanced product quality and consistency',
-    'Optimized inventory levels and turnover',
-    'Streamlined supply chain operations',
-    'Better regulatory compliance and safety records',
+    'Operational efficiency and cost review',
+    'Overall equipment effectiveness (OEE) analysis',
+    'Product quality and consistency process review',
+    'Inventory level and turnover analysis',
+    'Supply chain process review',
+    'Regulatory compliance and safety record review',
   ]
 
   return (
@@ -198,11 +198,10 @@ const Manufacturing: React.FC = () => {
         <div className="man-hero__inner container">
           {/* <span className="man-hero__badge">JHS</span> */}
           <h1 className="man-hero__title">
-            Manufacturing <br /> <span>Excellence</span>
+            Manufacturing <br /> <span>Services</span>
           </h1>
           <p className="man-hero__sub">
-            Transform your manufacturing operations with our comprehensive consulting solutions.
-            From operational efficiency to regulatory compliance, we help you build world-class manufacturing capabilities.
+            Consulting support for manufacturing companies, from operational efficiency to regulatory compliance.
           </p>
           {/* <div className="man-hero__cta">
             <button className="man-btn man-btn--primary">
@@ -252,7 +251,7 @@ const Manufacturing: React.FC = () => {
               Where We <span className="man-accent">Excel</span>
             </h2>
             <p className="man-section-sub">
-              Proven expertise across critical manufacturing domains
+              Areas of work in manufacturing
             </p>
           </div>
 
@@ -276,12 +275,12 @@ const Manufacturing: React.FC = () => {
           <div className="man-benefits-approach__grid">
             {/* Key Benefits */}
             <div className="man-benefits">
-              <span className="man-section-tag">Why Choose Us</span>
+              <span className="man-section-tag">Our Support</span>
               <h2 className="man-section-title">
-                Tangible <span className="man-accent">Results</span>
+                Areas of <span className="man-accent">Support</span>
               </h2>
               <p className="man-section-sub">
-                Our clients achieve measurable improvements across their manufacturing operations
+                Areas in which our team supports manufacturing companies
               </p>
               <div className="man-benefits-list">
                 {keyBenefits.map((benefit, idx) => (
@@ -301,7 +300,7 @@ const Manufacturing: React.FC = () => {
             <div className="man-approach">
               <span className="man-section-tag">Our Methodology</span>
               <h2 className="man-section-title">
-                Proven <span className="man-accent">5-Step</span> Approach
+                <span className="man-accent">5-Step</span> Approach
               </h2>
               <div className="man-approach-steps">
                 {approachSteps.map((step) => (
@@ -322,54 +321,12 @@ const Manufacturing: React.FC = () => {
       {/* ══════════════════════════════════════
           INDUSTRY STATS SECTION
       ══════════════════════════════════════ */}
-      <section className="man-stats">
-        <div className="container">
-          <div className="man-stats__inner">
-            <div className="man-stat">
-              <span className="man-stat__number">100+</span>
-              <span className="man-stat__label">Manufacturing Clients</span>
-            </div>
-            {/* <div className="man-stat">
-              <span className="man-stat__number">₹500Cr+</span>
-              <span className="man-stat__label">Cost Savings Delivered</span>
-            </div> */}
-            <div className="man-stat">
-              <span className="man-stat__number">35%</span>
-              <span className="man-stat__label">Avg. Productivity Gain</span>
-            </div>
-            <div className="man-stat">
-              <span className="man-stat__number">20+</span>
-              <span className="man-stat__label">Industry Verticals</span>
-            </div>
-          </div>
-        </div>
-      </section>
 
 
       <SectorEngagement sectorKey="Manufacturing" sectorLabel="Manufacturing" />
       {/* ══════════════════════════════════════
           CTA SECTION
       ══════════════════════════════════════ */}
-      <section className="man-cta">
-        <div className="container">
-          <div className="man-cta__inner">
-            <h2 className="man-cta__title">Ready to Transform Your Manufacturing Operations?</h2>
-            <p className="man-cta__sub">
-              Partner with JHS for expert guidance and measurable results.
-            </p>
-            <div className="man-cta__buttons">
-              {/* <button className="man-btn man-btn--light">
-                <Mail size={14} />
-                connect@jhsassociates.com
-              </button> */}
-              {/* <button className="man-btn man-btn--light">
-                <PhoneCall size={14} />
-                +91 98765 43210
-              </button> */}
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

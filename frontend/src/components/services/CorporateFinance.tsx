@@ -85,7 +85,7 @@ export default function CorporateFinance() {
             {/* <span className="cf-eyebrow">Strategic Finance</span> */}
             <h1 className="cf-title">Corporate Finance Solutions</h1>
             <p className="cf-subtitle">
-              Smart capital strategies for growth and risk management.
+              Corporate finance advisory on capital raising, M&A and valuations.
             </p>
           </div>
         </div>
@@ -190,7 +190,7 @@ export default function CorporateFinance() {
 
           <div className="cf-certification">
             <Shield className="cf-certification__icon" size={28} />
-            <p className="cf-certification__text">JHS · Trusted Corporate Finance Partner for M&A, Valuations & Capital Advisory</p>
+            <p className="cf-certification__text">JHS · Corporate finance advisory: M&A, valuations and capital advisory</p>
           </div>
         </div>
       </section>

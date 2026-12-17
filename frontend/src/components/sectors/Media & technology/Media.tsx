@@ -42,7 +42,7 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep sectoral knowledge across broadcast, OTT, print and digital media',
+  'Sectoral knowledge across broadcast, OTT, print and digital media',
   'Specialist GST and revenue recognition advisory for complex media arrangements',
   'Content licensing and royalty structuring expertise for cross-border media deals',
   'TRAI and MIB regulatory compliance advisory for broadcasters and publishers',
@@ -99,7 +99,7 @@ export default function Media() {
           <p className="md-hero__sub">
             Specialised audit, tax and regulatory compliance advisory for
             broadcast media, OTT platforms, digital publishers and entertainment
-            companies built on deep knowledge of India's media sector.
+            companies covering India's media sector.
           </p>
           {/* <div className="md-hero__stats">
             {STATS.map((s) => (
@@ -167,15 +167,13 @@ export default function Media() {
       <section className="md-why container" ref={whyRef}>
         <div className="md-why__inner">
           <div className="md-why__left">
-            <span className="md-tag">Why JHS</span>
-            <h2 className="md-why__title">The JHS Advantage in Media</h2>
+            <span className="md-tag">Experience</span>
+            <h2 className="md-why__title">Our Work in Media</h2>
             <p className="md-why__sub">
-              We understand the commercial complexity of media multi-platform
-              revenues, content deals and regulatory pressures and deliver
-              advisory that keeps pace with the industry.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="md-btn md-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="md-why__list">
@@ -191,21 +189,6 @@ export default function Media() {
 
 
       <SectorEngagement sectorKey="Media" sectorLabel="Media" />
-      {/* ── CTA ── */}
-      <section className="md-cta container">
-        <div className="md-cta__inner">
-          <div className="md-cta__content">
-            <p className="md-cta__eyebrow">Get Started</p>
-            <h2 className="md-cta__title">Ready to strengthen your media business advisory?</h2>
-            <p className="md-cta__sub">
-              Speak with a JHS media specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="md-btn md-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

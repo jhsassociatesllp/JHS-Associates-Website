@@ -270,10 +270,10 @@ export default function ServicePartnersModal({
               <ShieldCheck size={48} className="sp-empty-state__icon" />
               <h3 className="sp-empty-state__title">Specialized Advisory Engagement</h3>
               <p className="sp-empty-state__desc">
-                Our national practice leaders and sector specialists lead engagements in this domain. Connect with our advisory desk to schedule a dedicated partner consultation.
+                Engagements in this area are led by our practice and sector partners. You can contact the firm for more information.
               </p>
               <Link to="/contact" className="sp-empty-state__cta" onClick={onClose}>
-                <span>Connect with Advisory Team</span>
+                <span>Contact the Firm</span>
                 <ArrowRight size={16} />
               </Link>
             </div>

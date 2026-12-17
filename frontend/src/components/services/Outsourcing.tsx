@@ -89,9 +89,7 @@ export default function Outsourcing() {
             {/* <span className="o-eyebrow">Operational Excellence</span> */}
             <h1 className="o-title">Outsourcing Solutions</h1>
             <p className="o-subtitle">
-              Reliable back-office support
-              So you can focus on
-              core growth.
+              Outsourced accounting, tax, compliance and back-office support.
             </p>
           </div>
         </div>
@@ -197,7 +195,7 @@ export default function Outsourcing() {
 
           <div className="o-certification">
             <Shield className="o-certification__icon" size={28} />
-            <p className="o-certification__text">JHS · Scalable Outsourcing Partner across Finance, Tax, Compliance & Operations</p>
+            <p className="o-certification__text">JHS · Outsourcing services in finance, tax, compliance and operations</p>
           </div>
         </div>
       </section>

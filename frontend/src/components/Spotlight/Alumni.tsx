@@ -11,51 +11,6 @@ import { FORM_CONSENT_VERSION } from '../../data/consent'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL as string
 
-const ALUMNI_PROFILES = [
-  {
-    id: 1,
-    name: "Riddhi Kishnadwala",
-    // role: "Articleship",
-    desc: "JHS was my first job post CA qualification. It was a great learning experience and guidance was provided whenever needed. Executional excellence and quality deliverables were the key corners of all the projects I worked on. A good place to learn and grow.",
-    image: imageUrl('Riddhi Kishnadwala.webp')
-  },
-  {
-    id: 2,
-    name: "Prerna Jain",
-    // role: " Tax Advisory",
-    desc: "JHS has an empowering vision for its employees. It provides a friendly work space to employees.",
-    image: imageUrl('Prerna-Jain.webp')
-  },
-  {
-    id: 3,
-    name: "Ankit Mehta",
-    // role: "Alumnus, Consulting",
-    desc: "At JHS, I was entrusted with responsibilities in Internal Audit despite starting from scratch, which accelerated my learning. The freedom to work independently, along with consistent support, helped me build confidence and leadership abilities.",
-    image: imageUrl('Ankit Mehta.webp')
-  },
-  {
-    id: 4,
-    name: "Pratik Mantri",
-    // role: "Auditor, Risk Advisory",
-    desc: "The work culture at JHS encouraged learning, accountability, and collaborative problem-solving. Being part of the Risk Advisory & Internal Audit team provided invaluable exposure to build a strong foundation in risk assessment, controls, and compliance.",
-    image: imageUrl('Pratik mantri.webp')
-  },
-  {
-    id: 5,
-    name: "Riya Almeida",
-    // role: "Articleship",
-    desc: "My stint at JHS provided me with valuable hands-on experience and instilled a disciplined, detail-oriented approach to work. The guidance and exposure during this period played a key role in shaping my professional mindset.",
-    image: imageUrl('Riya Almeida.webp')
-  },
-  {
-    id: 6,
-    name: "Sabir Shaikh",
-    // role: "Alumnus, Consulting",
-    desc: "My experience at JHS helped me build a strong foundation in risk assessment, internal controls, and business process understanding. It shaped my professional approach towards analytical review, compliance, and operational efficiency, which continues to help me in my business and decision-making today.",
-    image: imageUrl('Shabbir Shaikh.webp')
-  }
-];
-
 interface AlumniFormData {
   first_name: string;
   last_name: string;
@@ -171,64 +126,10 @@ export default function Alumni() {
         <div className="alumni-hero__overlay" />
         <div className="alumni-hero__content">
           {/* <span className="alumni-hero__eyebrow">EST. 1981</span> */}
-          <h1 className="alumni-hero__title">Celebrating Our Legacy, Connecting Our Future</h1>
+          <h1 className="alumni-hero__title">JHS Alumni</h1>
           <p className="alumni-hero__subtitle">
-            A global network of excellence, bringing together generations of leaders, innovators and visionaries from around the world.
+            For former members of the JHS team: share your current details and stay in touch.
           </p>
-          {/* <div className="alumni-hero__actions">
-            <button
-              onClick={() => {
-                document.getElementById('alumni-directory')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="alumni-hero__btn alumni-hero__btn--primary"
-            >
-              Explore Directory
-            </button>
-            <a href="/about/story" className="alumni-hero__btn alumni-hero__btn--secondary">
-              Our History
-            </a>
-          </div> */}
-        </div>
-      </section>
-
-      {/* Alumni Directory Section */}
-      <section id="alumni-directory" className="alumni-section">
-        <div className="alumni-container">
-          <div className="alumni-header">
-            <div className="alumni-header-left">
-              <h2>Alumni Directory</h2>
-              <p>
-                Discover the achievements of our distinguished alumni. Our network spans diverse industries, reflecting the core values established during their time at JHS.
-              </p>
-            </div>
-          </div>
-
-          <div className="alumni-grid">
-            {ALUMNI_PROFILES.map((profile) => (
-              <div key={profile.id} className="alumni-card">
-                <div className="alumni-card__top">
-                  <div className="alumni-card__image-wrapper">
-                    <img
-                      src={profile.image}
-                      alt={profile.name}
-                      className="alumni-card__image"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="alumni-card__info">
-                    <h3 className="alumni-card__name">{profile.name}</h3>
-                    <span className="alumni-card__badge">Alumnus</span>
-                  </div>
-                </div>
-
-                <p className="alumni-card__desc">"{profile.desc}"</p>
-
-                {/*<a href="#" className="alumni-card__link">
-                  View Profile &rarr;
-                </a>*/}
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -239,7 +140,7 @@ export default function Alumni() {
           <div className="alumni-connect-info">
             <h2>Stay Connected</h2>
             <p>
-              Whether you're looking to mentor current professionals, organize a reunion, or simply update your contact details, your presence in our network is what keeps this legacy alive.
+              Write to us to update your contact details or to hear about alumni meetings.
             </p>
             <div className="alumni-contact-list">
               <div className="alumni-contact-item">

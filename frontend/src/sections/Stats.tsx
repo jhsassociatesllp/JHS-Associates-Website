@@ -12,9 +12,9 @@ interface InsightItem {
 const insights: InsightItem[] = [
   {
     eyebrow: "FINANCIAL INTEGRITY ",
-    heading: "The JHS Insights Index",
+    heading: "Financial Discipline and Clarity",
     description:
-      "In a world of evolving regulations and economic uncertainty, the firms that thrive are those built on unshakeable financial discipline. JHS brings decades of expertise transforming complexity into clarity.",
+      "Regulation and economic conditions keep changing. JHS draws on more than four decades of practice to explain what those changes mean for financial reporting and controls.",
   },
   {
     eyebrow: "RISK AND GOVERNANCE ",
@@ -24,9 +24,9 @@ const insights: InsightItem[] = [
   },
   {
     eyebrow: "AUDIT ",
-    heading: "Assurance That Goes Beyond Numbers",
+    heading: "Audit and Assurance",
     description:
-      "Our audit practice doesn't just verify it uncovers hidden risks and opportunities. Rigorous, independent, and forward-looking assurance for businesses that demand more.",
+      "Audit and assurance services that examine financial statements, controls and risks, performed independently and in line with professional standards.",
   },
 ];
 
@@ -35,7 +35,7 @@ function CountUp({ value, start }: { value: string; start: boolean }) {
   const target = parseInt(value.replace(/[^0-9]/g, ""), 10);
   const suffix = value.replace(/[0-9,]/g, "");
   const grouped = value.includes(",");
-  const [shown, setShown] = useState(0);
+  const [shown, setShown] = useState(target);
 
   useEffect(() => {
     if (!start) return;
@@ -141,9 +141,9 @@ export default function Stats() {
           {[
             {
               number: "45+",
-              label: "Years of Excellence",
+              label: "Years of Practice",
               icon: (
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="8" r="7"></circle>
                   <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
                 </svg>
@@ -153,7 +153,7 @@ export default function Stats() {
               number: "1,000+",
               label: "Clients Served",
               icon: (
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
                   <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
                 </svg>
@@ -163,7 +163,7 @@ export default function Stats() {
               number: "14",
               label: "Offices",
               icon: (
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                   <circle cx="12" cy="10" r="3"></circle>
                 </svg>
@@ -173,7 +173,7 @@ export default function Stats() {
               number: "700+",
               label: "Team Size",
               icon: (
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                   <circle cx="9" cy="7" r="4"></circle>
                   <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>

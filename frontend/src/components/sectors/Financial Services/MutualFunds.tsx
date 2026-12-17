@@ -41,9 +41,9 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Specialist knowledge of SEBI Mutual Funds Regulations and AMFI guidelines',
-  'Deep experience in scheme audits across equity, debt, hybrid and ETF categories',
-  'Trusted by AMCs for SEBI inspection preparedness and regulatory advisory',
+  'Knowledge of SEBI Mutual Funds Regulations and AMFI guidelines',
+  'Experience in scheme audits across equity, debt, hybrid and ETF categories',
+  'Support for AMCs with SEBI inspection preparedness and regulatory advisory',
   'Integrated tax, audit and compliance delivery under one engagement team',
   'FoF and offshore fund structuring expertise for international AMC operations',
 ]
@@ -90,7 +90,7 @@ export default function MutualFunds() {
           <p className="mf-hero__sub">
             Specialised audit, tax, and regulatory compliance advisory for asset
             management companies, fund trustees and mutual fund distributors
-            built on deep expertise in SEBI regulations and fund accounting.
+            covering SEBI regulations and fund accounting.
           </p>
           {/* <div className="mf-hero__stats">
             {STATS.map((s) => (
@@ -108,7 +108,7 @@ export default function MutualFunds() {
         <div className="mf-overview__inner">
           <div className="mf-overview__text">
             <span className="mf-tag">Our Approach</span>
-            <h2 className="mf-overview__title">Trusted Advisory for India's Asset Management Industry</h2>
+            <h2 className="mf-overview__title">Advisory for India's Asset Management Industry</h2>
             <p className="mf-overview__body">
               India's mutual fund industry manages over ₹50 lakh crore in assets and
               operates under SEBI's rigorous regulatory framework. AMCs face complex
@@ -157,15 +157,13 @@ export default function MutualFunds() {
       <section className="mf-why container" ref={whyRef}>
         <div className="mf-why__inner">
           <div className="mf-why__left">
-            <span className="mf-tag">Why JHS</span>
-            <h2 className="mf-why__title">The JHS Advantage in Mutual Funds</h2>
+            <span className="mf-tag">Experience</span>
+            <h2 className="mf-why__title">Our Work in Mutual Funds</h2>
             <p className="mf-why__sub">
-              We combine deep regulatory knowledge with practical fund audit
-              experience to deliver advisory that meets the exacting standards
-              of India's mutual fund industry.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="mf-btn mf-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="mf-why__list">
@@ -181,21 +179,6 @@ export default function MutualFunds() {
 
 
       <SectorEngagement sectorKey="MutualFunds" sectorLabel="Mutual Funds" />
-      {/* ── CTA ── */}
-      <section className="mf-cta container">
-        <div className="mf-cta__inner">
-          <div className="mf-cta__content">
-            <p className="mf-cta__eyebrow">Get Started</p>
-            <h2 className="mf-cta__title">Ready to strengthen your fund compliance?</h2>
-            <p className="mf-cta__sub">
-              Speak with a JHS mutual funds specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="mf-btn mf-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

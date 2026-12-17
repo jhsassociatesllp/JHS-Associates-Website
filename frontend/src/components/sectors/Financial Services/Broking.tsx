@@ -41,10 +41,10 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep expertise in SEBI regulations for stock brokers and depository participants',
+  'Experience in SEBI regulations for stock brokers and depository participants',
   'Specialist team for SEBI-mandated concurrent and internal audit assignments',
   'Experience across equity, commodity, currency and derivative broking segments',
-  'Proven track record with large broking houses and boutique investment firms',
+  'Experience with broking houses and investment firms of different sizes',
   'Integrated tax, audit and compliance delivery under one engagement team',
 ]
 
@@ -89,8 +89,7 @@ export default function Broking() {
           <h1 className="br-hero__title">Broking<br /><em>Services</em></h1>
           <p className="br-hero__sub">
             Specialised audit, tax, and regulatory compliance advisory for stock
-            brokers, sub-brokers and depository participants built on deep
-            knowledge of SEBI regulations and capital market frameworks.
+            brokers, sub-brokers and depository participants covering SEBI regulations and capital market frameworks.
           </p>
           {/* <div className="br-hero__stats">
             {STATS.map((s) => (
@@ -156,14 +155,13 @@ export default function Broking() {
       <section className="br-why container" ref={whyRef}>
         <div className="br-why__inner">
           <div className="br-why__left">
-            <span className="br-tag">Why JHS</span>
-            <h2 className="br-why__title">The JHS Advantage in Broking</h2>
+            <span className="br-tag">Experience</span>
+            <h2 className="br-why__title">Our Work in Broking</h2>
             <p className="br-why__sub">
-              We understand the speed and complexity of capital markets and deliver
-              compliance advisory that keeps pace with SEBI's evolving framework.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="br-btn br-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="br-why__list">
@@ -179,21 +177,6 @@ export default function Broking() {
 
 
       <SectorEngagement sectorKey="Broking" sectorLabel="Broking" />
-      {/* ── CTA ── */}
-      <section className="br-cta container">
-        <div className="br-cta__inner">
-          <div className="br-cta__content">
-            <p className="br-cta__eyebrow">Get Started</p>
-            <h2 className="br-cta__title">Ready to stay ahead of SEBI compliance?</h2>
-            <p className="br-cta__sub">
-              Speak with a JHS broking specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="br-btn br-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

@@ -16,14 +16,14 @@ type ServiceItem = {
 };
 
 const capabilities: ServiceItem[] = [
-  { label: "IT Assurance", href: "/services/it-assurance", description: "Enhance trust and transparency with our comprehensive  assurance services, tailored to meet your business needs.", image: imageUrl('Assurance.webp') },
-  { label: "Tax & GST Advisory", href: "/services/taxation", description: "Navigate complex tax regulations efficiently. We provide strategic tax planning and advisory to optimize your tax position.", image: imageUrl('Taxposter.webp') },
+  { label: "IT Assurance", href: "/services/it-assurance", description: "Assurance services over information systems and IT controls.", image: imageUrl('Assurance.webp') },
+  { label: "Tax & GST Advisory", href: "/services/taxation", description: "Direct tax, GST and international taxation: compliance, advisory and representation.", image: imageUrl('Taxposter.webp') },
   // { label: "GST Compliance", href: "/services/taxation", description: "Ensure seamless GST compliance with our end-to-end support, from registration to filing and dispute resolution.", image: imageUrl('gst-im.webp') },
-  { label: "Financial Reporting", href: "/services/corporate-finance", description: "Accurate and timely financial reporting services to help you make informed business decisions and comply with standards.", image: imageUrl('Fainance-report.webp') },
+  { label: "Financial Reporting", href: "/services/corporate-finance", description: "Financial reporting and accounting support under applicable standards.", image: imageUrl('Fainance-report.webp') },
   // { label: "Corporate Advisory", href: "/services/consulting", description: "Strategic guidance for corporate restructuring, mergers, acquisitions and overall business growth.", image: imageUrl('Blogimg.webp') },
-  { label: "Risk & Governance", href: "/services/compliance-learning", description: "Identify and mitigate enterprise risks while establishing robust corporate governance frameworks.", image: imageUrl('Risk.webp') },
-  { label: "Outsourcing", href: "/services/outsourcing", description: "Focus on your core competencies while we handle your accounting, payroll and compliance outsourcing needs.", image: imageUrl('outsourcing.webp') },
-  { label: "Single Window Assistance", href: "/services/single-window-assistance", description: "A comprehensive, unified approach to setting up and managing your business operations in India.", image: imageUrl('single-w-A.webp') },
+  { label: "Risk & Governance", href: "/services/compliance-learning", description: "Risk management and corporate governance reviews and advisory.", image: imageUrl('Risk.webp') },
+  { label: "Outsourcing", href: "/services/outsourcing", description: "Accounting, payroll and compliance outsourcing services.", image: imageUrl('outsourcing.webp') },
+  { label: "Single Window Assistance", href: "/services/single-window-assistance", description: "Assistance with registrations, approvals and compliances for setting up a business in India.", image: imageUrl('single-w-A.webp') },
   // { label: "Learning & Development", href: "/sectors/media-technology/it-tes", description: "Empowering tech companies with specialized tax structuring, M&A advisory and compliance services.", image: imageUrl('IT-Technology.webp') }
 
 ];
@@ -105,7 +105,7 @@ export default function Services() {
 
         <div className="services__content">
           <h2 className="services__heading">
-            How can we assist you <br /> today?
+            Services and <br /> sectors
           </h2>
           <p className="services__sub">
             Explore our core areas of expertise by selecting your

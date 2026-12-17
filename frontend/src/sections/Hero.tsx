@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Hero.css";
-import { imageUrl } from '../utils/imageUrl'
+import { bundledUrl, imageUrl } from '../utils/imageUrl'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import { useSiteAuth } from '../context/SiteAuthContext'
 import AccountMenu from '../components/common/AccountMenu'
@@ -59,7 +59,12 @@ interface WhitePaperEntry {
   created_at?: string;
 }
 
-const yearOf = (iso?: string) => (iso ? new Date(iso).getFullYear() : new Date().getFullYear());
+/** The publication date shown on a slide, e.g. "18 Nov 2026" (blank when the entry has none). */
+const dateOf = (iso?: string) =>
+  iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '';
+
+/** Slide caption: section, then who and when, leaving out whatever is unknown. */
+const metaLine = (...parts: (string | null | undefined)[]) => parts.filter(Boolean).join(' · ');
 
 // These three IDs are the ones swapped out for the latest admin-uploaded
 // content; the "STRATEGIC LEADERSHIP BRIEFING" card (id 1) has no matching
@@ -74,8 +79,8 @@ const PODCAST_CARD_ID = 9;
 const mapExcellenciaEntry = (entry: ExcellenciaEntry): Card => ({
   id: EXCELLENCIA_CARD_ID,
   image: entry.image_id ? `${API_BASE}/excellencia/image/${entry.image_id}` : imageUrl('Card3.webp'),
-  category: "EXCELLENCIA",
-  meta: `JHS EXCELLENCIA · KNOWLEDGE LIBRARY · ${yearOf(entry.created_at)}`,
+  category: "KNOWLEDGE LIBRARY",
+  meta: metaLine('KNOWLEDGE LIBRARY', dateOf(entry.created_at)),
   title: entry.heading,
   hoverTitle: entry.heading,
   hoverDescription: entry.short_description,
@@ -87,7 +92,7 @@ const mapRegulatoryEntry = (entry: RegulatoryEntry): Card => ({
   id: REGULATORY_CARD_ID,
   image: entry.image_id ? `${API_BASE}/regulatory/image/${entry.image_id}` : imageUrl('Card1.webp'),
   category: "REGULATORY",
-  meta: `JHS REGULATORY · COMPLIANCE UPDATE · ${yearOf(entry.created_at)}`,
+  meta: metaLine('REGULATORY UPDATE', dateOf(entry.created_at)),
   title: entry.title,
   hoverTitle: entry.title,
   hoverDescription: entry.short_description,
@@ -98,7 +103,7 @@ const mapPodcastEntry = (entry: PodcastEntry): Card => ({
   id: PODCAST_CARD_ID,
   image: entry.image_id ? `${API_BASE}/podcasts/image/${entry.image_id}` : imageUrl('Card3.webp'),
   category: "PODCAST",
-  meta: `JHS PODCASTS · ${entry.platform.toUpperCase()} · ${yearOf(entry.published_on || entry.created_at)}`,
+  meta: metaLine('PODCAST', entry.platform.toUpperCase(), dateOf(entry.published_on || entry.created_at)),
   title: entry.title,
   hoverTitle: entry.title,
   hoverDescription: entry.guest ? `With ${entry.guest}. ${entry.description}` : entry.description,
@@ -109,7 +114,7 @@ const mapRegWatchEntry = (entry: RegWatchEntry): Card => ({
   id: REGWATCH_CARD_ID,
   image: entry.image_id ? `${API_BASE}/reg-watch/image/${entry.image_id}` : imageUrl('Regulatory-bg-img.webp'),
   category: "REG-WATCH",
-  meta: `JHS REG-WATCH · ${entry.regulator.toUpperCase()} · ${yearOf(entry.published_on || entry.created_at)}`,
+  meta: metaLine('REG-WATCH', entry.regulator.toUpperCase(), dateOf(entry.published_on || entry.created_at)),
   title: entry.title,
   hoverTitle: entry.title,
   hoverDescription: entry.summary,
@@ -120,7 +125,7 @@ const mapWhitePaperEntry = (entry: WhitePaperEntry): Card => ({
   id: WHITEPAPER_CARD_ID,
   image: entry.image_id ? `${API_BASE}/whitepapers/image/${entry.image_id}` : imageUrl('Fainance-report.webp'),
   category: "WHITE PAPER",
-  meta: `JHS WHITE PAPERS · THOUGHT LEADERSHIP · ${yearOf(entry.created_at)}`,
+  meta: metaLine('WHITE PAPER', dateOf(entry.created_at)),
   title: entry.title,
   hoverTitle: entry.title,
   hoverDescription: entry.short_description,
@@ -132,9 +137,9 @@ const mapWhitePaperEntry = (entry: WhitePaperEntry): Card => ({
 const DEFAULT_CARDS: Card[] = [
   {
     id: 1,
-    image: imageUrl('Card2.webp'),
+    image: bundledUrl('insight-data-governance.webp'),
     category: "STRATEGIC LEADERSHIP BRIEFING",
-    meta: "STRATEGIC LEADERSHIP BRIEFING · DATA GOVERNANCE · 2026",
+    meta: "STRATEGIC LEADERSHIP BRIEFING · DATA GOVERNANCE",
     title: "The Rule 6 Maze: A Perspective for CEOs and Chairpersons",
     hoverTitle: "The Rule 6 Maze: A Perspective for CEOs and Chairpersons",
     hoverDescription:
@@ -145,9 +150,9 @@ const DEFAULT_CARDS: Card[] = [
     id: REGULATORY_CARD_ID,
     image: imageUrl('Card1.webp'),
     category: "REGULATORY",
-    meta: "Maharashtra Introduces Digital Partnership Firm Registration",
-    title: "Discover the latest amendments that modernize partnership firm registration in Maharashtra with a completely online process, making registration simpler, faster, and more accessible for entrepreneurs.",
-    hoverTitle: "Maharashtra Introduces Digital Partnership Firm Registration.",
+    meta: "REGULATORY UPDATE",
+    title: "Maharashtra Introduces Digital Partnership Firm Registration",
+    hoverTitle: "Maharashtra Introduces Digital Partnership Firm Registration",
     hoverDescription:
       "Discover the latest amendments that modernize partnership firm registration in Maharashtra with a completely online process, making registration simpler, faster, and more accessible for entrepreneurs.",
     route: "/regulatory",
@@ -156,7 +161,7 @@ const DEFAULT_CARDS: Card[] = [
     id: REGWATCH_CARD_ID,
     image: imageUrl('Regulatory-bg-img.webp'),
     category: "REG-WATCH",
-    meta: "JHS REG-WATCH · REGULATORY RADAR · 2026",
+    meta: "REG-WATCH · REGULATORY RADAR",
     title: "Reg-Watch: Regulatory changes tracked and explained by JHS",
     hoverTitle: "JHS Reg-Watch",
     hoverDescription:
@@ -167,32 +172,32 @@ const DEFAULT_CARDS: Card[] = [
   {
     id: EXCELLENCIA_CARD_ID,
     image: imageUrl('Card3.webp'),
-    category: "EXCELLENCIA",
-    meta: "JHS EXCELLENCIA · KNOWLEDGE LIBRARY · 2026",
-    title: "JHS Excellencia Library Premium Research, Benchmarks & Strategic Frameworks",
-    hoverTitle: "JHS Excellencia Library",
+    category: "KNOWLEDGE LIBRARY",
+    meta: "KNOWLEDGE LIBRARY",
+    title: "Research, Benchmarks and Frameworks",
+    hoverTitle: "Knowledge Library",
     hoverDescription:
-      "Our proprietary knowledge base of premium research, industry benchmarks, and strategic frameworks. Access curated whitepapers, regulatory updates, and strategic guides developed by JHS experts to empower informed decision-making.",
+      "A library of research, industry benchmarks and frameworks, with white papers, regulatory updates and guides prepared by JHS teams.",
     route: "/excellencia",
   },
   {
     id: PODCAST_CARD_ID,
     image: imageUrl('Card3.webp'),
     category: "PODCAST",
-    meta: "JHS PODCASTS · EXPERT CONVERSATIONS · 2026",
-    title: "JHS Podcasts: How industry leaders are adapting",
+    meta: "PODCAST · CONVERSATIONS",
+    title: "JHS Podcasts",
     hoverTitle: "JHS Podcasts",
     hoverDescription:
-      "Exclusive audio insights on the go. Hear directly from top executives and our senior partners on tax, regulation and business strategy.",
+      "Audio conversations on tax, regulation and business topics with JHS partners and guests.",
     route: "/podcasts",
   },
   {
     id: WHITEPAPER_CARD_ID,
     image: imageUrl('Fainance-report.webp'),
     category: "WHITE PAPER",
-    meta: "JHS WHITE PAPERS · THOUGHT LEADERSHIP · 2026",
+    meta: "WHITE PAPER",
     title: "EU Upholds Google's €4.1 Billion Android Fine",
-    hoverTitle: "Read JHS Knowledge Desk's research paper analysing the CJEU's €4.1 billion Android antitrust ruling, its impact on global digital competition law, and the implications for India's competition and technology landscape.",
+    hoverTitle: "EU Upholds Google's €4.1 Billion Android Fine",
     hoverDescription:
       "Read JHS Knowledge Desk's research paper analysing the CJEU's €4.1 billion Android antitrust ruling, its impact on global digital competition law, and the implications for India's competition and technology landscape.",
     route: "/white-papers",
@@ -216,6 +221,13 @@ export default function Hero() {
   // Touch Swipe Refs
 
   const totalCards = cards.length;
+
+  useEffect(() => {
+    cards.forEach((card) => {
+      const picture = new Image();
+      picture.src = card.image;
+    });
+  }, [cards]);
 
   // Pull the latest Excellencia / Regulatory / White Paper entries from the
   // admin-managed database and swap them into the matching carousel cards.
@@ -493,7 +505,7 @@ export default function Hero() {
                 }}
                 className="hero__carousel-card-cta"
               >
-                LEARN MORE
+                READ MORE
                 <span className="hero__carousel-card-cta-arrow">→</span>
               </button>
             </div>
@@ -525,9 +537,9 @@ export default function Hero() {
       <div className="hero__actions">
         <button
           className="hero__action-btn hero__action-btn--navy hero__action-btn--desktop-only"
-          onClick={() => navigate("/approval-for-proposal")}
+          onClick={() => navigate("/request-proposal")}
         >
-          Business Opportunities
+          Proposal Enquiry
         </button>
         <button
           className="hero__action-btn hero__action-btn--solid hero__action-btn--desktop-only"
@@ -548,8 +560,9 @@ export default function Hero() {
           <button
             className="hero__action-btn hero__action-btn--outline hero__action-btn--desktop-only"
             onClick={() => openAuthModal()}
+            title="Password-protected website account"
           >
-            Log In
+            Account Login
           </button>
         )}
       </div>

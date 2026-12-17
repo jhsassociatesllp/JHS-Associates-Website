@@ -11,7 +11,7 @@ import MapEmbed from '../common/MapEmbed'
 
 const FALLBACK_PARTNERS = [
   { name: 'Narayan Rao Malla', image: imageUrl('Narayana-Rao-Malla-removebg-preview.webp'), qualifications: 'FCA', designation: ' Internal Audit & Risk Advisory', email: 'narayana.malla@jhsassociates.in', linkedin: 'https://www.linkedin.com/in/narayana-rao-malla' },
-  { name: 'Jagdish Solanki', image: imageUrl('Jagdish-Solanki-removebg-preview.webp'), qualifications: 'B.Com (Hons), FCA, ', designation: 'Direct & Indirect Tax', email: 'jagdish.solanki@jhsassociates.in', linkedin: 'https://www.linkedin.com/in/jagdish-solanki-92324b1b/' },
+  { name: 'Jagdish Solanki', image: imageUrl('Jagdish-Solanki-removebg-preview.webp'), qualifications: 'B.Com (Hons), FCA', designation: 'Audit & Assurance, Internal Audit', email: 'jagdish.solanki@jhsassociates.in', linkedin: 'https://www.linkedin.com/in/jagdish-solanki-92324b1b/' },
 ]
 
 const SectorIcons: Record<string, ReactElement> = {
@@ -104,7 +104,7 @@ export default function Bengaluru() {
         <div className="blr-hero__content">
           {/* <span className="blr-hero__eyebrow">JHS</span> */}
           <h1 className="blr-hero__title">Bengaluru</h1>
-          <p className="blr-hero__sub">Silicon Valley of India &amp; South India Tech Office</p>
+          <p className="blr-hero__sub">South India Office</p>
         </div>
         <div className="blr-hero__card">
           <div className="blr-hero__card-left">
@@ -121,7 +121,7 @@ export default function Bengaluru() {
 
       <div className="blr-ribbon">
         <div className="blr-ribbon__inner">
-          {([['2', 'Expert Partners'], ['3', 'Sectors Served'], ['7+', 'Specialisations'], ['1', 'Bengaluru Offices']] as [string, string][]).map(([num, lbl]) => (
+          {([['2', 'Partners'], ['3', 'Sectors Served'], ['7+', 'Specialisations'], ['1', 'Bengaluru Offices']] as [string, string][]).map(([num, lbl]) => (
             <div key={lbl} className="blr-ribbon__item"><span className="blr-ribbon__num">{num}</span><span className="blr-ribbon__lbl">{lbl}</span></div>
           ))}
         </div>
@@ -132,7 +132,7 @@ export default function Bengaluru() {
             <div className="blr-section-hdr">
               <span className="blr-section-hdr__tag">Our Team</span>
               <h2 className="blr-section-hdr__title">Bengaluru Partners</h2>
-              <p className="blr-section-hdr__sub">Meet the leaders driving excellence across audit, tax, advisory, and assurance in Bengaluru.</p>
+              <p className="blr-section-hdr__sub">Partners and team members for audit, tax, advisory and assurance in Bengaluru.</p>
             </div>
             <div className="blr-partners-grid">
               {PARTNERS.map(p => (
@@ -200,7 +200,7 @@ export default function Bengaluru() {
                         </div>
                       )}
                     </div>
-                    <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="blr-pc-btn blr-pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>
+                    {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="blr-pc-btn blr-pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>}
                   </div>
                 </div>
               ))}
@@ -217,7 +217,7 @@ export default function Bengaluru() {
                 <h2 className="blr-specials-title">We Specialise In</h2>
                 <p className="blr-specials-body">From bank audits to indirect tax advisory, our Bengaluru team brings specialised depth in financial services and emerging tech sectors.</p>
                 <div className="blr-specials-accent-line" />
-                <p className="blr-specials-note">Each specialisation is backed by certified professionals with real-world project experience.</p>
+                <p className="blr-specials-note">Specialisations are listed from the profiles of our partners and team.</p>
               </div>
               <div className="blr-specials-right">
                 <div className="blr-specials-grid">
@@ -239,7 +239,7 @@ export default function Bengaluru() {
           <div className="blr-section-hdr">
             <span className="blr-section-hdr__tag">Industries</span>
             <h2 className="blr-section-hdr__title">Sectors Served</h2>
-            <p className="blr-section-hdr__sub">Deep domain expertise across Karnataka's most dynamic industries — built through years of hands-on client engagement.</p>
+            <p className="blr-section-hdr__sub">Experience across industries in Karnataka through client engagements.</p>
           </div>
           <div className="blr-sectors-grid">
             {SECTORS.map((s, i) => (
@@ -311,50 +311,47 @@ export default function Bengaluru() {
       <section className="city-cs-section">
         <div className="blr-container">
           <div className="blr-section-hdr">
-            <span className="blr-section-hdr__tag">Case Studies</span>
-            <h2 className="blr-section-hdr__title">Success Stories</h2>
-            <p className="blr-section-hdr__sub">Real impact delivered for clients across Bengaluru — from IT audit and cybersecurity to startup advisory and risk governance.</p>
+            <span className="blr-section-hdr__tag">Illustrative Work</span>
+            <h2 className="blr-section-hdr__title">Examples of Our Work</h2>
+            <p className="blr-section-hdr__sub">Examples of the kind of work handled by our team in Bengaluru. Details are generalised and no client is identified.</p>
           </div>
           <div className="city-cs-grid">
             <div className="city-cs-card">
               <span className="city-cs-card__tag">IT Audit</span>
-              <h3 className="city-cs-card__title">Cybersecurity Assessment for a SaaS Platform</h3>
-              <p className="city-cs-card__body">Executed a comprehensive cybersecurity and IT general controls audit for a fast-growing SaaS company preparing for SOC 2 Type II certification.</p>
+              <h3 className="city-cs-card__title">Cybersecurity Assessment for a Software Company</h3>
+              <p className="city-cs-card__body">Cybersecurity and IT general controls audit for a software-as-a-service company.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Technology</span>
-                <span className="city-cs-card__result">SOC 2 Type II achieved</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Startup Advisory</span>
-              <h3 className="city-cs-card__title">Fund Raise Compliance for a Series B Startup</h3>
-              <p className="city-cs-card__body">Structured FEMA compliance, due diligence readiness, and financial reporting for a Bengaluru startup ahead of a $12M Series B funding round.</p>
+              <h3 className="city-cs-card__title">Fund-raise Compliance for a Technology Start-up</h3>
+              <p className="city-cs-card__body">FEMA compliance review, due diligence preparation and financial reporting support for a start-up preparing for a funding round.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Startup / VC</span>
-                <span className="city-cs-card__result">$12M round closed successfully</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Internal Audit</span>
-              <h3 className="city-cs-card__title">Process Audit for an E-Commerce Marketplace</h3>
-              <p className="city-cs-card__body">Designed and executed a risk-based internal audit program covering 14 business processes for a high-growth e-commerce company, uncovering key revenue leakages.</p>
+              <h3 className="city-cs-card__title">Process Audit for an E-Commerce Company</h3>
+              <p className="city-cs-card__body">Risk-based internal audit programme covering the key business processes of an e-commerce company.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">E-Commerce</span>
-                <span className="city-cs-card__result">₹80L+ in revenue leakage plugged</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ══ RFP CTA ══ */}
+      {/* ══ Office enquiry ══ */}
       <section className="city-rfp-section">
         <div className="city-rfp-inner">
           <div className="city-rfp-text">
-            <h2 className="city-rfp-title">Ready to Work With Us?</h2>
-            <p className="city-rfp-sub">Submit a Request for Proposal and our Bengaluru team will respond within 24 hours.</p>
+            <h2 className="city-rfp-title">Contact this office</h2>
+            <p className="city-rfp-sub">Send a proposal enquiry to our Bengaluru team.</p>
           </div>
-          <a href="/approval-for-proposal" className="city-rfp-btn">Request for Proposal</a>
+          <a href="/request-proposal" className="city-rfp-btn">Proposal Enquiry</a>
         </div>
       </section>
 

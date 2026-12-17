@@ -63,7 +63,7 @@ export default function ComplianceLearning() {
             {/* <span className="cl-eyebrow">Risk & Governance</span> */}
             <h1 className="cl-title">Compliance, Learning & Innovation</h1>
             <p className="cl-subtitle">
-              Strengthening governance and managing risk for sustainable growth.
+              Learning programmes on governance, risk and compliance.
             </p>
           </div>
         </div>
@@ -158,7 +158,7 @@ export default function ComplianceLearning() {
 
           <div className="cl-certification">
             <Shield className="cl-certification__icon" size={28} />
-            <p className="cl-certification__text">JHS · Compliance, Governance & Corporate Learning across all Regulatory Frameworks</p>
+            <p className="cl-certification__text">JHS · Compliance, governance and corporate learning programmes</p>
           </div>
         </div>
       </section>

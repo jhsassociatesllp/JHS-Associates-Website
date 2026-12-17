@@ -41,10 +41,10 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep expertise in RBI\'s Scale-Based Regulation framework for NBFCs',
+  'Experience in RBI\'s Scale-Based Regulation framework for NBFCs',
   'Specialist Ind AS 109 ECL modelling and provisioning advisory',
   'Experience across NBFC-ICC, NBFC-MFI, HFC and NBFC-Factor categories',
-  'NBFC registration and RBI liaison support with proven success track record',
+  'Support with NBFC registration applications and RBI filings',
   'Integrated tax, audit and regulatory compliance under one engagement',
 ]
 
@@ -89,7 +89,7 @@ export default function NBFC() {
           <h1 className="nb-hero__title">NBFC<br /><em>Services</em></h1>
           <p className="nb-hero__sub">
             Specialised audit, tax and regulatory compliance advisory for
-            Non-Banking Financial Companies built on deep expertise in RBI's
+            Non-Banking Financial Companies covering RBI's
             Scale-Based Regulation framework and Ind AS 109 provisioning.
           </p>
           {/* <div className="nb-hero__stats">
@@ -157,14 +157,13 @@ export default function NBFC() {
       <section className="nb-why container" ref={whyRef}>
         <div className="nb-why__inner">
           <div className="nb-why__left">
-            <span className="nb-tag">Why JHS</span>
-            <h2 className="nb-why__title">The JHS Advantage in NBFCs</h2>
+            <span className="nb-tag">Experience</span>
+            <h2 className="nb-why__title">Our Work in NBFCs</h2>
             <p className="nb-why__sub">
-              We combine RBI regulatory depth with practical NBFC audit experience
-              to deliver advisory that keeps pace with India's evolving NBFC framework.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="nb-btn nb-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="nb-why__list">
@@ -180,21 +179,6 @@ export default function NBFC() {
 
 
       <SectorEngagement sectorKey="NBFC" sectorLabel="NBFC" />
-      {/* ── CTA ── */}
-      <section className="nb-cta container">
-        <div className="nb-cta__inner">
-          <div className="nb-cta__content">
-            <p className="nb-cta__eyebrow">Get Started</p>
-            <h2 className="nb-cta__title">Ready to strengthen your NBFC compliance?</h2>
-            <p className="nb-cta__sub">
-              Speak with a JHS NBFC specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="nb-btn nb-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

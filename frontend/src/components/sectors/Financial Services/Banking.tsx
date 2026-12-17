@@ -41,11 +41,11 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep knowledge of RBI master directions, circulars and prudential frameworks',
-  'Specialist Ind AS 109 and ECL provisioning expertise for banking entities',
+  'Knowledge of RBI master directions, circulars and prudential frameworks',
+  'Ind AS 109 and ECL provisioning experience for banking entities',
   'Experienced across scheduled commercial banks, cooperative banks and NBFCs',
   'Concurrent audit capability across large branch networks',
-  'Trusted by public sector banks, private banks and foreign bank branches',
+  'Services for public sector banks, private banks and foreign bank branches',
 ]
 
 export default function Banking() {
@@ -89,7 +89,7 @@ export default function Banking() {
           <h1 className="bk-hero__title">Banking<br /><em>Services</em></h1>
           <p className="bk-hero__sub">
             Specialised audit, tax and regulatory compliance advisory for banks,
-            NBFCs, and financial institutions built on deep knowledge of RBI
+            NBFCs, and financial institutions covering RBI
             frameworks, Ind AS and banking sector regulations.
           </p>
           {/* <div className="bk-hero__stats">
@@ -108,7 +108,7 @@ export default function Banking() {
         <div className="bk-overview__inner">
           <div className="bk-overview__text">
             <span className="bk-tag">Our Approach</span>
-            <h2 className="bk-overview__title">Trusted Advisory for India's Banking Sector</h2>
+            <h2 className="bk-overview__title">Advisory for India's Banking Sector</h2>
             <p className="bk-overview__body">
               Banking institutions operate under India's most demanding regulatory
               RBI prudential norms, Ind AS 109 provisioning, FEMA
@@ -157,14 +157,13 @@ export default function Banking() {
       <section className="bk-why container" ref={whyRef}>
         <div className="bk-why__inner">
           <div className="bk-why__left">
-            <span className="bk-tag">Why JHS</span>
-            <h2 className="bk-why__title">The JHS Advantage in Banking</h2>
+            <span className="bk-tag">Experience</span>
+            <h2 className="bk-why__title">Our Work in Banking</h2>
             <p className="bk-why__sub">
-              We combine regulatory depth with practical experience to deliver
-              advisory that meets the exacting standards of India's banking sector.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="bk-btn bk-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="bk-why__list">
@@ -180,21 +179,6 @@ export default function Banking() {
 
 
       <SectorEngagement sectorKey="Banking" sectorLabel="Banking" />
-      {/* ── CTA ── */}
-      <section className="bk-cta container">
-        <div className="bk-cta__inner">
-          <div className="bk-cta__content">
-            <p className="bk-cta__eyebrow">Get Started</p>
-            <h2 className="bk-cta__title">Ready to elevate your banking compliance?</h2>
-            <p className="bk-cta__sub">
-              Speak with a JHS banking specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="bk-btn bk-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

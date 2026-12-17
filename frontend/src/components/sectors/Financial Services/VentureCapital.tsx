@@ -45,7 +45,7 @@ const WHY = [
   'Pass-through tax advisory for fund managers and limited partners',
   'ESOP and equity structuring for VC-backed portfolio companies',
   'Cross-border fund structuring with FEMA and tax treaty advisory',
-  'Trusted by marquee VC funds and emerging managers across India',
+  'Services for VC funds and emerging managers across India',
 ]
 
 export default function VentureCapital() {
@@ -90,7 +90,7 @@ export default function VentureCapital() {
           <p className="vc-hero__sub">
             Specialist audit, tax, and regulatory compliance advisory for
             SEBI-registered AIFs, venture capital funds and their portfolio
-            companies built on deep expertise in AIF regulations and fund taxation.
+            companies covering AIF regulations and fund taxation.
           </p>
           {/* <div className="vc-hero__stats">
             {STATS.map((s) => (
@@ -157,15 +157,13 @@ export default function VentureCapital() {
       <section className="vc-why container" ref={whyRef}>
         <div className="vc-why__inner">
           <div className="vc-why__left">
-            <span className="vc-tag">Why JHS</span>
-            <h2 className="vc-why__title">The JHS Advantage in Venture Capital</h2>
+            <span className="vc-tag">Experience</span>
+            <h2 className="vc-why__title">Our Work in Venture Capital</h2>
             <p className="vc-why__sub">
-              We understand the speed and ambition of the venture ecosystem
-              and deliver advisory that keeps fund managers focused on returns,
-              not compliance.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="vc-btn vc-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="vc-why__list">
@@ -181,21 +179,6 @@ export default function VentureCapital() {
 
 
       <SectorEngagement sectorKey="VentureCapital" sectorLabel="Venture Capital" />
-      {/* ── CTA ── */}
-      <section className="vc-cta container">
-        <div className="vc-cta__inner">
-          <div className="vc-cta__content">
-            <p className="vc-cta__eyebrow">Get Started</p>
-            <h2 className="vc-cta__title">Ready to build your fund on solid foundations?</h2>
-            <p className="vc-cta__sub">
-              Speak with a JHS venture capital specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="vc-btn vc-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

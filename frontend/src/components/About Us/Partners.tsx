@@ -3,20 +3,11 @@ import './SharedAbout.css'
 import './Partners.css'
 import { bundledUrl } from '../../utils/imageUrl'
 import LazyImage from '../common/LazyImage'
-import { useLeadership, ROLE_ORDER, type Member } from '../../data/leadership'
-
-// Sector filter options are derived from the free-text `sector` values on
-// each partner (e.g. "Risk Advisory, Internal Audit & IFC" splits into
-// "Risk Advisory", "Internal Audit", "IFC") rather than a fixed category
-// list, since partner bios use varied phrasing. Matching is substring-based
-// (see filteredMembers below), so picking "Risk" — or a tag containing it,
-// like "Risk Advisory" — surfaces every partner whose sector text mentions
-// risk, regardless of how that partner's phrase is worded.
-const splitSectorTags = (raw: string): string[] =>
-  raw
-    .split(/[,&]/)
-    .map((part) => part.trim().replace(/\.$/, ''))
-    .filter((part) => part.length > 2)
+import { portraitStyle } from './portraitFrames'
+import { useLeadership, ADVISORS_SECTION, ROLE_ORDER, type Member } from '../../data/leadership'
+import { PRACTICE_AREAS } from '../../data/partnerCleanup'
+import { FIRM_NAME } from '../../data/firm'
+import { SITE_URL } from '../../data/seoMeta'
 
 const IconLinkedIn = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -63,12 +54,27 @@ const IconClose = () => (
   </svg>
 )
 
+// shown until the photo has loaded, so the panel keeps its soft tint
+const BLANK_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+
 function PartnerCard({ member, showCategory }: { member: Member; showCategory?: boolean }) {
   return (
-    <div className="partner-card">
-      <div className="partner-card__img-wrapper">
+    <article className="partner-card">
+      <div className="partner-card__portrait">
+        {member.location && (
+          <div className="partner-card__location">
+            <IconLocation />
+            <span>{member.location}</span>
+          </div>
+        )}
         {member.image ? (
-          <LazyImage src={member.image} alt={member.name} className="partner-card__img" />
+          <LazyImage
+            src={member.image}
+            alt={member.name}
+            className="partner-card__img"
+            placeholder={BLANK_IMAGE}
+            style={portraitStyle(member.image)}
+          />
         ) : (
           <div className="partner-card__placeholder">
             <span>{member.name.charAt(0)}</span>
@@ -77,17 +83,14 @@ function PartnerCard({ member, showCategory }: { member: Member; showCategory?: 
       </div>
 
       <div className="partner-card__info">
-        {showCategory && <span className="partner-card__category">{member.category}</span>}
-        <h4 className="partner-card__name">{member.name}</h4>
-        <p className="partner-card__creds">{member.creds}</p>
-
-        <div className="partner-card__badges">
-          <div className="partner-card__location">
-            <IconLocation />
-            <span>{member.location}</span>
-          </div>
-          <span className="partner-card__role">{member.role}</span>
+        <div className="partner-card__plate">
+          {showCategory && member.category !== member.role && (
+            <span className="partner-card__category">{member.category}</span>
+          )}
+          <h4 className="partner-card__name">{member.name}</h4>
+          <p className="partner-card__creds">{member.creds}</p>
         </div>
+        <span className="partner-card__role">{member.role}</span>
 
         <p className="partner-card__desc">{member.desc}</p>
 
@@ -99,12 +102,20 @@ function PartnerCard({ member, showCategory }: { member: Member; showCategory?: 
           </div>
         )}
 
-        <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="partner-card__social">
-          <IconLinkedIn />
-          <span>Connect</span>
-        </a>
+        {member.linkedin && (
+          <a
+            href={member.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="partner-card__social"
+            aria-label={`Connect with ${member.name} on LinkedIn`}
+          >
+            <IconLinkedIn />
+            <span>Connect</span>
+          </a>
+        )}
       </div>
-    </div>
+    </article>
   )
 }
 
@@ -127,31 +138,35 @@ export default function Partners() {
     return ROLE_ORDER.filter((r) => held.has(r))
   }, [allMembers])
 
-  // Dedupe sector tags case-insensitively while keeping the first-seen casing
-  // for display (e.g. "Risk Advisory" wins over a later "risk advisory").
+  // the practice areas that at least one person holds, in the standard order
   const sectors = useMemo(() => {
-    const seen = new Map<string, string>()
-    allMembers.forEach((m) => {
-      m.sector.forEach((raw) => {
-        splitSectorTags(raw).forEach((tag) => {
-          const key = tag.toLowerCase()
-          if (!seen.has(key)) seen.set(key, tag)
-        })
-      })
-    })
-    return Array.from(seen.values()).sort((a, b) => a.localeCompare(b))
+    const held = new Set(allMembers.flatMap((m) => m.sector))
+    return PRACTICE_AREAS.filter((area) => held.has(area))
   }, [allMembers])
+
+  // who is listed here, in the form search engines read
+  const peopleData = useMemo(() => JSON.stringify(allMembers.map((m) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: m.name,
+    jobTitle: m.role,
+    description: m.desc,
+    ...(m.creds ? { honorificSuffix: m.creds } : {}),
+    ...(m.linkedin ? { sameAs: m.linkedin } : {}),
+    ...(m.category === ADVISORS_SECTION
+      ? { affiliation: { '@id': `${SITE_URL}/#firm` } }
+      : { worksFor: { '@id': `${SITE_URL}/#firm` } }),
+  }))).replace(/</g, '\\u003c'), [allMembers])
 
   const isFiltering = search.trim() !== '' || location !== 'All' || role !== 'All' || sector !== 'All'
 
   const filteredMembers = useMemo(() => {
     const q = search.trim().toLowerCase()
-    const sectorQuery = sector.toLowerCase()
     return allMembers.filter((m) => {
       if (q && !m.name.toLowerCase().includes(q)) return false
       if (location !== 'All' && m.location !== location) return false
       if (role !== 'All' && !m.roles.includes(role)) return false
-      if (sector !== 'All' && !m.sector.some((s) => s.toLowerCase().includes(sectorQuery))) return false
+      if (sector !== 'All' && !m.sector.includes(sector)) return false
       return true
     })
   }, [allMembers, search, location, role, sector])
@@ -165,15 +180,18 @@ export default function Partners() {
 
   return (
     <div className="ap-page">
+      {allMembers.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: peopleData }} />
+      )}
       {/* ════ HERO ════ */}
       <section className="ap-hero">
-        <div className="ap-hero__bg" style={{ backgroundImage: `url(${bundledUrl('Leadership-Hero-Bg.webp')})`, backgroundPosition: 'center bottom' }} />
+        <div className="ap-hero__bg" style={{ backgroundImage: `url(${bundledUrl('leadership-hero-clean.webp')})`, backgroundPosition: 'center 40%' }} />
         <div className="ap-hero__overlay" />
         <div className="ap-hero__content">
           <p className="ap-hero__eyebrow">Our Experts</p>
           <h1 className="ap-hero__title">Leadership Team</h1>
           <p className="ap-hero__sub">
-            Meet the Governance Council, Senior Partners & Advisory Board Members steering JHS to new heights.
+            The Governance Council, Partners and Advisors of JHS.
           </p>
         </div>
       </section>
@@ -183,8 +201,8 @@ export default function Partners() {
         <div className="ap-container">
 
           <div className="partners-intro">
-            <h2>Driven by Experience</h2>
-            <p>Our leadership comprises some of the most respected minds in the Accounting and Advisory profession, offering deep industry specializations and unparalleled insight.</p>
+            <h2>Qualifications and Experience</h2>
+            <p>Chartered Accountants and other qualified professionals working across audit, tax, risk and advisory services.</p>
           </div>
 
           {/* ── FILTER BAR ── */}
@@ -220,8 +238,8 @@ export default function Partners() {
                 ))}
               </select>
 
-              <select value={sector} onChange={(e) => setSector(e.target.value)} aria-label="Filter by sector">
-                <option value="All">All Sectors</option>
+              <select value={sector} onChange={(e) => setSector(e.target.value)} aria-label="Filter by practice area">
+                <option value="All">All Practice Areas</option>
                 {sectors.map((s) => (
                   <option key={s} value={s}>{s}</option>
                 ))}
@@ -267,6 +285,9 @@ export default function Partners() {
               {!loading && sections.map((section) => (
                 <div key={section.category} className="partner-category">
                   <h3 className="partner-category__title">{section.category}</h3>
+                  {section.category === ADVISORS_SECTION && (
+                    <p className="partner-category__note">Advisors support the firm with specialist knowledge. They are not partners of {FIRM_NAME}.</p>
+                  )}
 
                   <div className={`partner-grid ${section.category === 'Governance Council' ? 'partner-grid--senior' : ''}`}>
                     {section.members.map((member) => (

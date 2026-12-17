@@ -89,7 +89,7 @@ export default function Assurance() {
             {/* <span className="aa-eyebrow">Audit &amp; Assurance</span> */}
             <h1 className="aa-title">Assurance Services</h1>
             <p className="aa-subtitle">
-              Independent, rigorous audit and assurance services that strengthen financial credibility and stakeholder confidence.
+              Audit and assurance services for corporates, banks, NBFCs and trusts.
             </p>
           </div>
         </div>
@@ -195,7 +195,7 @@ export default function Assurance() {
 
           <div className="aa-certification">
             <Shield className="aa-certification__icon" size={28} />
-            <p className="aa-certification__text">JHS · Statutory Auditor for 1,000+ Clients across Corporates, Banks, NBFCs &amp; Trusts</p>
+            <p className="aa-certification__text">JHS · Chartered Accountants · Audit services for Corporates, Banks, NBFCs &amp; Trusts</p>
           </div>
         </div>
       </section>

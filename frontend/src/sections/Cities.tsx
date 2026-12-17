@@ -116,6 +116,7 @@ export default function Cities() {
           <p className="cities__sub">
             We provide strategic financial and advisory services to our clients from multiple locations.
           </p>
+          <Link to="/about/our-offices" className="cities__all">View all 14 offices</Link>
         </div>
 
         <div className={SHOW_GLOBAL_OFFICE ? "cities__grid" : "cities__grid cities__grid--centered"}>
@@ -135,7 +136,7 @@ export default function Cities() {
                 <p className="cities__card-address">{city.address}</p>
                 <Link to={`/city/${city.slug}`} className="cities__card-btn">
                   View Details
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>

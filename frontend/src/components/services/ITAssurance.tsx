@@ -245,7 +245,7 @@ export default function ITAssurance() {
 
           {/* Benchmarks */}
           <div className="a-benchmarks">
-            <p className="a-benchmarks__label">Benchmarked Against Best Practices</p>
+            <p className="a-benchmarks__label">Reference Frameworks</p>
             <div className="a-benchmarks__row">
               {benchmarks.map((b, i) => (
                 <div key={i} className="a-benchmark-card">

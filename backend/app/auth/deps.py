@@ -62,7 +62,7 @@
 #     return current_admin
 
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordBearer
 import jwt
 from jwt.exceptions import InvalidTokenError
@@ -70,7 +70,7 @@ from jwt.exceptions import InvalidTokenError
 from app.auth.security import SECRET_KEY, ALGORITHM
 from app.schemas.admin import TokenData, AdminInDB, AdminRole
 from app.database.connection import get_database
-from typing import List
+from typing import List, Optional
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/admin/login-form")
 applicant_oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/careers/auth/google")
@@ -262,6 +262,15 @@ async def get_current_consulting_user(token: str = Depends(consulting_oauth2_sch
         )
 
     return user
+
+
+async def get_optional_user(request: Request) -> Optional[dict]:
+    """For forms that work with or without an account: the signed-in user, or None for a guest.
+    A token that is sent but not valid is still refused, exactly as for get_current_user."""
+    scheme, _, token = request.headers.get("authorization", "").partition(" ")
+    if scheme.lower() != "bearer" or not token:
+        return None
+    return await get_current_user(token)
 
 
 async def get_current_user(token: str = Depends(site_user_oauth2_scheme)) -> dict:

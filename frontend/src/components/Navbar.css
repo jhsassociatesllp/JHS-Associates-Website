@@ -635,7 +635,7 @@ a.nb__account-logout {
   background: rgba(30, 58, 95, 0.08);
 }
 
-.mega__mobile-hdr h3 {
+.mega__mobile-hdr .mega__mobile-title {
   font-family: var(--sans);
   font-size: 17px;
   font-weight: 600;
@@ -891,8 +891,7 @@ a.nb__account-logout {
   padding: 0;
 }
 
-.mega__simple-item h3,
-.mega__simple-item h4 {
+.mega__simple-item .mega__simple-title {
   font-family: var(--sans);
   font-size: 20px;
   font-weight: 400;
@@ -901,8 +900,7 @@ a.nb__account-logout {
   transition: color 0.2s ease;
 }
 
-.mega__simple-item:hover h3,
-.mega__simple-item:hover h4 {
+.mega__simple-item:hover .mega__simple-title {
   color: #1e3a5f;
 }
 
@@ -991,8 +989,7 @@ a.nb__account-logout {
     padding: 0 16px;
   }
 
-  .mega__simple-item h3,
-  .mega__simple-item h4 {
+  .mega__simple-item .mega__simple-title {
     font-size: 18px;
   }
 }
@@ -1112,4 +1109,15 @@ a.nb__account-logout {
   .nb__account-name {
     max-width: 72px;
   }
+}
+
+/* Labels that used to be headings keep the same look */
+.mega__right-title,
+.mega__group-title,
+.mega__mobile-title {
+  margin-top: 0;
+}
+
+.mega__simple-title {
+  display: block;
 }

@@ -14,10 +14,10 @@ const spotlightItems: SpotlightItem[] = [
   {
     id: "ai-automation",
     label: "AI & Automation",
-    description: "Cognitive workflows designed to handle trillion-dollar decision matrices with unparalleled accuracy.",
+    description: "How JHS uses AI-enabled tools and workflow automation in assurance, tax and advisory work.",
     path: "/ai-automation",
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
         <rect x="9" y="9" width="6" height="6"></rect>
         <line x1="9" y1="1" x2="9" y2="4"></line>
@@ -34,10 +34,10 @@ const spotlightItems: SpotlightItem[] = [
   {
     id: "alumni",
     label: "Alumni Network",
-    description: "Access a restricted network of global leaders shaping the future of industrial ecosystems.",
+    description: "Staying in touch with former members of the JHS team.",
     path: "/alumni",
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
         <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
       </svg>
@@ -46,10 +46,10 @@ const spotlightItems: SpotlightItem[] = [
   {
     id: "solutions",
     label: "Strategic Solutions",
-    description: "Tailored strategies designed for sustainable corporate success and market dominance.",
+    description: "Assurance, tax, advisory and technology services brought together for a business requirement.",
     path: "/solutions",
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M9 18h6"></path>
         <path d="M10 22h4"></path>
         <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
@@ -68,15 +68,15 @@ export default function Spotlight() {
         {/* Left Column: Heading & CTA */}
         <div className="spotlight__left">
           <span className="spotlight__eyebrow">SPOTLIGHT</span>
-          <h2 className="spotlight__title">Redefining high stakes excellence</h2>
+          <h2 className="spotlight__title">Technology, people and solutions</h2>
           <p className="spotlight__desc">
-            Our core expertise lies at the intersection of technological innovation and executive strategy.
+            Our work combines professional expertise with technology.
           </p>
           <button
             className="spotlight__cta"
             onClick={() => navigate('/about/leadership')}
           >
-            EXPLORE EXPERTISE
+            VIEW LEADERSHIP
           </button>
         </div>
 

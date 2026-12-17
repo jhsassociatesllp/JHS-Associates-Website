@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /SOP
+Disallow: /sop
+Disallow: /my-account
+Disallow: /unsubscribe
 
 Sitemap: https://jhsassociates.in/sitemap.xml

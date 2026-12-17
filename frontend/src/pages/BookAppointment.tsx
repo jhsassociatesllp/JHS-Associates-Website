@@ -381,7 +381,7 @@ export default function BookAppointment() {
             <div className="bap-authgate">
               <span className="bap-formhead__icon"><ShieldCheck size={22} /></span>
               <h2>Sign in to book an appointment</h2>
-              <p>Sign in or create a free account so we know who to confirm this booking with.</p>
+              <p>Sign in or create an account so we know who to confirm this booking with.</p>
               <button type="button" className="bap-btn bap-btn--primary" onClick={() => openAuthModal('book an appointment')}>
                 Sign In / Sign Up
               </button>

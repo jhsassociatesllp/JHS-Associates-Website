@@ -212,7 +212,7 @@ export default function Gujarat() {
         <div className="ahm-hero__content">
           {/* <span className="ahm-hero__eyebrow">JHS</span> */}
           <h1 className="ahm-hero__title">Gujarat</h1>
-          <p className="ahm-hero__sub">Regional Hub &amp; Key Western India Office</p>
+          <p className="ahm-hero__sub">Western India Regional Office</p>
         </div>
         <div className="ahm-hero__card">
           <div className="ahm-hero__card-left">
@@ -233,7 +233,7 @@ export default function Gujarat() {
       {/* ══ STATS RIBBON ══ */}
       <div className="ahm-ribbon">
         <div className="ahm-ribbon__inner">
-          {([['13', 'Expert Partners'], ['6', 'Sectors Served'], ['7', 'Specialisations'], ['5', 'Gujarat Offices']] as [string, string][]).map(([num, lbl]) => (
+          {([['13', 'Partners'], ['6', 'Sectors Served'], ['7', 'Specialisations'], ['5', 'Gujarat Offices']] as [string, string][]).map(([num, lbl]) => (
             <div key={lbl} className="ahm-ribbon__item">
               <span className="ahm-ribbon__num">{num}</span>
               <span className="ahm-ribbon__lbl">{lbl}</span>
@@ -248,7 +248,7 @@ export default function Gujarat() {
           <div className="ahm-section-hdr">
             <span className="ahm-section-hdr__tag">Our Team</span>
             <h2 className="ahm-section-hdr__title">Gujarat Partners</h2>
-            <p className="ahm-section-hdr__sub">Meet the leaders driving excellence across audit, tax, advisory, and assurance in Gujarat.</p>
+            <p className="ahm-section-hdr__sub">Partners and team members for audit, tax, advisory and assurance in Gujarat.</p>
           </div>
           <div className="ahm-partners-grid">
             {PARTNERS.map(p => (
@@ -320,7 +320,7 @@ export default function Gujarat() {
                       </div>
                     )}
                   </div>
-                  <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="ahm-pc-btn ahm-pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>
+                  {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="ahm-pc-btn ahm-pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>}
                 </div>
               </div>
             ))}
@@ -337,7 +337,7 @@ export default function Gujarat() {
               <h2 className="ahm-specials-title">We Specialise In</h2>
               <p className="ahm-specials-body">From individual tax planning to global accounts outsourcing, our Ahmedabad team brings specialised capabilities across tax, compliance, and advisory services.</p>
               <div className="ahm-specials-accent-line" />
-              <p className="ahm-specials-note">Each specialisation is backed by certified professionals with real-world project experience.</p>
+              <p className="ahm-specials-note">Specialisations are listed from the profiles of our partners and team.</p>
             </div>
             <div className="ahm-specials-right">
               <div className="ahm-specials-grid">
@@ -359,7 +359,7 @@ export default function Gujarat() {
           <div className="ahm-section-hdr">
             <span className="ahm-section-hdr__tag">Industries</span>
             <h2 className="ahm-section-hdr__title">Sectors Served</h2>
-            <p className="ahm-section-hdr__sub">Deep domain expertise across Gujarat's most dynamic industries — built through years of hands-on client engagement.</p>
+            <p className="ahm-section-hdr__sub">Experience across industries in Gujarat through client engagements.</p>
           </div>
           <div className="ahm-sectors-grid">
             {SECTORS.map((s, i) => (
@@ -435,50 +435,47 @@ export default function Gujarat() {
       <section className="city-cs-section">
         <div className="ahm-container">
           <div className="ahm-section-hdr">
-            <span className="ahm-section-hdr__tag">Case Studies</span>
-            <h2 className="ahm-section-hdr__title">Success Stories</h2>
-            <p className="ahm-section-hdr__sub">Real impact delivered for clients across Ahmedabad — from pharma compliance to MSME advisory and diamond trade audits.</p>
+            <span className="ahm-section-hdr__tag">Illustrative Work</span>
+            <h2 className="ahm-section-hdr__title">Examples of Our Work</h2>
+            <p className="ahm-section-hdr__sub">Examples of the kind of work handled by our team in Ahmedabad. Details are generalised and no client is identified.</p>
           </div>
           <div className="city-cs-grid">
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Regulatory Compliance</span>
-              <h3 className="city-cs-card__title">CARO Compliance for a Pharma Manufacturer</h3>
-              <p className="city-cs-card__body">Guided a mid-size pharmaceutical manufacturer through full CARO 2020 compliance, resolving historical reporting gaps and strengthening internal controls.</p>
+              <h3 className="city-cs-card__title">CARO Reporting for a Pharma Manufacturer</h3>
+              <p className="city-cs-card__body">Support with CARO 2020 reporting requirements and review of internal controls for a pharmaceutical manufacturer.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Pharma</span>
-                <span className="city-cs-card__result">Zero qualification in annual audit</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Forensic Audit</span>
-              <h3 className="city-cs-card__title">Fraud Investigation for a Diamond Trading Firm</h3>
-              <p className="city-cs-card__body">Performed a forensic audit for a diamond trading house, uncovering procurement irregularities and recovering misappropriated inventory through legal proceedings.</p>
+              <h3 className="city-cs-card__title">Forensic Review for a Trading Business</h3>
+              <p className="city-cs-card__body">Forensic review of procurement and inventory records for a trading business.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Diamond Trade</span>
-                <span className="city-cs-card__result">₹1.8Cr fraud identified</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">MSME Advisory</span>
-              <h3 className="city-cs-card__title">GST & Compliance Overhaul for a Textile Cluster</h3>
-              <p className="city-cs-card__body">Restructured GST filing and bookkeeping practices across a cluster of textile MSMEs, reducing compliance burden and enabling seamless bank credit access.</p>
+              <h3 className="city-cs-card__title">GST and Compliance Review for Small Manufacturers</h3>
+              <p className="city-cs-card__body">Review of GST filing and bookkeeping practices across a group of small manufacturing units.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Textiles / MSME</span>
-                <span className="city-cs-card__result">Bank credit unlocked for 12 units</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ══ RFP CTA ══ */}
+      {/* ══ Office enquiry ══ */}
       <section className="city-rfp-section">
         <div className="city-rfp-inner">
           <div className="city-rfp-text">
-            <h2 className="city-rfp-title">Ready to Work With Us?</h2>
-            <p className="city-rfp-sub">Submit a Request for Proposal and our Ahmedabad team will respond within 24 hours.</p>
+            <h2 className="city-rfp-title">Contact this office</h2>
+            <p className="city-rfp-sub">Send a proposal enquiry to our Ahmedabad team.</p>
           </div>
-          <a href="/approval-for-proposal" className="city-rfp-btn">Request for Proposal</a>
+          <a href="/request-proposal" className="city-rfp-btn">Proposal Enquiry</a>
         </div>
       </section>
 

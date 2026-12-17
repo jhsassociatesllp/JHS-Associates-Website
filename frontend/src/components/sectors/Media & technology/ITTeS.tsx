@@ -41,11 +41,11 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep transfer pricing expertise for IT captives and cross-border service companies',
+  'Transfer pricing experience for IT captives and cross-border service companies',
   'Specialist SEZ, STPI, and Section 10AA export incentive advisory',
   'GST advisory for complex SaaS, cloud, and software service transactions',
   'ESOP taxation and cross-border equity structuring for funded IT companies',
-  'Trusted by listed IT companies, MNC subsidiaries, and high-growth startups',
+  'Services for listed IT companies, MNC subsidiaries, and high-growth startups',
 ]
 
 export default function ITTeS() {
@@ -90,7 +90,7 @@ export default function ITTeS() {
           <p className="ites-hero__sub">
             Specialised tax, audit, and compliance advisory for IT services,
             software companies, BPO/KPO entities and technology enabled
-            service providers built on deep expertise in transfer pricing,
+            service providers covering transfer pricing,
             SEZ incentives and IT sector regulations.
           </p>
           {/* <div className="ites-hero__stats">
@@ -158,15 +158,13 @@ export default function ITTeS() {
       <section className="ites-why container" ref={whyRef}>
         <div className="ites-why__inner">
           <div className="ites-why__left">
-            <span className="ites-tag">Why JHS</span>
-            <h2 className="ites-why__title">The JHS Advantage in IT / ITeS</h2>
+            <span className="ites-tag">Experience</span>
+            <h2 className="ites-why__title">Our Work in IT / ITeS</h2>
             <p className="ites-why__sub">
-              We understand the commercial realities of India's IT sector
-              export pressures, transfer pricing risk and the need for
-              tax-efficient growth structures.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="ites-btn ites-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="ites-why__list">
@@ -182,21 +180,6 @@ export default function ITTeS() {
 
 
       <SectorEngagement sectorKey="ITTeS" sectorLabel="ITeS" />
-      {/* ── CTA ── */}
-      <section className="ites-cta container">
-        <div className="ites-cta__inner">
-          <div className="ites-cta__content">
-            <p className="ites-cta__eyebrow">Get Started</p>
-            <h2 className="ites-cta__title">Ready to optimise your IT business compliance?</h2>
-            <p className="ites-cta__sub">
-              Speak with a JHS IT/ITeS specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="ites-btn ites-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

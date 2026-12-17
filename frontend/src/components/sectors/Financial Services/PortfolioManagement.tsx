@@ -41,9 +41,9 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Specialist knowledge of SEBI Portfolio Managers Regulations 2020',
-  'Deep expertise in PMS tax structures, pass-through taxation and XIRR reporting',
-  'Trusted by discretionary and non-discretionary portfolio managers across India',
+  'Knowledge of SEBI Portfolio Managers Regulations 2020',
+  'Experience in PMS tax structures, pass-through taxation and XIRR reporting',
+  'Services for discretionary and non-discretionary portfolio managers across India',
   'NRI and cross-border portfolio compliance capability under FEMA',
   'Integrated audit, tax and regulatory compliance under one engagement team',
 ]
@@ -89,8 +89,7 @@ export default function PortfolioManagement() {
           <h1 className="pm-hero__title">Portfolio<br /><em>Management</em></h1>
           <p className="pm-hero__sub">
             Specialised audit, tax and regulatory compliance advisory for
-            SEBI-registered Portfolio Managers built on deep expertise in
-            PMS regulations, performance reporting and pass-through taxation.
+            SEBI-registered Portfolio Managers covering PMS regulations, performance reporting and pass-through taxation.
           </p>
           {/* <div className="pm-hero__stats">
             {STATS.map((s) => (
@@ -157,14 +156,13 @@ export default function PortfolioManagement() {
       <section className="pm-why container" ref={whyRef}>
         <div className="pm-why__inner">
           <div className="pm-why__left">
-            <span className="pm-tag">Why JHS</span>
-            <h2 className="pm-why__title">The JHS Advantage in Portfolio Management</h2>
+            <span className="pm-tag">Experience</span>
+            <h2 className="pm-why__title">Our Work in Portfolio Management</h2>
             <p className="pm-why__sub">
-              We combine SEBI regulatory expertise with practical PMS audit
-              and tax experience to deliver advisory that meets the highest standards.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="pm-btn pm-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="pm-why__list">
@@ -180,21 +178,6 @@ export default function PortfolioManagement() {
 
 
       <SectorEngagement sectorKey="PortfolioManagement" sectorLabel="Portfolio Management" />
-      {/* ── CTA ── */}
-      <section className="pm-cta container">
-        <div className="pm-cta__inner">
-          <div className="pm-cta__content">
-            <p className="pm-cta__eyebrow">Get Started</p>
-            <h2 className="pm-cta__title">Ready to elevate your PMS compliance?</h2>
-            <p className="pm-cta__sub">
-              Speak with a JHS portfolio management specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="pm-btn pm-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

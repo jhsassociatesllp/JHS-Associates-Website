@@ -89,7 +89,7 @@ export default function Taxation() {
             {/* <span className="tx-eyebrow">Tax & Compliance</span> */}
             <h1 className="tx-title">Taxation Solutions</h1>
             <p className="tx-subtitle">
-              Expert tax planning and compliance for smarter financial outcomes.
+              Tax planning and compliance services across direct, indirect and international taxation.
             </p>
           </div>
         </div>
@@ -195,7 +195,7 @@ export default function Taxation() {
 
           <div className="tx-certification">
             <Shield className="tx-certification__icon" size={28} />
-            <p className="tx-certification__text">JHS · Full-Spectrum Tax Advisory — Direct, Indirect & International under One Team</p>
+            <p className="tx-certification__text">JHS · Tax advisory: direct, indirect and international taxation</p>
           </div>
         </div>
       </section>

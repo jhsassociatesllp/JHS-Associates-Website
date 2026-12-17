@@ -63,7 +63,7 @@ const TRANSLATIONS: Record<LangCode, ChatStrings> = {
   en: {
     choosePrompt: 'Please choose your language to chat with me.',
     welcome: "Hello! I'm the JHS virtual assistant. Ask me about our services, offices, or how to get in touch — I'm happy to help.",
-    online: 'Online',
+    online: 'Automated assistant',
     placeholder: 'Type your message...',
     changeLanguage: 'Change language',
     qrServices: 'Our Services',
@@ -71,7 +71,7 @@ const TRANSLATIONS: Record<LangCode, ChatStrings> = {
     qrContact: 'Contact Details',
     qrCareers: 'Career Opportunities',
     respServices: 'We offer Outsourcing, Consulting, Taxation, Assurance, IT Assurance, Corporate Finance and more. Which area would you like to know more about?',
-    respAbout: 'JHS is a professional services firm helping businesses with audit, tax, and advisory needs across India and globally.',
+    respAbout: 'JHS is a professional services firm helping businesses with audit, tax, and advisory needs across India.',
     respContact: "You can reach us through our Contact page, or I can point you to the office nearest you — just let me know your city.",
     respCareers: "We're always looking for talented people! Check the Careers section under About Us for our current openings.",
     respOffices: 'We have offices across Mumbai, Delhi, Bengaluru, Gujarat, Hyderabad, Kolkata, Chennai and a global presence — see Our Offices for the full list.',
@@ -80,7 +80,7 @@ const TRANSLATIONS: Record<LangCode, ChatStrings> = {
   hi: {
     choosePrompt: 'कृपया मुझसे बात करने के लिए अपनी भाषा चुनें।',
     welcome: 'नमस्ते! मैं JHS का वर्चुअल असिस्टेंट हूं। हमारी सेवाओं, कार्यालयों या संपर्क करने के तरीके के बारे में मुझसे पूछें — मुझे मदद करने में खुशी होगी।',
-    online: 'ऑनलाइन',
+    online: 'स्वचालित सहायक',
     placeholder: 'अपना संदेश लिखें...',
     changeLanguage: 'भाषा बदलें',
     qrServices: 'हमारी सेवाएं',
@@ -97,7 +97,7 @@ const TRANSLATIONS: Record<LangCode, ChatStrings> = {
   mr: {
     choosePrompt: 'कृपया माझ्याशी बोलण्यासाठी तुमची भाषा निवडा.',
     welcome: 'नमस्कार! मी JHS चा व्हर्च्युअल असिस्टंट आहे. आमच्या सेवा, कार्यालये किंवा संपर्क साधण्याबद्दल मला विचारा — मला मदत करण्यात आनंद होईल.',
-    online: 'ऑनलाइन',
+    online: 'स्वयंचलित सहाय्यक',
     placeholder: 'तुमचा संदेश टाइप करा...',
     changeLanguage: 'भाषा बदला',
     qrServices: 'आमच्या सेवा',
@@ -114,7 +114,7 @@ const TRANSLATIONS: Record<LangCode, ChatStrings> = {
   gu: {
     choosePrompt: 'કૃપા કરીને મારી સાથે વાત કરવા માટે તમારી ભાષા પસંદ કરો.',
     welcome: 'નમસ્તે! હું JHS નો વર્ચ્યુઅલ આસિસ્ટન્ટ છું. અમારી સેવાઓ, ઓફિસો અથવા સંપર્ક કરવાની રીત વિશે મને પૂછો — મને મદદ કરવામાં આનંદ થશે.',
-    online: 'ઓનલાઇન',
+    online: 'સ્વચાલિત સહાયક',
     placeholder: 'તમારો સંદેશ ટાઈપ કરો...',
     changeLanguage: 'ભાષા બદલો',
     qrServices: 'અમારી સેવાઓ',
@@ -131,7 +131,7 @@ const TRANSLATIONS: Record<LangCode, ChatStrings> = {
   ur: {
     choosePrompt: 'براہ کرم مجھ سے بات کرنے کے لیے اپنی زبان منتخب کریں۔',
     welcome: 'السلام علیکم! میں JHS کا ورچوئل اسسٹنٹ ہوں۔ ہماری خدمات، دفاتر یا رابطہ کرنے کے طریقے کے بارے میں مجھ سے پوچھیں — مجھے مدد کرنے میں خوشی ہوگی۔',
-    online: 'آن لائن',
+    online: 'خودکار معاون',
     placeholder: 'اپنا پیغام لکھیں...',
     changeLanguage: 'زبان تبدیل کریں',
     qrServices: 'ہماری خدمات',
@@ -148,7 +148,7 @@ const TRANSLATIONS: Record<LangCode, ChatStrings> = {
   ar: {
     choosePrompt: 'الرجاء اختيار لغتك للتحدث معي.',
     welcome: 'مرحبًا! أنا المساعد الافتراضي لشركة JHS. اسألني عن خدماتنا أو مكاتبنا أو كيفية التواصل معنا — يسعدني مساعدتك.',
-    online: 'متصل الآن',
+    online: 'مساعد آلي',
     placeholder: 'اكتب رسالتك...',
     changeLanguage: 'تغيير اللغة',
     qrServices: 'خدماتنا',
@@ -165,7 +165,7 @@ const TRANSLATIONS: Record<LangCode, ChatStrings> = {
   ta: {
     choosePrompt: 'என்னுடன் பேச உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்.',
     welcome: 'வணக்கம்! நான் JHS இன் மெய்நிகர் உதவியாளர். எங்கள் சேவைகள், அலுவலகங்கள் அல்லது தொடர்பு கொள்ளும் முறை பற்றி என்னிடம் கேளுங்கள் — உதவ மகிழ்ச்சி.',
-    online: 'ஆன்லைனில் உள்ளது',
+    online: 'தானியங்கி உதவியாளர்',
     placeholder: 'உங்கள் செய்தியை தட்டச்சு செய்யவும்...',
     changeLanguage: 'மொழியை மாற்று',
     qrServices: 'எங்கள் சேவைகள்',
@@ -182,7 +182,7 @@ const TRANSLATIONS: Record<LangCode, ChatStrings> = {
   te: {
     choosePrompt: 'నాతో మాట్లాడటానికి దయచేసి మీ భాషను ఎంచుకోండి.',
     welcome: 'నమస్కారం! నేను JHS వర్చువల్ అసిస్టెంట్‌ని. మా సేవలు, కార్యాలయాలు లేదా సంప్రదించే విధానం గురించి నన్ను అడగండి — సహాయం చేయడానికి సంతోషిస్తాను.',
-    online: 'ఆన్‌లైన్‌లో ఉంది',
+    online: 'స్వయంచాలక సహాయకుడు',
     placeholder: 'మీ సందేశాన్ని టైప్ చేయండి...',
     changeLanguage: 'భాషను మార్చండి',
     qrServices: 'మా సేవలు',
@@ -657,6 +657,12 @@ export default function ChatBot() {
               ))}
             </div>
           )}
+
+          {/* Shown from the moment the chat opens, before anything can be typed */}
+          <p className="chatbot__notice notranslate" translate="no">
+            Automated assistant. Please do not share confidential or personal information here.{' '}
+            <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+          </p>
 
           {chatLanguage && (
             <form className="chatbot__input-row" onSubmit={handleSubmit}>

@@ -41,11 +41,11 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep expertise in RERA accounting, reporting and audit obligations',
+  'Experience in RERA accounting, reporting and audit obligations',
   'Specialist GST team handling JDA, under-construction and redevelopment transactions',
   'Experience across affordable, mid-segment and luxury housing developers',
   'Ind AS 115 revenue recognition advisory for complex project structures',
-  'Trusted by leading Mumbai and pan-India housing developers',
+  'Services for Mumbai and pan-India housing developers',
 ]
 
 export default function Housing() {
@@ -156,14 +156,13 @@ export default function Housing() {
       <section className="hs-why container" ref={whyRef}>
         <div className="hs-why__inner">
           <div className="hs-why__left">
-            <span className="hs-tag">Why JHS</span>
-            <h2 className="hs-why__title">The JHS Advantage in Housing</h2>
+            <span className="hs-tag">Experience</span>
+            <h2 className="hs-why__title">Our Work in Housing</h2>
             <p className="hs-why__sub">
-              We combine sector-specific regulatory knowledge with hands-on
-              project experience to deliver outcomes that matter.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="hs-btn hs-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="hs-why__list">
@@ -179,21 +178,6 @@ export default function Housing() {
 
 
       <SectorEngagement sectorKey="Housing" sectorLabel="Housing" />
-      {/* ── CTA ── */}
-      <section className="hs-cta container">
-        <div className="hs-cta__inner">
-          <div className="hs-cta__content">
-            <p className="hs-cta__eyebrow">Get Started</p>
-            <h2 className="hs-cta__title">Ready to construct on solid financial ground?</h2>
-            <p className="hs-cta__sub">
-              Speak with a JHS housing specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="hs-btn hs-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

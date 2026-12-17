@@ -142,8 +142,8 @@ const SOCAttestation: React.FC = () => {
   ]
 
   const whyChooseUs = [
-    'Licensed CPA firm with specialized SOC practice',
-    'Experienced in over 100+ SOC engagements',
+    'Chartered Accountants with a dedicated SOC team',
+    'SOC 1 and SOC 2 readiness and reporting experience',
     'End-to-end readiness assessment and gap analysis',
     'Custom control matrices tailored to your operations',
     'Efficient project management with clear timelines',
@@ -177,8 +177,8 @@ const SOCAttestation: React.FC = () => {
             SOC <em>Attestation</em>
           </h1>
           <p className="soc-hero__sub">
-            System and Organization Controls (SOC) attestation services that validate your
-            internal controls, build customer trust, and demonstrate your commitment to security.
+            System and Organization Controls (SOC) attestation: examination of controls relevant to
+            security, availability, processing integrity, confidentiality and privacy.
           </p>
           {/* <div className="soc-hero__cta">
             <button className="soc-btn soc-btn--primary">
@@ -257,12 +257,12 @@ const SOCAttestation: React.FC = () => {
           <div className="soc-why-process__grid">
             {/* Why Choose Us */}
             <div className="soc-why">
-              <span className="soc-section-tag">Why JHS</span>
+              <span className="soc-section-tag">Our Services</span>
               <h2 className="soc-section-title">
-                Why Choose <span className="soc-accent">Us?</span>
+                What We <span className="soc-accent">Offer</span>
               </h2>
               <p className="soc-section-sub">
-                Partner with experienced SOC attestation specialists
+                SOC readiness and reporting support
               </p>
               <div className="soc-why-list">
                 {whyChooseUs.map((item, idx) => (
@@ -303,58 +303,10 @@ const SOCAttestation: React.FC = () => {
       {/* ══════════════════════════════════════
           TRUST INDICATORS
       ══════════════════════════════════════ */}
-      <section className="soc-trust">
-        <div className="container">
-          <div className="soc-trust__inner">
-            <div className="soc-trust__stats">
-              <div className="soc-stat">
-                <span className="soc-stat__number">100+</span>
-                <span className="soc-stat__label">SOC Engagements</span>
-              </div>
-              <div className="soc-stat">
-                <span className="soc-stat__number">50+</span>
-                <span className="soc-stat__label">Happy Clients</span>
-              </div>
-              <div className="soc-stat">
-                <span className="soc-stat__number">99%</span>
-                <span className="soc-stat__label">Success Rate</span>
-              </div>
-              <div className="soc-stat">
-                <span className="soc-stat__number">15+</span>
-                <span className="soc-stat__label">Industries Served</span>
-              </div>
-            </div>
-            <div className="soc-trust__quote">
-              <p>"JHS provided exceptional SOC 2 guidance. Their team was knowledgeable, responsive, and helped us achieve attestation within 3 months."</p>
-              {/* <span className="soc-trust__author"> CTO, Leading SaaS Platform</span> */}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ══════════════════════════════════════
           CTA SECTION
       ══════════════════════════════════════ */}
-      <section className="soc-cta">
-        <div className="container">
-          <div className="soc-cta__inner">
-            <h2 className="soc-cta__title">Ready to Get SOC Attested?</h2>
-            <p className="soc-cta__sub">
-              Start your compliance journey today. Get a free consultation with our SOC specialists.
-            </p>
-            {/* <div className="soc-cta__buttons">
-              <button className="soc-btn soc-btn--light">
-                <Mail size={14} />
-                connect@jhsassociates.com
-              </button>
-              <button className="soc-btn soc-btn--light">
-                <PhoneCall size={14} />
-                +91 98765 43210
-              </button>
-            </div> */}
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

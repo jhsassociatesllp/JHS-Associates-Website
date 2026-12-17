@@ -32,6 +32,7 @@ PUBLIC_ON_PURPOSE = {
     ("GET", "/api/catalog/services"),
     ("POST", "/api/consulting/auth/google"),
     ("POST", "/api/contact/"),
+    ("POST", "/api/proposal/"),              # enquiry form, open to guests (rate limit, honeypot, Turnstile)
     ("POST", "/api/cookie-consent/"),
     ("POST", "/api/csp-report"),             # browsers report blocked content; stores no visitor data
     ("GET", "/api/consent-notices"),         # the text printed on the forms

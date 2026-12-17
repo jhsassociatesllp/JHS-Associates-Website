@@ -112,21 +112,17 @@ const Gujarat = lazy(() => import('./components/Cities/Gujarat'))
 const Hyderabad = lazy(() => import('./components/Cities/Hyderabad'))
 const Kolkata = lazy(() => import('./components/Cities/Kolkata'))
 const Chennai = lazy(() => import('./components/Cities/Chennai'))
+const OfficePage = lazy(() => import('./components/Cities/OfficePage'))
 
 // About pages
 const OurStory = lazy(() => import('./components/About Us/OurStory'))
 const Leadership = lazy(() => import('./components/About Us/Partners'))
-const Awards = lazy(() => import('./components/About Us/Awards'))
 const CSR = lazy(() => import('./components/About Us/CSR'))
 const Careers = lazy(() => import('./components/About Us/Careers'))
 const OurOffices = lazy(() => import('./components/About Us/OurOffices'))
-const CompanyOverview = lazy(() => import('./components/About Us/CompanyOverview'))
 const GlobalPresence = lazy(() => import('./components/About Us/GlobalPresence'))
 
-// Know Us pages
 const MissionVision = lazy(() => import('./components/About Us/MissionVision'))
-const Culture = lazy(() => import('./components/About Us/Culture'))
-const Partnerships = lazy(() => import('./components/About Us/Partnerships'))
 
 // Contact page
 const Contact = lazy(() => import('./components/Contact'))
@@ -209,7 +205,13 @@ export default function App() {
           <Route path="/city/bengaluru" element={<Bengaluru />} />
           <Route path="/city/global" element={SHOW_GLOBAL_OFFICE ? <Global /> : <NotFound />} />
           <Route path="/city/gujarat" element={<Gujarat />} />
-          <Route path="/city/ahmedabad" element={<Navigate to="/city/gujarat" replace />} />
+          <Route path="/city/ahmedabad" element={<OfficePage officeId="ahmedabad" />} />
+          <Route path="/city/rajkot" element={<OfficePage officeId="rajkot" />} />
+          <Route path="/city/surat" element={<OfficePage officeId="surat" />} />
+          <Route path="/city/vapi" element={<OfficePage officeId="vapi" />} />
+          <Route path="/city/mazgaon" element={<OfficePage officeId="mazgaon" />} />
+          <Route path="/city/masjid-bunder" element={<OfficePage officeId="masjid-bunder" />} />
+          <Route path="/city/kalyan" element={<OfficePage officeId="kalyan" />} />
           <Route path="/city/hyderabad" element={<Hyderabad />} />
           <Route path="/city/kolkata" element={<Kolkata />} />
           <Route path="/city/chennai" element={<Chennai />} />
@@ -275,21 +277,23 @@ export default function App() {
           <Route path="/podcasts" element={<Podcasts />} />
           <Route path="/excellencia" element={<Excellencia />} />
 
-          {/* Know Us */}
-          <Route path="/know-us/our-story" element={<OurStory />} />
-          <Route path="/know-us/mission-vision" element={<MissionVision />} />
-          <Route path="/know-us/leadership" element={<Navigate to="/about/leadership" replace />} />
-          <Route path="/know-us/culture" element={<Culture />} />
-          <Route path="/know-us/partnerships" element={<Partnerships />} />
-          <Route path="/know-us/awards" element={<Awards />} />
-
-          {/* About Us */}
+          {/* About JHS */}
+          <Route path="/about/our-story" element={<OurStory />} />
+          <Route path="/about/mission-vision" element={<MissionVision />} />
           <Route path="/about/leadership" element={<Leadership />} />
           <Route path="/about/csr" element={<CSR />} />
           <Route path="/about/careers" element={<Careers />} />
           <Route path="/about/our-offices" element={<OurOffices />} />
-          <Route path="/about/company-overview" element={<CompanyOverview />} />
-          <Route path="/about/global-presence" element={<GlobalPresence />} />
+
+          {/* Addresses used before; the web server also redirects these permanently */}
+          <Route path="/know-us/our-story" element={<Navigate to="/about/our-story" replace />} />
+          <Route path="/know-us/mission-vision" element={<Navigate to="/about/mission-vision" replace />} />
+          <Route path="/know-us/leadership" element={<Navigate to="/about/leadership" replace />} />
+          <Route path="/know-us/culture" element={<Navigate to="/about/careers" replace />} />
+          <Route path="/know-us/partnerships" element={<Navigate to="/about/our-story" replace />} />
+          <Route path="/know-us/awards" element={<Navigate to="/about/our-story" replace />} />
+          <Route path="/about/company-overview" element={<Navigate to="/about/our-story" replace />} />
+          <Route path="/about/global-presence" element={SHOW_GLOBAL_OFFICE ? <GlobalPresence /> : <Navigate to="/about/our-offices" replace />} />
 
           {/* Contact */}
           <Route path="/contact" element={<Contact />} />
@@ -308,8 +312,9 @@ export default function App() {
           <Route path="/posh-policy" element={<PoshPolicy />} />
           <Route path="/compliance-calendar-2026" element={<ComplianceCalendar />} />
 
-          {/* Request for Proposal */}
-          <Route path="/approval-for-proposal" element={<RequestForProposal />} />
+          {/* Proposal enquiry */}
+          <Route path="/request-proposal" element={<RequestForProposal />} />
+          <Route path="/approval-for-proposal" element={<Navigate to="/request-proposal" replace />} />
 
           {/* Book Appointment */}
           <Route path="/book-appointment" element={<BookAppointment />} />
@@ -329,7 +334,7 @@ export default function App() {
         </Routes>
       </Suspense>
       <Footer />
-      <QuickActionsFab />
+      <QuickActionsFab aboveChat={SHOW_CHATBOT} />
       {SHOW_CHATBOT && <ChatBot />}
     </SiteAuthProvider>
   )

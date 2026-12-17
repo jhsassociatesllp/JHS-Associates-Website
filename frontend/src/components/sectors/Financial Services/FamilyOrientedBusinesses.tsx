@@ -41,11 +41,11 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep expertise in HUF structures, family trusts and succession frameworks',
+  'Experience in HUF structures, family trusts and succession frameworks',
   'Sensitive and confidential advisory for complex family dynamics',
-  'Proven track record in multi-generational business family engagements',
+  'Experience in engagements with multi-generational business families',
   'Integrated tax, legal structuring and governance advisory under one team',
-  'Trusted across prominent Mumbai and pan-India business families',
+  'Services for business families in Mumbai and across India',
 ]
 
 export default function FamilyOrientedBusinesses() {
@@ -88,9 +88,9 @@ export default function FamilyOrientedBusinesses() {
           {/* <p className="fb-hero__eyebrow">Sectors &nbsp;·&nbsp; Financial Services</p> */}
           <h1 className="fb-hero__title">Family Oriented<br /><em>Businesses</em></h1>
           <p className="fb-hero__sub">
-            Trusted advisory for family-owned businesses and promoter families
+            Advisory for family-owned businesses and promoter families
             succession planning, wealth structuring and governance frameworks
-            built on discretion, expertise and long-term relationships.
+            with attention to confidentiality.
           </p>
           {/* <div className="fb-hero__stats">
             {STATS.map((s) => (
@@ -115,7 +115,7 @@ export default function FamilyOrientedBusinesses() {
               preservation across generations, governance gaps and complex holding
               structures all require advisors who understand both the commercial and
               personal dimensions of family enterprise. JHS brings two decades of
-              trusted, confidential advisory to India's leading business families.
+              confidential advisory to business families.
             </p>
             <a href="/contact" className="fb-btn fb-btn--solid">
               Talk to Our Experts <ArrowUpRight size={15} />
@@ -124,7 +124,7 @@ export default function FamilyOrientedBusinesses() {
           <div className="fb-overview__visual">
             <div className="fb-overview__badge">
               {/* <span className="fb-overview__badge-icon">🏛️</span> */}
-              <span className="fb-overview__badge-label">Trusted family business advisory</span>
+              <span className="fb-overview__badge-label">Family business advisory</span>
             </div>
           </div>
         </div>
@@ -157,14 +157,13 @@ export default function FamilyOrientedBusinesses() {
       <section className="fb-why container" ref={whyRef}>
         <div className="fb-why__inner">
           <div className="fb-why__left">
-            <span className="fb-tag">Why JHS</span>
-            <h2 className="fb-why__title">The JHS Advantage for Family Businesses</h2>
+            <span className="fb-tag">Experience</span>
+            <h2 className="fb-why__title">Our Work for Family Businesses</h2>
             <p className="fb-why__sub">
-              We have been trusted by India's business families for two decades
-              because we treat every engagement with the discretion and care it deserves.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="fb-btn fb-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="fb-why__list">
@@ -180,21 +179,6 @@ export default function FamilyOrientedBusinesses() {
 
 
       <SectorEngagement sectorKey="FamilyOrientedBusinesses" sectorLabel="Family-Oriented Businesses" />
-      {/* ── CTA ── */}
-      <section className="fb-cta container">
-        <div className="fb-cta__inner">
-          <div className="fb-cta__content">
-            <p className="fb-cta__eyebrow">Get Started</p>
-            <h2 className="fb-cta__title">Ready to secure your family's financial future?</h2>
-            <p className="fb-cta__sub">
-              Speak with a JHS family business specialist in complete confidence.
-            </p>
-          </div>
-          {/* <a href="/contact" className="fb-btn fb-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

@@ -22,7 +22,7 @@ export default function AIAutomation() {
             <span className="sp-eyebrow">Spotlight</span>
             <h1 className="sp-title">AI & Automation</h1>
             <p className="sp-subtitle">
-              Transform your business operations with state of the art Artificial Intelligence and intelligent automation strategies designed to optimize efficiency and accelerate high value decision making.
+              Artificial Intelligence and automation for business processes, to reduce manual effort and support decision making.
             </p>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function AIAutomation() {
             fontFamily: '"DM Sans", sans-serif', fontSize: '1.25rem', color: '#475569',
             textAlign: 'center', maxWidth: '700px', margin: '0 auto 64px', lineHeight: 1.7,
           }}>
-            Our team is actively building cutting-edge AI & Automation capabilities. Stay tuned for powerful new features launching soon.
+            Our team is actively building AI & Automation capabilities. More information will be added here.
           </p>
 
           {/* Upcoming Feature Cards */}

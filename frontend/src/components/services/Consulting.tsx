@@ -89,7 +89,7 @@ export default function Consulting() {
             {/* <span className="c-eyebrow">Expert Advisory</span> */}
             <h1 className="c-title">Consulting Services</h1>
             <p className="c-subtitle">
-              Strategic guidance to drive growth, efficiency, and transformation.
+              Business and management consulting services.
             </p>
           </div>
         </div>
@@ -101,7 +101,7 @@ export default function Consulting() {
           <div className="c-section-header">
             <h2>Our Consulting Capabilities</h2>
             <div className="c-divider" />
-            <p>We deliver actionable insights and execution support across 12 core consulting verticals, ensuring end-to-end organisational excellence.</p>
+            <p>We deliver actionable insights and execution support across 12 core consulting verticals, covering end-to-end organisational improvement.</p>
           </div>
 
           {/* ── SPOKE DIAGRAM ── */}
@@ -195,7 +195,7 @@ export default function Consulting() {
 
           <div className="c-certification">
             <Shield className="c-certification__icon" size={28} />
-            <p className="c-certification__text">JHS · Trusted Advisory Partner across 7+ Cities in India</p>
+            <p className="c-certification__text">JHS · Advisory services across 7 states in India</p>
           </div>
         </div>
       </section>

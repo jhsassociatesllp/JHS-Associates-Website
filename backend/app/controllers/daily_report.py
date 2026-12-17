@@ -66,9 +66,9 @@ SECTIONS = [
     },
     {
         "key": "contacts", "title": "Contact Us messages", "collection": "contact_us",
-        "headers": ["Sr. No", "Time (IST)", "Name", "Email", "Phone", "Company", "Service", "Message"],
+        "headers": ["Sr. No", "Time (IST)", "Name", "Email", "Phone", "Company", "Service", "Preferred office", "Message"],
         "row": lambda d: [ist_parts(d.get("created_at"))[1], _s(d.get("name")), _s(d.get("email")), _s(d.get("phone")),
-                          _s(d.get("company")), _s(d.get("service")), _s(d.get("message"))],
+                          _s(d.get("company")), _s(d.get("service")), _s(d.get("office")), _s(d.get("message"))],
         "line": lambda d: f"{_s(d.get('name'))} ({_s(d.get('email'))}, {_s(d.get('phone'))}) - {_s(d.get('service')) or 'General'}: {_s(d.get('message'))[:140]}",
     },
     {

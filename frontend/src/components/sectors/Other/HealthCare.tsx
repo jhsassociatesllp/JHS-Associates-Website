@@ -41,11 +41,11 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep sectoral knowledge across hospitals, diagnostics, pharma and medical devices',
+  'Sectoral knowledge across hospitals, diagnostics, pharma and medical devices',
   'Specialist GST team for healthcare service exemptions and ITC optimisation',
   'Transfer pricing expertise for large hospital groups and pharma multinationals',
   'NABH/NABL compliance and clinical establishment advisory across all states',
-  'Trusted by leading hospital chains, diagnostic labs and pharmaceutical companies',
+  'Services for hospital chains, diagnostic labs and pharmaceutical companies',
 ]
 
 export default function HealthCare() {
@@ -90,7 +90,7 @@ export default function HealthCare() {
           <p className="hc-hero__sub">
             Specialised audit, tax and compliance advisory for hospitals,
             diagnostic centres, pharmaceutical companies and healthcare
-            groups built on deep expertise in healthcare sector regulations
+            groups covering healthcare sector regulations
             and GST exemption frameworks.
           </p>
         </div>
@@ -151,15 +151,13 @@ export default function HealthCare() {
       <section className="hc-why container" ref={whyRef}>
         <div className="hc-why__inner">
           <div className="hc-why__left">
-            <span className="hc-tag">Why JHS</span>
-            <h2 className="hc-why__title">The JHS Advantage in Healthcare</h2>
+            <span className="hc-tag">Experience</span>
+            <h2 className="hc-why__title">Our Work in Healthcare</h2>
             <p className="hc-why__sub">
-              We understand the dual mandate of healthcare commercial
-              sustainability and social purpose and deliver advisory
-              that serves both.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             {/* <a href="/contact" className="hc-btn hc-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a> */}
           </div>
           <ul className="hc-why__list">
@@ -175,21 +173,6 @@ export default function HealthCare() {
 
 
       <SectorEngagement sectorKey="HealthCare" sectorLabel="Healthcare" />
-      {/* ── CTA ── */}
-      <section className="hc-cta container">
-        <div className="hc-cta__inner">
-          <div className="hc-cta__content">
-            <p className="hc-cta__eyebrow">Get Started</p>
-            <h2 className="hc-cta__title">Ready to strengthen your healthcare compliance?</h2>
-            <p className="hc-cta__sub">
-              Speak with a JHS healthcare specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="hc-btn hc-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

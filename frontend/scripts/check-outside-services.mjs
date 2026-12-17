@@ -16,8 +16,9 @@ const ALLOWED = {
     'www.linkedin.com', 'linkedin.com', 'www.youtube.com', 'www.instagram.com', 'www.facebook.com',
     'mail.google.com', 'outlook.office.com',
   ],
-  // This website itself, local development, and the XML namespace used inside SVG drawings.
-  own: ['jhsassociates.in', 'localhost', 'www.w3.org'],
+  // This website itself, local development, the XML namespace used inside SVG drawings, and the
+  // vocabulary name written inside search-engine data (never loaded).
+  own: ['jhsassociates.in', 'localhost', 'www.w3.org', 'schema.org'],
 }
 
 const allowed = new Set(Object.values(ALLOWED).flat())

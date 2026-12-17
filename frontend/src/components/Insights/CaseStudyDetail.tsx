@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { Target, Lightbulb, CheckCircle2, TrendingUp } from 'lucide-react';
 import { getCaseStudyById } from '../../data/CaseStudies';
 import './CaseStudyDetail.css';
@@ -102,14 +102,6 @@ export default function CaseStudyDetail() {
         </div>
       </main>
 
-      {/* CTA Section */}
-      <section className="csd-cta">
-        <div className="csd-cta__content">
-          <h2>Ready to transform your business?</h2>
-          <p>Let JHS help you navigate your most complex challenges.</p>
-          <Link to="/contact" className="csd-cta__button">Schedule a Consultation</Link>
-        </div>
-      </section>
     </div>
   );
 }

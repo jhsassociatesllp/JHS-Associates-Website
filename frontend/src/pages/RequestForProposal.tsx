@@ -53,15 +53,15 @@ const ASSURANCE_ICONS = [
 const ASSURANCES = [
   {
     title: 'Response within one business day',
-    body: 'Every request reaches a partner-led team, not a queue.',
+    body: 'We reply to the email address or phone number you give us.',
   },
   {
-    title: 'A proposal built around your goals',
-    body: 'Scoped to your requirements, timeline, and sector — not a template.',
+    title: 'Based on your requirements',
+    body: 'Scope, timeline and sector are taken from what you tell us.',
   },
   {
     title: 'Your details stay confidential',
-    body: 'Used only to prepare your proposal. Nothing more.',
+    body: 'Used to respond to your enquiry, as set out in our Privacy Policy.',
   },
 ]
 
@@ -134,7 +134,6 @@ export default function RequestForProposal() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!token) { openAuthModal('request a proposal'); return }
     if (!validate()) return
     if (loading) return // ignore a second click while the first is still being sent
     setLoading(true)
@@ -144,12 +143,12 @@ export default function RequestForProposal() {
     try {
       const response = await fetch(`${API_BASE_URL}/proposal/`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
         body: JSON.stringify({ ...formData, ...consent.payload, website: honeypot, cf_turnstile_token: turnstile.token || null }),
       })
 
       if (response.status === 401 || response.status === 403) {
-        openAuthModal('request a proposal')
+        openAuthModal('send a proposal enquiry')
         throw new Error('Your session has expired. Please sign in again.')
       }
       if (!response.ok) {
@@ -190,17 +189,17 @@ export default function RequestForProposal() {
       {/* ══════════════ HERO ══════════════ */}
       <section
         className="rfp-hero"
-        style={{ backgroundImage: `url(${bundledUrl('Proposal-Hero-Bg.webp')})` }}
+        style={{ backgroundImage: `url(${bundledUrl('proposal-hero.webp')})` }}
       >
         <div className="rfp-hero__overlay" />
         <div className="rfp-hero__content">
           <span className="rfp-hero__eyebrow">JHS</span>
           <h1 className="rfp-hero__title">
-            Request a <span>Proposal</span>
+            Proposal <span>Enquiry</span>
           </h1>
           <p className="rfp-hero__sub">
-            Tell us what you're working toward. Our team reviews every request and
-            returns a proposal shaped around your requirements.
+            Tell us what you need. Our team reviews every enquiry and replies with
+            details based on your requirements.
           </p>
         </div>
         <div className="rfp-hero__fade" />
@@ -251,7 +250,7 @@ export default function RequestForProposal() {
                 </svg>
               </span>
               <div>
-                <p className="rfp-success__title">Request submitted</p>
+                <p className="rfp-success__title">Enquiry submitted</p>
                 <p className="rfp-success__sub">
                   Thanks for reaching out. We'll review your requirements and reply
                   within one business day.
@@ -268,7 +267,7 @@ export default function RequestForProposal() {
                 </svg>
               </span>
               <div>
-                <p className="rfp-success__title">Request not submitted</p>
+                <p className="rfp-success__title">Enquiry not submitted</p>
                 <p className="rfp-success__sub">
                   {submitErrorText || 'Something went wrong. Please try again, or reach us directly.'}
                 </p>
@@ -276,22 +275,7 @@ export default function RequestForProposal() {
             </div>
           )}
 
-          {/* Sign-in gate — same idea as the Careers apply form: submitting a
-              request requires the unified site account, so it's captured
-              before the form fields render rather than only at submit. */}
-          {!user && (
-            <div className="rfp-authgate">
-              <p className="rfp-authgate__text">
-                Sign in to request a proposal. We'll use your account to follow up and let you track this request.
-              </p>
-              <button type="button" className="rfp-authgate__btn" onClick={() => openAuthModal('request a proposal')}>
-                Sign In / Sign Up
-              </button>
-            </div>
-          )}
-
-          {/* Form */}
-          {user && (
+          {/* Form: open to everyone; a signed-in visitor's enquiry is also linked to their account */}
           <form onSubmit={handleSubmit} noValidate className="rfp-form">
             <p className="rfp-group"><span>1</span> Your details</p>
             {/* Row 1: First Name + Last Name */}
@@ -499,7 +483,7 @@ export default function RequestForProposal() {
                   <span className="rfp-spinner" />
                 ) : (
                   <>
-                    <span>Submit request</span>
+                    <span>Submit enquiry</span>
                     <svg
                       width="16"
                       height="16"
@@ -521,7 +505,6 @@ export default function RequestForProposal() {
               </p>
             </div>
           </form>
-          )}
         </div>
       </div>
     </div>

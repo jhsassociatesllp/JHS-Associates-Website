@@ -41,9 +41,9 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'First-mover expertise in India\'s evolving VDA tax and regulatory framework',
-  'Deep knowledge of Section 115BBH, 194S and PMLA obligations for VDA businesses',
-  'Trusted by crypto exchanges, DeFi protocols and institutional crypto investors',
+  'Knowledge of India\'s evolving VDA tax and regulatory framework',
+  'Knowledge of Section 115BBH, 194S and PMLA obligations for VDA businesses',
+  'Services for crypto exchanges, DeFi protocols and institutional crypto investors',
   'Cross-border advisory spanning FEMA, foreign jurisdiction structuring and treaties',
   'Proactive updates as India\'s digital asset regulatory landscape evolves',
 ]
@@ -89,8 +89,7 @@ export default function DigitalCurrency() {
           <h1 className="dc-hero__title">Digital<br /><em>Currency</em></h1>
           <p className="dc-hero__sub">
             Specialist tax, compliance and regulatory advisory for cryptocurrency
-            businesses, VDA service providers and Web3 platforms built on deep
-            expertise in India's evolving digital asset framework.
+            businesses, VDA service providers and Web3 platforms covering India's evolving digital asset framework.
           </p>
           {/* <div className="dc-hero__stats">
             {STATS.map((s) => (
@@ -157,14 +156,13 @@ export default function DigitalCurrency() {
       <section className="dc-why container" ref={whyRef}>
         <div className="dc-why__inner">
           <div className="dc-why__left">
-            <span className="dc-tag">Why JHS</span>
-            <h2 className="dc-why__title">The JHS Advantage in Digital Currency</h2>
+            <span className="dc-tag">Experience</span>
+            <h2 className="dc-why__title">Our Work in Digital Currency</h2>
             <p className="dc-why__sub">
-              We were among India's first CAs to build specialist VDA tax
-              expertise and we stay ahead as the framework evolves.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="dc-btn dc-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="dc-why__list">
@@ -180,21 +178,6 @@ export default function DigitalCurrency() {
 
 
       <SectorEngagement sectorKey="DigitalCurrency" sectorLabel="Digital Currency" />
-      {/* ── CTA ── */}
-      <section className="dc-cta container">
-        <div className="dc-cta__inner">
-          <div className="dc-cta__content">
-            <p className="dc-cta__eyebrow">Get Started</p>
-            <h2 className="dc-cta__title">Ready to navigate the VDA tax landscape?</h2>
-            <p className="dc-cta__sub">
-              Speak with a JHS digital currency specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="dc-btn dc-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

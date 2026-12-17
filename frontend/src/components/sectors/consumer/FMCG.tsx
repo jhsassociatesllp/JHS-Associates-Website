@@ -41,11 +41,11 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep understanding of FMCG distribution, trade terms and margin structures',
+  'Understanding of FMCG distribution, trade terms and margin structures',
   'Specialist GST and indirect tax team for high-volume transaction environments',
   'Dedicated support for both listed FMCG corporates and emerging D2C brands',
   'Integrated tax, audit and compliance delivery under one engagement',
-  'Proven track record with consumer goods companies across categories',
+  'Experience with consumer goods companies across categories',
 ]
 
 export default function FMCG() {
@@ -154,14 +154,13 @@ export default function FMCG() {
       <section className="fmcg-why container" ref={whyRef}>
         <div className="fmcg-why__inner">
           <div className="fmcg-why__left">
-            <span className="fmcg-tag">Why JHS</span>
-            <h2 className="fmcg-why__title">The JHS Advantage in FMCG</h2>
+            <span className="fmcg-tag">Experience</span>
+            <h2 className="fmcg-why__title">Our Work in FMCG</h2>
             <p className="fmcg-why__sub">
-              We understand the commercial realities of FMCG fast cycles,
-              thin margins and relentless compliance demands.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="fmcg-btn fmcg-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="fmcg-why__list">
@@ -177,21 +176,6 @@ export default function FMCG() {
 
 
       <SectorEngagement sectorKey="FMCG" sectorLabel="FMCG" />
-      {/* ── CTA ── */}
-      <section className="fmcg-cta container">
-        <div className="fmcg-cta__inner">
-          <div className="fmcg-cta__content">
-            <p className="fmcg-cta__eyebrow">Get Started</p>
-            <h2 className="fmcg-cta__title">Ready to accelerate your FMCG business?</h2>
-            <p className="fmcg-cta__sub">
-              Speak with a JHS FMCG specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="fmcg-btn fmcg-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

@@ -71,6 +71,8 @@ career_ctrl.ats.candidate_tips = lambda r: []
 PERSON = "asha@example.com"       # the address the dispute starts from
 ACCOUNT = "asha.account@example.com"
 app.dependency_overrides[deps.get_current_user] = lambda: {"id": "u1", "email": ACCOUNT, "name": "Asha Rao", "is_verified": True}
+# the enquiry form also accepts guests; here the sender is signed in
+app.dependency_overrides[deps.get_optional_user] = app.dependency_overrides[deps.get_current_user]
 client = TestClient(app)
 failed = 0
 

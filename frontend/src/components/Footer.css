@@ -106,7 +106,7 @@
 .footer__social-strip-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 20px;
   flex-wrap: wrap;
 }
@@ -328,6 +328,22 @@
   /* ↑ larger */
   color: var(--ft-text-dim);
   font-weight: 400;
+}
+
+.footer__firm {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--ft-text);
+}
+
+.footer__firm p {
+  margin: 0;
+}
+
+.footer__firm-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ft-text);
 }
 
 .footer__legal {

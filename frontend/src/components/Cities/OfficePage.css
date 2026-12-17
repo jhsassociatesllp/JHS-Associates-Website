@@ -1,0 +1,168 @@
+.office-page {
+  background: #f6f8fc;
+  padding-bottom: 72px;
+}
+
+.office-hero {
+  background: linear-gradient(135deg, #14283f 0%, #1e3a5f 100%);
+  color: #fff;
+  text-align: center;
+  padding: 150px 20px 72px;
+}
+
+.office-hero__eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ff9db2;
+  margin: 0 0 14px;
+}
+
+.office-hero__title {
+  font-size: clamp(30px, 4.4vw, 48px);
+  line-height: 1.15;
+  color: #fff;
+  margin: 0 0 8px;
+}
+
+.office-hero__sub {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.office-body {
+  width: min(1120px, calc(100% - 40px));
+  margin: -32px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.office-card {
+  background: #fff;
+  border: 1px solid #e3e8f1;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 12px 32px rgba(20, 40, 63, 0.07);
+}
+
+.office-card--wide {
+  grid-column: 1 / -1;
+}
+
+.office-card h2 {
+  font-size: 20px;
+  color: #14283f;
+  margin: 0 0 16px;
+}
+
+.office-card address {
+  font-style: normal;
+  line-height: 1.7;
+  color: #33415c;
+  margin-bottom: 16px;
+}
+
+.office-card dl {
+  margin: 0 0 22px;
+}
+
+.office-card dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-top: 1px solid #eef1f6;
+}
+
+.office-card dt {
+  min-width: 160px;
+  color: #6b7891;
+}
+
+.office-card dd {
+  margin: 0;
+  color: #14283f;
+  overflow-wrap: anywhere;
+}
+
+.office-card a {
+  color: #1d4ed8;
+}
+
+.office-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.office-card a.office-btn {
+  background: #1d4ed8;
+  color: #fff;
+  border: 1px solid #1d4ed8;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.office-card a.office-btn--ghost {
+  background: #fff;
+  color: #1d4ed8;
+}
+
+.office-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.office-links--row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+
+.office-people {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.office-people li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid #e3e8f1;
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: #33415c;
+}
+
+.office-people__role {
+  color: #d62049;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .office-hero {
+    padding-top: 120px;
+  }
+
+  .office-body {
+    grid-template-columns: 1fr;
+  }
+
+  .office-card {
+    padding: 22px;
+  }
+}

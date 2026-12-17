@@ -19,21 +19,22 @@ const STANDARDS = [
     name: "Quality",
     points: [
       "Delighting stakeholders by exceeding expectations",
-      "Aiming for excellence by maintaining high standards of professional practice and service execution",
+      "Maintaining high standards of professional practice and service execution",
       "Displaying high levels of commitment and passion",
     ],
   },
   {
     name: "Objectivity",
     points: [
-      "Committing to integrity, independence & accountability aside value to clients as an objective source of assurance",
+      "Committing to integrity, independence and accountability",
+      "Adding value to clients as an objective source of assurance",
     ],
   },
   {
     name: "Mutual Trust & Respect",
     points: [
       "Working relationships are based on fulfilling commitments to develop trust",
-      "Honesty and integrity as the best business ethics",
+      "Honesty and integrity as the basis of business ethics",
       "Transparent dealings",
     ],
   },
@@ -139,15 +140,15 @@ export default function VisionMission() {
 
         <div className="vision-mission__words">
           <h2 className="vision-mission__title" data-rise>
-            OUR VISION
+            Our Vision
             <br />
-            &amp; MISSION
+            &amp; Mission
           </h2>
 
           <div className="vision-mission__statement vision-mission__statement--vision" data-rise>
             <h3 className="vision-mission__subtitle">Our Vision</h3>
             <p className="vision-mission__text">
-              To be a globally respected premier assurance &amp; accounting firm that is most preferred in locations we serve.
+              To be an assurance &amp; accounting firm known for integrity, quality and independence in the locations we serve.
             </p>
           </div>
 
@@ -183,7 +184,7 @@ export default function VisionMission() {
           </li>
           <li className="vision-mission__step vision-mission__step--goal" data-rise>
             <span className="vision-mission__node" aria-hidden="true">★</span>
-            <strong>Globally respected, most preferred</strong>
+            <strong>Integrity, quality and independence</strong>
             <em>Our Vision</em>
           </li>
         </ol>
@@ -221,8 +222,8 @@ export default function VisionMission() {
         <div className="gold-standard__header">
           <h2 className="gold-standard__title" data-rise>
             <span className="gold-standard__title-jhs">JHS</span>{" "}
-            <span className="gold-standard__title-gold">VALUE</span>{" "}
-            <span className="gold-standard__title-standard">STANDARDS</span>
+            <span className="gold-standard__title-gold">Value</span>{" "}
+            <span className="gold-standard__title-standard">Standards</span>
           </h2>
         </div>
 

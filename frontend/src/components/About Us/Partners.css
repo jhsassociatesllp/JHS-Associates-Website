@@ -6,6 +6,12 @@
   background: #ffffff;
 }
 
+/* this page uses more of a wide screen than the other About pages */
+.partners-section .ap-container {
+  max-width: 1440px;
+  padding: 0 clamp(1.25rem, 3vw, 3rem);
+}
+
 .partners-intro {
   text-align: center;
   max-width: 700px;
@@ -212,316 +218,263 @@
   border-radius: 4px;
 }
 
-/* Grid */
+/* Grid: four across on laptops; a shorter last row stays in the middle */
 .partner-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.5rem;
+  --cols: 4;
+  --gap: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
 }
 
-.partner-grid--senior {
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1.5rem;
-  max-width: 100%;
+.partner-grid > .partner-card {
+  width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
 }
 
 /* Card */
 .partner-card {
-  background: #f8f9fc;
-  border-radius: 18px;
-  padding: 2rem 1.5rem 1.5rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(15, 35, 64, 0.06);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
   position: relative;
-}
-
-.partner-card::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #0f2340, #D62049);
-  border-radius: 0 0 18px 18px;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #ffffff;
+  border: 1px solid #e4eaf3;
+  border-radius: 24px;
+  padding: 8px;
+  box-shadow: 0 12px 32px -22px rgba(30, 58, 95, 0.35);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 .partner-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 16px 40px rgba(15, 35, 64, 0.1);
-  border-color: rgba(15, 35, 64, 0.12);
+  transform: translateY(-6px);
+  border-color: #b8d2ee;
+  box-shadow: 0 28px 46px -26px rgba(10, 102, 194, 0.4);
 }
 
-.partner-card:hover::after {
-  transform: scaleX(1);
-}
-
-/* Avatar */
-.partner-card__img-wrapper {
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  margin-bottom: 1.25rem;
-  background: #eef2f6;
-  border: 4px solid #ffffff;
-  box-shadow: 0 0 0 2.5px rgba(15, 35, 64, 0.12), 0 6px 16px rgba(0, 0, 0, 0.06);
-  overflow: hidden;
+/* Portrait: white with a soft circle. "multiply" lets the circle show through the white photo backgrounds */
+.partner-card__portrait {
   position: relative;
+  isolation: isolate;
+  height: 220px;
   flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #ffffff;
 }
 
-.partner-grid--senior .partner-card__img-wrapper {
-  width: 140px;
-  height: 140px;
+.partner-card__portrait::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 34px;
+  width: 190px;
+  height: 190px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: #eef3fa;
+  box-shadow: 0 0 0 14px #f7f9fd;
+  transition: scale 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.partner-card__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  background-color: #eef2f6;
+.partner-card:hover .partner-card__portrait::before {
+  scale: 1.1;
+}
+
+/* sized by height, so the head is never cut off; portraitFrames.ts places each known photo exactly */
+.partner-card .partner-card__img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  width: auto;
+  max-width: none;
+  height: 91%;
+  background: transparent;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
 }
 
 .partner-card__placeholder {
   width: 100%;
   height: 100%;
-  background: #1e3a5f;
-  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 3rem;
+  color: #0a66c2;
+  font-size: 4rem;
   font-weight: 800;
 }
 
-/* Info */
+.partner-card__location {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 100px;
+  background: #ffffff;
+  border: 1px solid #e4eaf3;
+  color: #1e3a5f;
+  font-size: 0.72rem;
+  font-weight: 700;
+  box-shadow: 0 4px 10px -6px rgba(30, 58, 95, 0.35);
+}
+
+.partner-card__location svg {
+  color: #0a66c2;
+  flex-shrink: 0;
+}
+
+/* Details */
 .partner-card__info {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  width: 100%;
+  align-items: center;
+  text-align: center;
+  padding: 0 0.6rem 0.6rem;
+}
+
+/* the name floats over the bottom of the photo */
+.partner-card__plate {
+  position: relative;
+  align-self: stretch;
+  margin-top: -26px;
+  padding: 0.85rem 0.6rem 0.8rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #edf1f7;
+  box-shadow: 0 14px 26px -18px rgba(30, 58, 95, 0.4);
 }
 
 .partner-card__category {
-  font-size: 0.62rem;
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.64rem;
   font-weight: 700;
-  color: #9199a8;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.4rem;
-}
-
-.partner-card__name {
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: #0f2340;
-  margin-bottom: 0.25rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.partner-grid--senior .partner-card__name {
-  font-size: 1.2rem;
-}
-
-.partner-card__creds {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #D62049;
-  margin-bottom: 0.6rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-/* Location + Role Badges */
-.partner-card__badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin: 0 auto 0.75rem;
-}
-
-.partner-card__location {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 4px 12px;
-  background: rgba(15, 35, 64, 0.06);
-  color: #0f2340;
-  border-radius: 100px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  width: fit-content;
-}
-
-.partner-card__location svg {
-  color: #D62049;
-  flex-shrink: 0;
-}
-
-.partner-card__role {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 12px;
-  background: rgba(214, 32, 73, 0.08);
-  color: #D62049;
-  border-radius: 100px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  width: fit-content;
-}
-
-/* Description */
-.partner-card__desc {
-  font-size: 0.82rem;
-  color: #555;
-  line-height: 1.55;
-  margin-bottom: 1rem;
-  flex-grow: 1;
-}
-
-/* Sector Tags */
-.partner-card__sectors {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  margin-bottom: 1rem;
-}
-
-.partner-card__sector-tag {
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: #0f2340;
-  background: rgba(15, 35, 64, 0.05);
-  border: 1px solid rgba(15, 35, 64, 0.1);
-  border-radius: 100px;
-  padding: 3px 10px;
-  letter-spacing: 0.02em;
-}
-
-/* Stats Row */
-.partner-card__stats {
-  display: flex;
-  gap: 0;
-  width: 100%;
-  margin-bottom: 1rem;
-  padding: 0.6rem 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.07);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
-}
-
-.partner-card__stat {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 4px 0;
-}
-
-.partner-card__stat:first-child {
-  border-right: 1px solid rgba(0, 0, 0, 0.07);
-}
-
-.partner-card__stat svg {
-  color: #D62049;
-  margin-bottom: 2px;
-}
-
-.partner-card__stat-val {
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: #0f2340;
-  line-height: 1.2;
-}
-
-.partner-card__stat-lbl {
-  font-size: 0.6rem;
-  font-weight: 600;
-  color: #777;
+  color: #8b94a6;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
-/* Social Button */
-.partner-card__email {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #666;
-  text-decoration: none;
-  font-size: 0.78rem;
-  font-weight: 600;
-  margin-top: auto;
-  margin-bottom: 10px;
-  word-break: break-all;
-  transition: color 0.2s ease;
+.partner-card__name {
+  margin: 0 0 0.25rem;
+  font-size: 1.14rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #1e3a5f;
 }
 
-.partner-card__email svg {
-  flex-shrink: 0;
-  color: #999;
+.partner-card__creds {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #0a66c2;
 }
 
-.partner-card__email:hover {
+/* Role tag: Governance Council, Partner, Advisory Board Member, Associate Partner */
+.partner-card__role {
+  display: inline-block;
+  margin-top: 0.85rem;
+  padding: 6px 14px;
+  border: 1.5px solid #D62049;
+  border-radius: 100px;
+  background: #ffffff;
   color: #D62049;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.partner-card__desc {
+  flex-grow: 1;
+  margin: 0.75rem 0 0.9rem;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #55617a;
+}
+
+.partner-card__sectors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.partner-card__sector-tag {
+  padding: 5px 11px;
+  border-radius: 100px;
+  background: #f6f8fc;
+  border: 1px solid #e4eaf3;
+  color: #33507a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .partner-card__social {
-  display: inline-flex;
+  align-self: stretch;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 18px;
-  background: rgba(10, 102, 194, 0.08);
-  color: #0a66c2;
-  text-decoration: none;
+  gap: 8px;
+  padding: 10px 16px;
   border-radius: 100px;
+  background: #0a66c2;
+  color: #ffffff;
+  font-size: 0.82rem;
   font-weight: 700;
-  font-size: 0.8rem;
-  transition: all 0.25s ease;
-  margin-top: auto;
+  text-decoration: none;
+  box-shadow: 0 10px 18px -12px rgba(10, 102, 194, 0.7);
+  transition: background-color 0.25s ease;
+}
+
+.partner-card__social svg {
+  width: 16px;
+  height: 16px;
 }
 
 .partner-card__social:hover {
-  background: #0a66c2;
-  color: #ffffff;
+  background: #084f97;
+}
+
+.partner-card__social:focus-visible {
+  outline: 2px solid #0a66c2;
+  outline-offset: 3px;
 }
 
 /* ============================================================
    RESPONSIVE
    ============================================================ */
-@media (max-width: 1200px) {
+@media (max-width: 1150px) {
+  .partner-grid {
+    --cols: 3;
+  }
+
+  /* four council members read better as two and two than as three and one */
   .partner-grid--senior {
-    grid-template-columns: repeat(3, 1fr);
+    --cols: 2;
+  }
+}
+
+@media (max-width: 850px) {
+  .partner-grid {
+    --cols: 2;
   }
 }
 
 @media (max-width: 768px) {
   .partner-category__title {
     font-size: 1.5rem;
-  }
-
-  .partner-grid,
-  .partner-grid--senior {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1.5rem;
   }
 
   .partners-filterbar {
@@ -542,14 +495,17 @@
   }
 }
 
-@media (max-width: 480px) {
-
+@media (max-width: 560px) {
   .partner-grid,
   .partner-grid--senior {
-    grid-template-columns: 1fr;
+    --cols: 1;
   }
+}
 
-  .partner-card {
-    padding: 1.5rem;
-  }
+.partner-category__note {
+  text-align: center;
+  font-size: 0.92rem;
+  color: #5b6b82;
+  margin: -0.4rem auto 1.6rem;
+  max-width: 640px;
 }

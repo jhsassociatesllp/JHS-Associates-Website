@@ -104,7 +104,7 @@ export default function Hyderabad() {
         <div className="hyd-hero__content">
           {/* <span className="hyd-hero__eyebrow">JHS</span> */}
           <h1 className="hyd-hero__title">Hyderabad</h1>
-          <p className="hyd-hero__sub">South India Tech Hub &amp; Strategic Regional Office</p>
+          <p className="hyd-hero__sub">South India Regional Office</p>
         </div>
         <div className="hyd-hero__card">
           <div className="hyd-hero__card-left">
@@ -121,7 +121,7 @@ export default function Hyderabad() {
 
       <div className="hyd-ribbon">
         <div className="hyd-ribbon__inner">
-          {([['2', 'Expert Associates'], ['3', 'Sectors Served'], ['7', 'Specialisations'], ['1', 'Hyderabad Offices']] as [string, string][]).map(([num, lbl]) => (
+          {([['2', 'Associates'], ['3', 'Sectors Served'], ['7', 'Specialisations'], ['1', 'Hyderabad Offices']] as [string, string][]).map(([num, lbl]) => (
             <div key={lbl} className="hyd-ribbon__item"><span className="hyd-ribbon__num">{num}</span><span className="hyd-ribbon__lbl">{lbl}</span></div>
           ))}
         </div>
@@ -132,7 +132,7 @@ export default function Hyderabad() {
             <div className="hyd-section-hdr">
               <span className="hyd-section-hdr__tag">Our Team</span>
               <h2 className="hyd-section-hdr__title">Hyderabad Associates</h2>
-              <p className="hyd-section-hdr__sub">Meet the leaders driving excellence across audit, tax, advisory, and assurance in Hyderabad.</p>
+              <p className="hyd-section-hdr__sub">Partners and team members for audit, tax, advisory and assurance in Hyderabad.</p>
             </div>
             <div className="hyd-partners-grid">
               {PARTNERS.map(p => (
@@ -192,7 +192,7 @@ export default function Hyderabad() {
                         </div>
                       )}
                     </div>
-                    <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="hyd-pc-btn hyd-pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>
+                    {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="hyd-pc-btn hyd-pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>}
                   </div>
                 </div>
               ))}
@@ -209,7 +209,7 @@ export default function Hyderabad() {
                 <h2 className="hyd-specials-title">We Specialise In</h2>
                 <p className="hyd-specials-body">From concurrent bank audits to transfer pricing, our Hyderabad team delivers specialised financial and tax advisory across key sectors.</p>
                 <div className="hyd-specials-accent-line" />
-                <p className="hyd-specials-note">Each specialisation is backed by certified professionals with real-world project experience.</p>
+                <p className="hyd-specials-note">Specialisations are listed from the profiles of our partners and team.</p>
               </div>
               <div className="hyd-specials-right">
                 <div className="hyd-specials-grid">
@@ -231,7 +231,7 @@ export default function Hyderabad() {
           <div className="hyd-section-hdr">
             <span className="hyd-section-hdr__tag">Industries</span>
             <h2 className="hyd-section-hdr__title">Sectors Served</h2>
-            <p className="hyd-section-hdr__sub">Deep domain expertise across Telangana's most dynamic industries — built through years of hands-on client engagement.</p>
+            <p className="hyd-section-hdr__sub">Experience across industries in Telangana through client engagements.</p>
           </div>
           <div className="hyd-sectors-grid">
             {SECTORS.map((s, i) => (
@@ -303,50 +303,47 @@ export default function Hyderabad() {
       <section className="city-cs-section">
         <div className="hyd-container">
           <div className="hyd-section-hdr">
-            <span className="hyd-section-hdr__tag">Case Studies</span>
-            <h2 className="hyd-section-hdr__title">Success Stories</h2>
-            <p className="hyd-section-hdr__sub">Real impact delivered for clients across Hyderabad — from pharma regulatory audits to tech transfer pricing and real estate compliance.</p>
+            <span className="hyd-section-hdr__tag">Illustrative Work</span>
+            <h2 className="hyd-section-hdr__title">Examples of Our Work</h2>
+            <p className="hyd-section-hdr__sub">Examples of the kind of work handled by our team in Hyderabad. Details are generalised and no client is identified.</p>
           </div>
           <div className="city-cs-grid">
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Regulatory Audit</span>
-              <h3 className="city-cs-card__title">Schedule M Compliance for a Pharma Exporter</h3>
-              <p className="city-cs-card__body">Assisted a bulk drug exporter in achieving Schedule M GMP compliance, strengthening documentation and quality control systems ahead of a USFDA inspection.</p>
+              <h3 className="city-cs-card__title">Schedule M Documentation Review for a Pharma Exporter</h3>
+              <p className="city-cs-card__body">Review of documentation and quality control records of a pharmaceutical company in connection with Schedule M requirements.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Pharma</span>
-                <span className="city-cs-card__result">USFDA inspection cleared</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Transfer Pricing</span>
-              <h3 className="city-cs-card__title">TP Study for a Global IT Services Company</h3>
-              <p className="city-cs-card__body">Conducted a benchmarking study and prepared robust TP documentation for a Hyderabad-based IT services subsidiary, successfully defending assessment proceedings.</p>
+              <h3 className="city-cs-card__title">TP Study for an IT Services Company</h3>
+              <p className="city-cs-card__body">Benchmarking study and transfer pricing documentation for the Indian subsidiary of an IT services group.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">IT Services</span>
-                <span className="city-cs-card__result">₹4Cr+ exposure defended</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Real Estate Advisory</span>
               <h3 className="city-cs-card__title">RERA Compliance for a Residential Developer</h3>
-              <p className="city-cs-card__body">Structured RERA compliance framework and quarterly reporting for a residential developer with 3 ongoing projects, ensuring buyer fund protection and regulatory adherence.</p>
+              <p className="city-cs-card__body">Design of a RERA compliance and quarterly reporting framework for a residential real estate developer.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Real Estate</span>
-                <span className="city-cs-card__result">3 projects fully RERA compliant</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ══ RFP CTA ══ */}
+      {/* ══ Office enquiry ══ */}
       <section className="city-rfp-section">
         <div className="city-rfp-inner">
           <div className="city-rfp-text">
-            <h2 className="city-rfp-title">Ready to Work With Us?</h2>
-            <p className="city-rfp-sub">Submit a Request for Proposal and our Hyderabad team will respond within 24 hours.</p>
+            <h2 className="city-rfp-title">Contact this office</h2>
+            <p className="city-rfp-sub">Send a proposal enquiry to our Hyderabad team.</p>
           </div>
-          <a href="/approval-for-proposal" className="city-rfp-btn">Request for Proposal</a>
+          <a href="/request-proposal" className="city-rfp-btn">Proposal Enquiry</a>
         </div>
       </section>
 

@@ -47,12 +47,12 @@ async def export_contacts(
 ):
     query, label = _date_query(date_from, date_to)
     docs = await _rows("contact_us", query)
-    headers = ["Sr. No", "Date (IST)", "Time (IST)", "Name", "Email", "Phone", "Company", "Service / subject", "Message"]
+    headers = ["Sr. No", "Date (IST)", "Time (IST)", "Name", "Email", "Phone", "Company", "Service / subject", "Preferred office", "Message"]
     rows = []
     for i, d in enumerate(docs, 1):
         date, time = ist_parts(d.get("created_at"))
-        rows.append([i, date, time, d.get("name", ""), d.get("email", ""), d.get("phone") or "", d.get("company") or "", d.get("service") or "", d.get("message", "")])
-    body, count = build_xlsx("Contact submissions", headers, rows, [7, 12, 10, 24, 30, 16, 24, 26, 70])
+        rows.append([i, date, time, d.get("name", ""), d.get("email", ""), d.get("phone") or "", d.get("company") or "", d.get("service") or "", d.get("office") or "", d.get("message", "")])
+    body, count = build_xlsx("Contact submissions", headers, rows, [7, 12, 10, 24, 30, 16, 24, 26, 26, 70])
     return xlsx_response(body, count, f"JHS_Contact_Submissions_{label}.xlsx")
 
 

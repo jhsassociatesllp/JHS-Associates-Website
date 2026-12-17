@@ -31,7 +31,7 @@ export default function MissionVision() {
             </div>
             <div className="ap-grid-right">
               <p>
-                To be universally recognized as the most trusted and innovative multi-disciplinary consulting network. We aim to be the first point of contact for complex financial, strategic, and regulatory advisory, seamlessly bridging local expertise with global standards.
+                To be a multi-disciplinary firm of Chartered Accountants known for integrity, independence and quality in financial, strategic and regulatory advisory work.
               </p>
             </div>
           </div>
@@ -43,12 +43,12 @@ export default function MissionVision() {
             </div>
             <div className="ap-grid-right">
               <p>
-                To empower our clients to achieve sustainable, exponential growth through:
+                To serve our clients through:
               </p>
               <ul>
-                <li>Delivering proactive, insightful, and comprehensive financial solutions.</li>
+                <li>Delivering timely and comprehensive professional services.</li>
                 <li>Upholding the highest standards of professional integrity and independence.</li>
-                <li>Fostering an inclusive, meritocratic culture that attracts and develops the best talent in the industry.</li>
+                <li>Fostering an inclusive, meritocratic culture that attracts and develops talented people.</li>
                 <li>Continuously investing in modern technology and innovative practices to ensure future-ready advisory services.</li>
               </ul>
             </div>
@@ -56,11 +56,11 @@ export default function MissionVision() {
 
           <div className="ap-card" style={{ marginTop: '3rem' }}>
             <h3>Our Motivation</h3>
-            <p style={{ marginBottom: '2rem' }}>We don't just solve problems. We anticipate them to safeguard your future.</p>
+            <p style={{ marginBottom: '2rem' }}>What guides our work.</p>
             <div className="ap-features">
               <div className="ap-feature">
                 <h4>Client Centricity</h4>
-                <p>Every strategy is uniquely tailored. Your success is our ultimate KPI.</p>
+                <p>Our approach is shaped around each engagement.</p>
               </div>
               <div className="ap-feature">
                 <h4>Future Proofing</h4>
@@ -68,7 +68,7 @@ export default function MissionVision() {
               </div>
               <div className="ap-feature">
                 <h4>Ethical Backbone</h4>
-                <p>Uncompromising honesty in all scenarios, ensuring robust compliance.</p>
+                <p>Honesty and compliance with professional standards.</p>
               </div>
             </div>
           </div>

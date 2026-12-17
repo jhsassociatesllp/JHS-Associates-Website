@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { imageUrl } from '../utils/imageUrl'
+import { cleanText, practiceAreas, profileLink } from './partnerCleanup'
 
 // Leadership data now lives in MongoDB (managed from the admin panel) and is
 // served by GET /api/leadership/. Everyone — Partners, Governance Council,
@@ -55,6 +56,15 @@ export const ROLE_ORDER = ['Governance Council', 'Partner', 'Advisory Board Memb
 
 const GOVERNANCE = 'Governance Council'
 const DEFAULT_SECTION = 'Partners'
+/** Advisory Board members who are not partners are listed apart, under this heading. */
+export const ADVISORS_SECTION = 'Advisors (not partners)'
+
+const sectionFor = (p: LeadershipPerson): string => {
+  if (p.roles.includes(GOVERNANCE)) return GOVERNANCE
+  if (p.roles.includes('Advisory Board Member') && !p.roles.includes('Partner')) return ADVISORS_SECTION
+  // advisors are listed apart, so a partner section must not be titled as if it holds them
+  return p.section?.replace(/\s*(&|and)\s*Advisory Board Members?/i, '') || DEFAULT_SECTION
+}
 
 // Card badge: one label per person. A Governance Council member who is also a
 // Partner shows as "Governance Council" (their highest standing), as before.
@@ -72,12 +82,12 @@ const toMember = (p: LeadershipPerson): Member => ({
   name: p.name,
   image: photoUrl(p),
   creds: p.education,
-  desc: p.description,
+  desc: cleanText(p.description),
   location: p.location,
-  sector: p.specializations,
-  linkedin: p.linkedin ?? '',
+  sector: practiceAreas(p.name, p.specializations),
+  linkedin: profileLink(p.linkedin),
   email: p.email ?? undefined,
-  category: p.roles.includes(GOVERNANCE) ? GOVERNANCE : p.section || DEFAULT_SECTION,
+  category: sectionFor(p),
   roles: p.roles,
   role: primaryRole(p.roles),
 })
@@ -111,6 +121,8 @@ export const buildSections = (members: Member[]): LeadershipSection[] => {
   }
   members.filter((m) => m.roles.includes(GOVERNANCE)).forEach((m) => add(GOVERNANCE, m))
   members.filter((m) => !m.roles.includes(GOVERNANCE)).forEach((m) => add(m.category, m))
+  // advisors come after every partner section
+  sections.sort((a, b) => Number(a.category === ADVISORS_SECTION) - Number(b.category === ADVISORS_SECTION))
   // Founder's sequence for the southern/eastern offices: Bengaluru, Chennai,
   // Hyderabad, then Kolkata. Stable sort, so everyone else keeps display_order.
   sections.forEach((s) => {
@@ -187,9 +199,9 @@ export function useCityPartners<T extends CityPartner>(city: string, fallback: T
         name: p.name,
         image: photoUrl(p),
         qualifications: p.education,
-        designation: p.specializations.join(', '),
+        designation: practiceAreas(p.name, p.specializations).join(', '),
         email: p.email ?? '',
-        linkedin: p.linkedin ?? '',
+        linkedin: profileLink(p.linkedin),
       }))
   }, [people, error, city, fallback])
 }

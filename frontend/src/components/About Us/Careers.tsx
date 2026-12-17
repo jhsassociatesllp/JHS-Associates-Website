@@ -340,7 +340,7 @@ export default function Careers() {
           <a href="#apply" style={ss.heroCta}>Apply Now ↓</a>
         </div>
         <div className="careers-stats-bar" style={ss.statsBar}>
-          {[['700+', 'Team Members'], ['50+', 'Annual Hires'], ['100%', 'Growth Culture']].map(([num, lbl], i) => (
+          {[['700+', 'Team Members'], ['50+', 'Annual Hires']].map(([num, lbl], i) => (
             <Fragment key={lbl}>
               {i > 0 && <div style={ss.statDiv} />}
               <div style={ss.stat}>

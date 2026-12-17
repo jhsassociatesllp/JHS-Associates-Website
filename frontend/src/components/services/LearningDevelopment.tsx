@@ -195,7 +195,7 @@ export default function LearningDevelopment() {
 
           <div className="ld-certification">
             <Shield className="ld-certification__icon" size={28} />
-            <p className="ld-certification__text">JHS · Structured Training Programs Delivered Across GST, Income Tax, Accounting Standards &amp; Corporate Compliance</p>
+            <p className="ld-certification__text">JHS · Training programmes on GST, income tax, accounting standards and corporate compliance</p>
           </div>
         </div>
       </section>

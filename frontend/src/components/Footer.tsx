@@ -4,7 +4,7 @@ import { MapPin, Mail, Phone } from 'lucide-react'
 import { imageUrl } from '../utils/imageUrl'
 import LazyImage from './common/LazyImage'
 import { OPEN_COOKIE_SETTINGS } from './common/CookieConsent'
-import { FIRM_ADDRESS } from '../data/firm'
+import { CONTACT_EMAIL, CONTACT_PHONE, FIRM_ADDRESS, FIRM_CONTACT_ADDRESS, FIRM_DESIGNATION, FIRM_ESTABLISHED, FIRM_FRN, FIRM_LINE, FIRM_LLPIN, FIRM_NAME, SOCIAL_LINKS } from '../data/firm'
 import { PRIVACY_TOOLS, RIGHTS_PATH } from '../data/features'
 
 /* ─── Column Data ────────────────────────────────────── */
@@ -35,25 +35,25 @@ const SERVICES = [
 
 /* ─── Social Icons ──────────────────────────────────── */
 const IconFacebook = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
     <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
   </svg>
 )
 const IconLinkedIn = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
     <rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" />
   </svg>
 )
 const IconInstagram = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
   </svg>
 )
 const IconYouTube = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
     <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
     <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#3a6fa5" />
   </svg>
@@ -68,7 +68,7 @@ export default function Footer() {
       {/* ══ CTA Band ══ */}
       <div className="footer__cta">
         <div className="footer__cta-inner">
-          <h2 className="footer__cta-title">How can we help you?</h2>
+          <h2 className="footer__cta-title">Contact JHS</h2>
           <p className="footer__cta-sub">
             <Link to="/contact">Get in touch with us</Link> or find an office closest to you.
           </p>
@@ -78,12 +78,11 @@ export default function Footer() {
       {/* ══ Social Strip ══ */}
       <div className="footer__social-strip">
         <div className="footer__social-strip-inner">
-          <span className="footer__social-strip-label">Get connected with us on social networks:</span>
           <div className="footer__social-icons">
-            <a href="https://www.facebook.com/JHSAssociatesLLP" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="footer__social-icon"><IconFacebook /></a>
-            <a href="https://www.linkedin.com/in/jhsllp" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="footer__social-icon"><IconLinkedIn /></a>
-            <a href="https://www.instagram.com/jhsassociates_llp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="footer__social-icon"><IconInstagram /></a>
-            <a href="https://www.youtube.com/@JHS_India" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="footer__social-icon"><IconYouTube /></a>
+            <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="footer__social-icon"><IconFacebook /></a>
+            <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="footer__social-icon"><IconLinkedIn /></a>
+            <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="footer__social-icon"><IconInstagram /></a>
+            <a href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="footer__social-icon"><IconYouTube /></a>
           </div>
         </div>
       </div>
@@ -98,8 +97,7 @@ export default function Footer() {
               <LazyImage src={imageUrl('logo.webp')} alt="JHS" />
             </div>
             <p className="footer__brand-desc">
-              Trusted Chartered Accountants and Advisory Partners for Businesses across India. <br />
-              Excellence, Integrity and Expertise in Every Engagement.
+              {FIRM_LINE}
             </p>
 
             {/* Services heading + pills */}
@@ -141,15 +139,15 @@ export default function Footer() {
             <ul className="footer__contact-list">
               <li>
                 <MapPin size={16} className="footer__contact-icon" />
-                <span>{FIRM_ADDRESS}</span>
+                <span>{FIRM_CONTACT_ADDRESS}</span>
               </li>
               <li>
                 <Mail size={16} className="footer__contact-icon" />
-                <a href="mailto:connect@jhsassociates.in">connect@jhsassociates.in</a>
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
               </li>
               <li>
                 <Phone size={16} className="footer__contact-icon" />
-                <a href="tel:+918097095057">+91 8097095057</a>
+                <a href={`tel:${CONTACT_PHONE.replace(/\s/g, '')}`}>{CONTACT_PHONE}</a>
               </li>
             </ul>
           </div>
@@ -160,7 +158,13 @@ export default function Footer() {
       {/* ══ Bottom Bar ══ */}
       <div className="footer__bottom">
         <div className="footer__bottom-inner">
-          {/* <p className="footer__copy">Copyright © {year} JHS All rights reserved. </p> */}
+          {/* Firm particulars, as they appear in the firm's ICAI records */}
+          <div className="footer__firm">
+            <p className="footer__firm-name">{FIRM_NAME}, {FIRM_DESIGNATION}</p>
+            <p>Firm Registration No. {FIRM_FRN} · LLPIN {FIRM_LLPIN} · Established {FIRM_ESTABLISHED}</p>
+            <p>Registered office: {FIRM_ADDRESS}</p>
+            <p>© {new Date().getFullYear()} {FIRM_NAME}. All rights reserved.</p>
+          </div>
           <div className="footer__legal">
             <Link to="/privacy-policy">Privacy Policy</Link>
             {PRIVACY_TOOLS && <Link to={RIGHTS_PATH}>Your Rights / Grievance</Link>}

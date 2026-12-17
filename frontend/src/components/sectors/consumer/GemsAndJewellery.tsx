@@ -42,8 +42,8 @@ const HIGHLIGHTS = [
 
 const WHY = [
   'Sector-specific knowledge of hallmarking, SEBI and BIS regulations',
-  'Deep expertise in GST complexities unique to bullion and making charges',
-  'Trusted by family jewellery businesses for succession and restructuring',
+  'Experience in GST complexities unique to bullion and making charges',
+  'Succession and restructuring support for family jewellery businesses',
   'Specialised stock audit and inventory reconciliation capabilities',
   'Cross-border trade and export advisory for SEEPZ and SEZ operators',
 ]
@@ -89,8 +89,7 @@ export default function GemsAndJewellery() {
           <h1 className="gj-hero__title">Gems &amp; Jewellery<br /><span>Services</span></h1>
           <p className="gj-hero__sub">
             Specialised financial, tax and compliance advisory for gems traders,
-            jewellery manufacturers and retail chains trusted by India's leading
-            jewellery businesses.
+            jewellery manufacturers and retail chains.
           </p>
           {/* <div className="gj-hero__stats">
             {STATS.map((s) => (
@@ -156,14 +155,13 @@ export default function GemsAndJewellery() {
       <section className="gj-why container" ref={whyRef}>
         <div className="gj-why__inner">
           <div className="gj-why__left">
-            <span className="gj-tag">Why JHS</span>
-            <h2 className="gj-why__title">The JHS Advantage in Gems &amp; Jewellery</h2>
+            <span className="gj-tag">Experience</span>
+            <h2 className="gj-why__title">Our Work in Gems &amp; Jewellery</h2>
             <p className="gj-why__sub">
-              We understand the heritage, complexity and commercial sensitivity of
-              India's jewellery sector like few others.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="gj-btn gj-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="gj-why__list">
@@ -179,21 +177,6 @@ export default function GemsAndJewellery() {
 
 
       <SectorEngagement sectorKey="GemsAndJewellery" sectorLabel="Gems & Jewellery" />
-      {/* ── CTA ── */}
-      <section className="gj-cta container">
-        <div className="gj-cta__inner">
-          <div className="gj-cta__content">
-            <p className="gj-cta__eyebrow">Get Started</p>
-            <h2 className="gj-cta__title">Ready to bring precision to your compliance?</h2>
-            <p className="gj-cta__sub">
-              Speak with a JHS gems &amp; jewellery specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="gj-btn gj-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

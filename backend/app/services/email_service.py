@@ -365,7 +365,7 @@ def log_email_settings() -> None:
 
 
 # ── Shared HTML wrapper (letterhead layout) ──────────────────
-FIRM_ADDRESS = "B Wing, 4th Floor, Navkar Chambers, Marol Naka Metro Station, Andheri (East), Mumbai &ndash; 400059"
+FIRM_ADDRESS = "C - 701, Mary Ellen, Ceasars Cross Road, Amboli, Andheri (W), Mumbai &ndash; 400058"
 FIRM_PHONE = "+91 8097095057"
 HR_PHONE = "+91 8097093034"   # shown in the career and alumni acknowledgement emails
 FIRM_WEBSITE = "jhsassociates.in"
@@ -505,6 +505,7 @@ async def notify_hr_new_contact(data: dict) -> None:
         + _row("Phone", data.get("phone") or "—")
         + _row("Company", data.get("company") or "—")
         + _row("Service Interested", data.get("service") or "—")
+        + _row("Preferred Office", data.get("office") or "—")
         + _row("Message", data.get("message", ""))
     )
     hr_html = _wrap_html("New Contact Form Submission", rows)
@@ -843,8 +844,7 @@ async def notify_hr_new_proposal(data: dict) -> None:
         f"""
         <tr><td colspan="2" style="padding:12px 0;line-height:1.7;color:#333;">
           Dear <strong>{esc(full_name)}</strong>,<br><br>
-          Thank you for reaching out to <strong>JHS</strong> regarding
-          <strong>{esc(subject_line)}</strong>.<br><br>
+          Thank you for reaching out to <strong>JHS</strong>{f" regarding <strong>{esc(subject_line)}</strong>" if data.get("user_id") else ""}.<br><br>
           Our team has received your request and will get back to you within one business day.<br><br>
           Warm regards,<br>
           <strong>JHS</strong>

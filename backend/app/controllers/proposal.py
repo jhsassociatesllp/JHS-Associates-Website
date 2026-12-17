@@ -16,14 +16,14 @@ from app.services.email_service import notify_hr_new_proposal
 from app.controllers.career_export import IST, ExportError, _range_utc, label_for, parse_day
 from app.controllers.cookie_consent import csv_safe
 
-async def create_proposal(proposal: ProposalCreate, user: dict) -> ProposalResponse:
+async def create_proposal(proposal: ProposalCreate, user: Optional[dict]) -> ProposalResponse:
     db = get_database()
     collection = db["proposals"]
 
     # Prepare document
     proposal_dict = proposal.model_dump(exclude=GUARD_FIELDS)
     proposal_dict["consent_at"] = datetime.now(timezone.utc)
-    proposal_dict["user_id"] = user["id"]
+    proposal_dict["user_id"] = user["id"] if user else None   # None: sent as a guest
     proposal_dict["created_at"] = datetime.now(timezone.utc)
     proposal_dict["submitted_at_ist"] = submitted_at_ist(proposal_dict["created_at"])
     proposal_dict["status"] = "new"

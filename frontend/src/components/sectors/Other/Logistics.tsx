@@ -12,42 +12,42 @@ gsap.registerPlugin(ScrollTrigger)
 const HIGHLIGHTS = [
   {
     icon: <SimpleIcon type="logistics" size={40} />,
-    title: 'Supply Chain Excellence',
-    desc: 'We help you streamline operations, cut costs and boost efficiency across your entire logistics network. Our team knows what works in real-world supply chains.',
+    title: 'Supply Chain Advisory',
+    desc: 'Review of operations, costs and processes across the logistics network.',
   },
   {
     icon: <SimpleIcon type="compliance" size={40} />,
-    title: 'Stay Compliant, Stay Ahead',
-    desc: 'Navigate transportation rules, GST requirements and customs procedures with confidence. We keep you updated on every regulation that matters to your business.',
+    title: 'Regulatory Compliance',
+    desc: 'Support with transportation rules, GST requirements and customs procedures.',
   },
   {
     icon: <SimpleIcon type="analysis" size={40} />,
-    title: 'Smart Financial Decisions',
-    desc: 'Make data-driven choices with our financial modeling and route analysis. Know which routes are profitable and where to invest next.',
+    title: 'Financial Analysis',
+    desc: 'Financial modelling and route profitability analysis.',
   },
   {
     icon: <SimpleIcon type="globe" size={40} />,
-    title: 'Global Logistics Made Simple',
-    desc: 'Expand internationally without the headaches. We guide you through cross-border logistics, customs optimization and multi-modal strategies.',
+    title: 'Cross-Border Logistics',
+    desc: 'Advice on cross-border logistics, customs and multi-modal arrangements.',
   },
   {
     icon: <SimpleIcon type="tech" size={40} />,
     title: 'Digital Transformation',
-    desc: 'Embrace technology that actually improves your operations. From automation to analytics, we help you choose and implement the right tools.',
+    desc: 'Support with technology selection and implementation, from automation to analytics.',
   },
   {
     icon: <SimpleIcon type="document" size={40} />,
-    title: 'Tax Optimization',
-    desc: 'Keep more of what you earn with smart tax planning. We specialize in GST optimization and transfer pricing for logistics companies.',
+    title: 'Tax Advisory',
+    desc: 'GST planning and transfer pricing advisory for logistics companies.',
   },
 ]
 
 const WHY = [
-  'We understand logistics inside and out from warehouse operations to last-mile delivery',
-  'Our team stays current with transportation laws and GST changes that affect your business',
-  'We have helped logistics companies save millions through smart GST planning and compliance',
-  'Strong relationships with regulatory bodies mean faster approvals and smoother operations',
-  'From startup to IPO, we have guided logistics companies through every growth stage',
+  'Experience across logistics operations, from warehousing to last-mile delivery',
+  'Tracking of transportation laws and GST changes that affect logistics businesses',
+  'GST planning and compliance support for logistics companies',
+  'Support with applications and filings before regulatory authorities',
+  'Advisory support for logistics companies at different stages of growth',
 ]
 
 export default function Logistics() {
@@ -117,8 +117,7 @@ export default function Logistics() {
 
           <p className="log-hero__sub">
             Comprehensive financial, tax and strategic advisory for logistics companies,
-            freight forwarders and supply chain operators  driving efficiency and
-            compliance in India's rapidly evolving logistics landscape.
+            freight forwarders and supply chain operators  in India.
           </p>
 
         </div>
@@ -186,16 +185,15 @@ export default function Logistics() {
       <section className="log-why container" ref={whyRef}>
         <div className="log-why__inner">
           <div className="log-why__left">
-            <span className="log-overview__tag">Why JHS</span>
+            <span className="log-overview__tag">Experience</span>
             <h2 className="log-why__title">
-              The JHS Advantage in Logistics
+              Our Work in Logistics
             </h2>
             <p className="log-why__sub">
-              We understand the complexities of logistics operations and provide
-              tailored solutions that drive real business outcomes.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="log-btn log-btn--ghost">
-              Start a Conversation <SimpleIcon type="arrow-right" size={14} />
+              Contact Us <SimpleIcon type="arrow-right" size={14} />
             </a>
           </div>
 
@@ -215,20 +213,6 @@ export default function Logistics() {
       {/* ══════════════════════════════════════
           CTA BANNER
       ══════════════════════════════════════ */}
-      <section className="log-cta container">
-        <div className="log-cta__inner">
-          <div className="log-cta__content">
-            <p className="log-cta__eyebrow">Get Started</p>
-            <h2 className="log-cta__title">Ready to optimize your logistics operations?</h2>
-            <p className="log-cta__sub">
-              Speak with a JHS logistics specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="log-btn log-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

@@ -41,9 +41,9 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep experience with large-format retail, specialty stores and D2C brands',
+  'Experience with large-format retail, specialty stores and D2C brands',
   'Specialist GST team for high-volume, multi-location retail environments',
-  'Proven track record with listed retailers and fast-growing omnichannel brands',
+  'Experience with listed retailers and growing omnichannel brands',
   'Store-level internal audit capability across pan-India retail networks',
   'FDI and foreign retailer compliance expertise under DIPP guidelines',
 ]
@@ -89,8 +89,7 @@ export default function Retail() {
           <h1 className="rt-hero__title">Retail<br /><span>Services</span></h1>
           <p className="rt-hero__sub">
             Integrated financial, tax and compliance advisory for retail businesses
-            from single-store independents to large omnichannel chains operating
-            across India and internationally.
+            from single-store independents to large omnichannel chains operating across India.
           </p>
           {/* <div className="rt-hero__stats">
             {STATS.map((s) => (
@@ -159,14 +158,13 @@ export default function Retail() {
       <section className="rt-why container" ref={whyRef}>
         <div className="rt-why__inner">
           <div className="rt-why__left">
-            <span className="rt-tag">Why JHS</span>
-            <h2 className="rt-why__title">The JHS Advantage in Retail</h2>
+            <span className="rt-tag">Experience</span>
+            <h2 className="rt-why__title">Our Work in Retail</h2>
             <p className="rt-why__sub">
-              We understand the commercial realities of retail —
-              thin margins, high volumes and the need for real-time compliance clarity.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="rt-btn rt-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="rt-why__list">
@@ -182,21 +180,6 @@ export default function Retail() {
 
 
       <SectorEngagement sectorKey="Retail" sectorLabel="Retail" />
-      {/* ── CTA ── */}
-      <section className="rt-cta container">
-        <div className="rt-cta__inner">
-          <div className="rt-cta__content">
-            <p className="rt-cta__eyebrow">Get Started</p>
-            <h2 className="rt-cta__title">Ready to strengthen your retail operations?</h2>
-            <p className="rt-cta__sub">
-              Speak with a JHS retail specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="rt-btn rt-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

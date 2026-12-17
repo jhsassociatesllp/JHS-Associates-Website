@@ -41,11 +41,11 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep expertise in Ind AS 115 revenue recognition for long-duration contracts',
+  'Experience in Ind AS 115 revenue recognition for long-duration contracts',
   'Specialist GST team handling works contracts and sub-contracting complexities',
   'Project cost audit and WIP accounting capability for large construction groups',
   'Transfer pricing advisory for cross-border EPC and infrastructure contracts',
-  'Trusted by leading infrastructure developers and construction companies across India',
+  'Services for infrastructure developers and construction companies across India',
 ]
 
 export default function Construction() {
@@ -89,8 +89,7 @@ export default function Construction() {
           <h1 className="cn-hero__title">Construction<br /><span>Services</span></h1>
           <p className="cn-hero__sub">
             Specialised financial, tax and compliance advisory for construction
-            companies, infrastructure developers and EPC contractors built on
-            deep expertise in project accounting and works contract GST.
+            companies, infrastructure developers and EPC contractors covering project accounting and works contract GST.
           </p>
           {/* <div className="cn-hero__stats">
             {STATS.map((s) => (
@@ -158,15 +157,13 @@ export default function Construction() {
       <section className="cn-why container" ref={whyRef}>
         <div className="cn-why__inner">
           <div className="cn-why__left">
-            <span className="cn-tag">Why JHS</span>
-            <h2 className="cn-why__title">The JHS Advantage in Construction</h2>
+            <span className="cn-tag">Experience</span>
+            <h2 className="cn-why__title">Our Work in Construction</h2>
             <p className="cn-why__sub">
-              We understand the financial complexity of construction long project
-              cycles, multi-party contracts and evolving tax obligations and
-              deliver advisory that keeps pace.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="cn-btn cn-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="cn-why__list">
@@ -182,21 +179,6 @@ export default function Construction() {
 
 
       <SectorEngagement sectorKey="Construction" sectorLabel="Construction" />
-      {/* ── CTA ── */}
-      <section className="cn-cta container">
-        <div className="cn-cta__inner">
-          <div className="cn-cta__content">
-            <p className="cn-cta__eyebrow">Get Started</p>
-            <h2 className="cn-cta__title">Ready to construct on solid financial ground?</h2>
-            <p className="cn-cta__sub">
-              Speak with a JHS construction specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="cn-btn cn-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

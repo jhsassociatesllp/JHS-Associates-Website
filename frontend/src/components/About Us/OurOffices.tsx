@@ -5,6 +5,7 @@ import { imageUrl } from '../../utils/imageUrl'
 import { mapEmbedUrlFor } from '../../utils/mapEmbedUrl'
 import MapEmbed from '../common/MapEmbed'
 import { SHOW_GLOBAL_OFFICE } from '../../data/features'
+import { officeById } from '../../data/offices'
 
 /* ─── Office Data ─────────────────────────────────────────── */
 interface OfficeBranch {
@@ -16,6 +17,8 @@ interface OfficeBranch {
   // the city's own email when a branch doesn't have one. (Phone numbers are
   // intentionally not shown anywhere on this page.)
   email?: string
+  /** Page describing this office */
+  path?: string
 }
 
 interface OfficeCity {
@@ -28,95 +31,95 @@ interface OfficeCity {
   branches: OfficeBranch[]
 }
 
+/** A branch as this page lists it, using the shared office record. */
+const branch = (id: string, name: string): OfficeBranch => {
+  const o = officeById(id)
+  return { name, path: o.path, address: o.address, email: o.id === 'andheri' ? undefined : o.email, lat: o.lat, lng: o.lng }
+}
+
 const OFFICES: OfficeCity[] = [
   {
     city: 'Mumbai',
-    badge: 'Principal Headquarters',
+    badge: 'Head Office',
     state: 'Maharashtra',
     route: '/city/mumbai',
     email: 'connect@jhsassociates.in',
     isPrimary: true,
     branches: [
-      { name: 'Andheri (East) Head Office', address: 'Unit No. B-406 to 410, 4th floor, Navkar Chambers, Marol Naka Metro Station, Andheri (East). Maharashtra – 400059', lat: 19.1073677, lng: 72.8804167 },
-      { name: 'Mazgaon', address: 'Shop No. 11A, 345, New Sai Niketan CHS Ltd. Dr Mascarenhas Road, Mazgaon, Mumbai – 400010', email: 'mazgaon@jhsassociates.in' },
-      { name: 'Masjid Bunder', address: "Unit No.402, 4th floor, Nav Vyapar Bhavan, 49 P.D’mello Road, MB, Maharashtra - 400009", email: 'masjidbunder@jhsassociates.in' },
-      { name: 'Kalyan', address: 'Unit No 11-12,Regency Avenue, Murbad Road Kalyan (West). Maharashtra - 421301', email: 'kalyan@jhsassociates.in' },
+      branch('andheri', 'Andheri (East) Head Office'),
+      branch('mazgaon', 'Mazgaon'),
+      branch('masjid-bunder', 'Masjid Bunder'),
+      branch('kalyan', 'Kalyan'),
     ],
   },
   {
     city: 'Gujarat',
-    badge: 'Regional Hub',
+    badge: 'Gujarat Offices',
     state: 'Gujarat',
     route: '/city/gujarat',
     email: 'kalpesh.parmar@jhsassociates.in',
     isPrimary: false,
     branches: [
-      { name: 'Ahmedabad ', address: 'Level 10, 1016–21, Swati Clover, Shilaj Circle, Sardar Patel Ring Road, Thaltej, Ahmedabad, Gujarat – 380054', email: 'ahmedabad@jhsassociates.in' },
-      { name: 'Vadodara', address: '4th floor, Lila Chambers, Notus Pride,Vadodara. Gujarat-390023', email: 'vadodara@jhsassociates.in' },
-      { name: 'Rajkot', address: 'B 303, Kings Heights, Vidya Kunj Society, Main Road, Near Amin Marg, Rajkot, Gujarat - 360001', email: 'rajkot@jhsassociates.in' },
-      { name: 'Surat', address: '504, 5th Floor, Shubh square. Opp Venus Hospital, Lal Darwaja, Gotalawadi Road,Gujarat  – 395003', email: 'surat@jhsassociates.in' },
-      { name: 'Vapi', address: 'Unit No.101, Saga Casa, Daulat Nagar, Vapi. Gujarat - 396215', email: 'vapi@jhsassociates.in' },
+      branch('ahmedabad', 'Ahmedabad'),
+      branch('vadodara', 'Vadodara'),
+      branch('rajkot', 'Rajkot'),
+      branch('surat', 'Surat'),
+      branch('vapi', 'Vapi'),
     ],
   },
   {
     city: 'Delhi',
-    badge: 'National Capital Office',
+    badge: 'Delhi Office',
     state: 'Delhi',
     route: '/city/delhi',
     email: 'nikhel.kochhar@jhsassociates.in',
     isPrimary: false,
     branches: [
-      { name: 'Delhi', address: 'Unit No.306, DLF Centre, Savitri Cinema Complex, Delhi - 110048' },
+      branch('delhi', 'Delhi'),
     ],
   },
   {
     city: 'Hyderabad',
-    badge: 'South India Tech Hub',
+    badge: 'Hyderabad Office',
     state: 'Telangana',
     route: '/city/hyderabad',
     email: 'hyderabad@jhsassociates.in',
     isPrimary: false,
     branches: [
-      {
-        name: 'Hyderabad ', address: '6-3-788/36 & 37/A, "Badhe House", First Floor, Ameerpet, Durganagar, Hyderabad, Telangana - 500016'
-      },
+      branch('hyderabad', 'Hyderabad'),
     ],
   },
   {
     city: 'Bengaluru',
-    badge: 'Silicon Valley Office',
+    badge: 'Bengaluru Office',
     state: 'Karnataka',
     route: '/city/bengaluru',
     email: 'narayana.malla@jhsassociates.in',
     isPrimary: false,
     branches: [
-      { name: 'Bengaluru ', address: '3rd Floor, Aria, No. 541 AECS Layout Main Road, Above Costa Coffee, Bangalore – 560 037' },
+      branch('bengaluru', 'Bengaluru'),
     ],
   },
   {
     city: 'Kolkata',
-    badge: 'Eastern India Gateway',
+    badge: 'Kolkata Office',
     state: 'West Bengal',
     route: '/city/kolkata',
     email: 'sharad.mohata@jhsassociates.in',
     isPrimary: false,
     branches: [
-      {
-        name: 'Kolkata ', address: 'Unit No.402, 4th floor, Vardhan Complex, 25A Camac Street, Kolkata. West Bengal - 700016'
-      },
+      branch('kolkata', 'Kolkata'),
     ],
   },
   {
     city: 'Chennai',
-    badge: 'South India Financial Hub',
+    badge: 'Chennai Office',
     state: 'Tamil Nadu',
     route: '/city/chennai',
     email: 'chandrasekaran@jhsassociates.in',
     isPrimary: false,
     branches: [
-      {
-        name: 'T. Nagar ', address: 'No: 43/65, South West Boag Road,T-Nagar, Chennai – 600017'
-      },
+      branch('chennai', 'T. Nagar'),
     ],
   },
   {
@@ -182,14 +185,14 @@ export default function OurOffices() {
           {/* <p className="oo-hero__eyebrow">JHS</p> */}
           <h1 className="oo-hero__title">Our Offices</h1>
           <p className="oo-hero__sub">
-            10 cities · 14+ locations · {SHOW_GLOBAL_OFFICE ? 'Pan-India & Global' : 'Pan-India'}
+            14 offices · 7 states · {SHOW_GLOBAL_OFFICE ? 'Pan-India & Global' : 'Pan-India'}
           </p>
         </div>
         {/* Stats bar */}
         <div className="oo-hero__stats">
-          <div className="oo-hero__stat"><span className="oo-hero__stat-num">10</span><span className="oo-hero__stat-label">Cities</span></div>
+          <div className="oo-hero__stat"><span className="oo-hero__stat-num">7</span><span className="oo-hero__stat-label">States</span></div>
           <div className="oo-hero__stat-div" />
-          <div className="oo-hero__stat"><span className="oo-hero__stat-num">14</span><span className="oo-hero__stat-label">Locations</span></div>
+          <div className="oo-hero__stat"><span className="oo-hero__stat-num">14</span><span className="oo-hero__stat-label">Offices</span></div>
           <div className="oo-hero__stat-div" />
           <div className="oo-hero__stat"><span className="oo-hero__stat-num">700+</span><span className="oo-hero__stat-label">Professionals</span></div>
           <div className="oo-hero__stat-div" />
@@ -305,6 +308,11 @@ export default function OurOffices() {
                       <IconMail /> {activeBranch.email ?? activeOffice.email}
                     </a>
                   </div>
+                  {activeBranch.path && (
+                    <Link to={activeBranch.path} className="oo-map__directions">
+                      Office page <IconArrow />
+                    </Link>
+                  )}
                   <a
                     href={`https://maps.google.com/?q=${encodeURIComponent(activeBranch.address)}`}
                     target="_blank"

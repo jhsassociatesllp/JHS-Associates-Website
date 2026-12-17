@@ -41,10 +41,10 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep expertise in commercial real estate transactions and structuring',
+  'Experience in commercial real estate transactions and structuring',
   'Specialist REIT and InvIT advisory team with regulatory experience',
   'Comprehensive GST and capital gains tax planning for developers and investors',
-  'Trusted by leading developers, REITs and institutional investors',
+  'Services for developers, REITs and institutional investors',
   'End-to-end support from acquisition to exit and portfolio management',
 ]
 
@@ -114,7 +114,7 @@ export default function RealEstate() {
               of REITs, institutional capital and regulatory reforms. JHS provides
               integrated advisory that spans transaction structuring, tax optimisation,
               regulatory compliance and ongoing asset management support helping clients
-              navigate complexity and unlock value at every stage of the real estate lifecycle.
+              navigate the stages of the real estate lifecycle.
             </p>
             <a href="/contact" className="re-btn re-btn--solid">
               Talk to Our Experts <ArrowUpRight size={15} />
@@ -156,14 +156,13 @@ export default function RealEstate() {
       <section className="re-why container" ref={whyRef}>
         <div className="re-why__inner">
           <div className="re-why__left">
-            <span className="re-tag">Why JHS</span>
-            <h2 className="re-why__title">The JHS Advantage in Real Estate</h2>
+            <span className="re-tag">Experience</span>
+            <h2 className="re-why__title">Our Work in Real Estate</h2>
             <p className="re-why__sub">
-              We combine sector-specific regulatory knowledge with transaction
-              experience to deliver outcomes that matter.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             {/* <a href="/contact" className="re-btn re-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a> */}
           </div>
           <ul className="re-why__list">
@@ -179,21 +178,6 @@ export default function RealEstate() {
 
 
       <SectorEngagement sectorKey="RealEstate" sectorLabel="Real Estate" />
-      {/* ── CTA ── */}
-      <section className="re-cta container">
-        <div className="re-cta__inner">
-          <div className="re-cta__content">
-            <p className="re-cta__eyebrow">Get Started</p>
-            <h2 className="re-cta__title">Ready to unlock value in your real estate portfolio?</h2>
-            <p className="re-cta__sub">
-              Speak with a JHS real estate specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="re-btn re-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

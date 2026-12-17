@@ -144,7 +144,7 @@ export default function SectorEngagement({ sectorKey, sectorLabel }: SectorEngag
                       )}
                     </div>
                   )}
-                  <a
+                  {person.linkedin && <a
                     href={person.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -152,14 +152,14 @@ export default function SectorEngagement({ sectorKey, sectorLabel }: SectorEngag
                     aria-label={`${person.name} on LinkedIn`}
                   >
                     <IconLinkedIn /> Connect
-                  </a>
+                  </a>}
                 </div>
               </div>
             ))}
           </div>
 
           <div className="se-experts__footer">
-            <Link to="/know-us/leadership" className="se-btn se-btn--link">
+            <Link to="/about/leadership" className="se-btn se-btn--link">
               Meet the Full Team <ArrowUpRight size={14} />
             </Link>
           </div>
@@ -169,7 +169,7 @@ export default function SectorEngagement({ sectorKey, sectorLabel }: SectorEngag
       {/* ── CASE STUDIES ── */}
       <section className="se-cases container">
         <div className="se-section-hd">
-          <span className="se-tag">Proven Impact</span>
+          <span className="se-tag">Illustrative Work</span>
           <h2 className="se-section-hd__title">Case Studies in {sectorLabel}</h2>
         </div>
 

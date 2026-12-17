@@ -246,8 +246,7 @@ export default function DataGovernanceRule6() {
                         {/* Author Bio */}
                         <div style={styles.authorBio}>
                             <p style={styles.bioText}>
-                                <strong>Huzeifa Unwala</strong> is a senior professional leader deeply engaged with India's 
-                                evolving data governance landscape.
+                                <strong>Huzeifa Unwala</strong> is the author of this briefing.
                             </p>
                             <p style={styles.bioTitle}>Founder & Senior Partner | JHS</p>
                         </div>
@@ -256,8 +255,7 @@ export default function DataGovernanceRule6() {
                         <div style={styles.disclaimer}>
                             <h4 style={styles.disclaimerTitle}>09 · DISCLAIMER</h4>
                             <p style={styles.disclaimerText}>
-                                This briefing is intended for senior leadership distribution only and is strictly private 
-                                and confidential. The content represents professional insights and strategic perspectives 
+                                This briefing contains general professional insights and perspectives 
                                 on India's data protection landscape and should not be construed as legal advice. 
                                 Organizations should consult with qualified legal and compliance professionals for 
                                 specific guidance on DPDP Act implementation.

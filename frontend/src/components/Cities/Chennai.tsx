@@ -104,7 +104,7 @@ export default function Chennai() {
         <div className="chn-hero__content">
           {/* <span className="chn-hero__eyebrow">JHS</span> */}
           <h1 className="chn-hero__title">Chennai</h1>
-          <p className="chn-hero__sub">Gateway to South India &amp; Regional Financial Centre</p>
+          <p className="chn-hero__sub">South India Regional Office</p>
         </div>
         <div className="chn-hero__card">
           <div className="chn-hero__card-left">
@@ -121,7 +121,7 @@ export default function Chennai() {
 
       <div className="chn-ribbon">
         <div className="chn-ribbon__inner">
-          {([['2', 'Expert Partners'], ['3', 'Sectors Served'], ['7', 'Specialisations'], ['1', 'Chennai Offices']] as [string, string][]).map(([num, lbl]) => (
+          {([['2', 'Partners'], ['3', 'Sectors Served'], ['7', 'Specialisations'], ['1', 'Chennai Offices']] as [string, string][]).map(([num, lbl]) => (
             <div key={lbl} className="chn-ribbon__item"><span className="chn-ribbon__num">{num}</span><span className="chn-ribbon__lbl">{lbl}</span></div>
           ))}
         </div>
@@ -132,7 +132,7 @@ export default function Chennai() {
             <div className="chn-section-hdr">
               <span className="chn-section-hdr__tag">Our Team</span>
               <h2 className="chn-section-hdr__title">Chennai Partners</h2>
-              <p className="chn-section-hdr__sub">Meet the leaders driving excellence across audit, tax, advisory, and assurance in Chennai.</p>
+              <p className="chn-section-hdr__sub">Partners and team members for audit, tax, advisory and assurance in Chennai.</p>
             </div>
             <div className="chn-partners-grid">
               {PARTNERS.map(p => (
@@ -192,7 +192,7 @@ export default function Chennai() {
                         </div>
                       )}
                     </div>
-                    <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="chn-pc-btn chn-pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>
+                    {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="chn-pc-btn chn-pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>}
                   </div>
                 </div>
               ))}
@@ -209,7 +209,7 @@ export default function Chennai() {
                 <h2 className="chn-specials-title">We Specialise In</h2>
                 <p className="chn-specials-body">From GST compliance to concurrent bank audits, our Chennai team brings specialised depth across financial services and real estate sectors.</p>
                 <div className="chn-specials-accent-line" />
-                <p className="chn-specials-note">Each specialisation is backed by certified professionals with real-world project experience.</p>
+                <p className="chn-specials-note">Specialisations are listed from the profiles of our partners and team.</p>
               </div>
               <div className="chn-specials-right">
                 <div className="chn-specials-grid">
@@ -231,7 +231,7 @@ export default function Chennai() {
           <div className="chn-section-hdr">
             <span className="chn-section-hdr__tag">Industries</span>
             <h2 className="chn-section-hdr__title">Sectors Served</h2>
-            <p className="chn-section-hdr__sub">Deep domain expertise across Tamil Nadu's most dynamic industries — built through years of hands-on client engagement.</p>
+            <p className="chn-section-hdr__sub">Experience across industries in Tamil Nadu through client engagements.</p>
           </div>
           <div className="chn-sectors-grid">
             {SECTORS.map((s, i) => (
@@ -303,50 +303,47 @@ export default function Chennai() {
       <section className="city-cs-section">
         <div className="chn-container">
           <div className="chn-section-hdr">
-            <span className="chn-section-hdr__tag">Case Studies</span>
-            <h2 className="chn-section-hdr__title">Success Stories</h2>
-            <p className="chn-section-hdr__sub">Real impact delivered for clients across Chennai — from auto ancillary audits to export compliance and manufacturing GST restructuring.</p>
+            <span className="chn-section-hdr__tag">Illustrative Work</span>
+            <h2 className="chn-section-hdr__title">Examples of Our Work</h2>
+            <p className="chn-section-hdr__sub">Examples of the kind of work handled by our team in Chennai. Details are generalised and no client is identified.</p>
           </div>
           <div className="city-cs-grid">
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Statutory Audit</span>
-              <h3 className="city-cs-card__title">Audit for a Tier-1 Auto Ancillary Supplier</h3>
-              <p className="city-cs-card__body">Conducted a comprehensive statutory audit for a Tier-1 auto ancillary company supplying to major OEMs, strengthening cost accounting and inventory valuation processes.</p>
+              <h3 className="city-cs-card__title">Audit for an Automotive Components Manufacturer</h3>
+              <p className="city-cs-card__body">Statutory audit with a focus on cost accounting and inventory valuation.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Auto Ancillary</span>
-                <span className="city-cs-card__result">Clean audit report delivered</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Export Compliance</span>
-              <h3 className="city-cs-card__title">FEMA & RBI Compliance for an IT Exporter</h3>
-              <p className="city-cs-card__body">Regularised accumulated FEMA non-compliances for a Chennai-based software exporter and established a robust ECB and bank account reporting framework going forward.</p>
+              <h3 className="city-cs-card__title">FEMA and RBI Compliance Review for a Software Exporter</h3>
+              <p className="city-cs-card__body">Review of FEMA compliance and reporting for a software exporter, including ECB and bank account reporting requirements.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">IT / Software</span>
-                <span className="city-cs-card__result">FEMA compounding resolved</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">GST Advisory</span>
-              <h3 className="city-cs-card__title">GST Restructuring for a Manufacturing Conglomerate</h3>
-              <p className="city-cs-card__body">Restructured inter-unit GST billing and ITC allocation for a Chennai manufacturing group, eliminating blocked credit and reducing the effective tax burden across entities.</p>
+              <h3 className="city-cs-card__title">GST Review for a Manufacturing Group</h3>
+              <p className="city-cs-card__body">Review of inter-unit GST billing and input tax credit allocation across the entities of a manufacturing group.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Manufacturing</span>
-                <span className="city-cs-card__result">₹2.4Cr in tax savings</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ══ RFP CTA ══ */}
+      {/* ══ Office enquiry ══ */}
       <section className="city-rfp-section">
         <div className="city-rfp-inner">
           <div className="city-rfp-text">
-            <h2 className="city-rfp-title">Ready to Work With Us?</h2>
-            <p className="city-rfp-sub">Submit a Request for Proposal and our Chennai team will respond within 24 hours.</p>
+            <h2 className="city-rfp-title">Contact this office</h2>
+            <p className="city-rfp-sub">Send a proposal enquiry to our Chennai team.</p>
           </div>
-          <a href="/approval-for-proposal" className="city-rfp-btn">Request for Proposal</a>
+          <a href="/request-proposal" className="city-rfp-btn">Proposal Enquiry</a>
         </div>
       </section>
 

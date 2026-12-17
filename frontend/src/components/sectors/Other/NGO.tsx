@@ -41,9 +41,9 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep expertise in FCRA compliance, MHA reporting and foreign fund management',
-  'Specialist knowledge of Section 12AB, 80G and CSR regulatory frameworks',
-  'Trusted by international NGOs, bilateral aid recipients and Indian foundations',
+  'Experience in FCRA compliance, MHA reporting and foreign fund management',
+  'Knowledge of Section 12AB, 80G and CSR regulatory frameworks',
+  'Services for international NGOs, bilateral aid recipients and Indian foundations',
   'Grant accounting and utilisation certificate capability for diverse donor types',
   'Sensitive and confidential advisory aligned with the mission of each organisation',
 ]
@@ -90,7 +90,7 @@ export default function NGO() {
           <p className="ngo-hero__sub">
             Specialist audit, tax, and regulatory compliance advisory for
             non-governmental organisations, charitable trusts and Section 8
-            companies built on deep expertise in FCRA, 12AB and CSR frameworks.
+            companies covering FCRA, 12AB and CSR frameworks.
           </p>
           {/* <div className="ngo-hero__stats">
             {STATS.map((s) => (
@@ -157,15 +157,13 @@ export default function NGO() {
       <section className="ngo-why container" ref={whyRef}>
         <div className="ngo-why__inner">
           <div className="ngo-why__left">
-            <span className="ngo-tag">Why JHS</span>
-            <h2 className="ngo-why__title">The JHS Advantage for NGOs</h2>
+            <span className="ngo-tag">Experience</span>
+            <h2 className="ngo-why__title">Our Work for NGOs</h2>
             <p className="ngo-why__sub">
-              We understand that compliance is in service of the mission
-              and we deliver advisory that protects organisations so they
-              can focus on the work that matters.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="ngo-btn ngo-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="ngo-why__list">
@@ -181,21 +179,6 @@ export default function NGO() {
 
 
       <SectorEngagement sectorKey="NGO" sectorLabel="NGO" />
-      {/* ── CTA ── */}
-      <section className="ngo-cta container">
-        <div className="ngo-cta__inner">
-          <div className="ngo-cta__content">
-            <p className="ngo-cta__eyebrow">Get Started</p>
-            <h2 className="ngo-cta__title">Ready to protect your organisation's compliance?</h2>
-            <p className="ngo-cta__sub">
-              Speak with a JHS NGO specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="ngo-btn ngo-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

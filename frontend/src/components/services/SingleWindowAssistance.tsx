@@ -68,7 +68,7 @@ const SingleWindowAssistance: React.FC = () => {
     {
       icon: <FileCheck size={28} />,
       title: 'Regulatory Compliance',
-      description: 'Expert guidance on all statutory and regulatory requirements for your business.',
+      description: 'Guidance on statutory and regulatory requirements for your business.',
     },
     {
       icon: <Building2 size={28} />,
@@ -77,13 +77,13 @@ const SingleWindowAssistance: React.FC = () => {
     },
     {
       icon: <Clock size={28} />,
-      title: 'Fast-Track Processing',
-      description: 'Streamlined workflows ensuring quick turnaround times for all applications.',
+      title: 'Application Tracking',
+      description: 'Structured workflows for preparing and tracking applications.',
     },
     {
       icon: <Shield size={28} />,
-      title: 'End-to-End Support',
-      description: 'From document preparation to final approval — we handle everything.',
+      title: 'Document to Approval',
+      description: 'Support from document preparation to final approval.',
     },
   ]
 
@@ -121,8 +121,8 @@ const SingleWindowAssistance: React.FC = () => {
             Single Window <em>Assistance</em>
           </h1>
           <p className="swa-hero__sub">
-            Your one-stop solution for all business regulatory, licensing, and compliance needs.
-            We simplify government interactions so you can focus on growing your business.
+            Assistance with business regulatory, licensing and compliance requirements,
+            including interactions with government departments.
           </p>
           {/* <div className="swa-hero__cta">
             <button className="swa-btn swa-btn--primary">
@@ -141,14 +141,14 @@ const SingleWindowAssistance: React.FC = () => {
       ══════════════════════════════════════ */}
       <section className="swa-features container" ref={featuresRef}>
         <div className="swa-section-header">
-          <span className="swa-section-tag">Why Choose Us</span>
+          <span className="swa-section-tag">Our Support</span>
           <h2 className="swa-section-title">
             Comprehensive Support, <br />
-            <span className="swa-accent">Seamless Experience</span>
+            <span className="swa-accent">One Point of Contact</span>
           </h2>
           <p className="swa-section-sub">
-            We provide end-to-end assistance across all regulatory touchpoints,
-            ensuring your business stays compliant and competitive.
+            Assistance across the regulatory requirements that apply to your business,
+            coordinated through one team.
           </p>
         </div>
 
@@ -224,42 +224,6 @@ const SingleWindowAssistance: React.FC = () => {
       {/* ══════════════════════════════════════
           CTA SECTION
       ══════════════════════════════════════ */}
-      <section className="swa-cta">
-        <div className="container">
-          <div className="swa-cta__inner">
-            <div className="swa-cta__content">
-              <h2 className="swa-cta__title">Ready to Simplify Your Compliance?</h2>
-              <p className="swa-cta__sub">
-                Get in touch with our experts today for a free consultation.
-              </p>
-              {/* <div className="swa-cta__buttons">
-                <button className="swa-btn swa-btn--light">
-                  <Mail size={14} />
-                  info@jhsassociates.com
-                </button>
-                <button className="swa-btn swa-btn--light">
-                  <PhoneCall size={14} />
-                  +91 98765 43210
-                </button>
-              </div> */}
-            </div>
-            <div className="swa-cta__stats">
-              <div className="swa-stat">
-                <span className="swa-stat__number">1,000+</span>
-                <span className="swa-stat__label">Businesses Served</span>
-              </div>
-              <div className="swa-stat">
-                <span className="swa-stat__number">98%</span>
-                <span className="swa-stat__label">Success Rate</span>
-              </div>
-              <div className="swa-stat">
-                <span className="swa-stat__number">45+</span>
-                <span className="swa-stat__label">Years of Excellence</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

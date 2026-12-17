@@ -60,7 +60,7 @@ export const CASE_STUDIES = [
     sector: 'Payment System',
     category: 'Audit',
     scope:
-      'Undertaking comprehensive vendor audit for a payment bank — covering vendor master creation controls, voucher duplication controls, and detection of unauthorised payments using data analytics (CAAT).',
+      'Undertaking comprehensive vendor audit for a financial services organisation — covering vendor master creation controls, voucher duplication controls, and detection of unauthorised payments using data analytics (CAAT).',
     image: IMAGES.audit,
     approach: [  
       'Developing checklist of data analytics to be executed',
@@ -90,7 +90,7 @@ export const CASE_STUDIES = [
     sector: 'Healthcare',
     category: 'Audit',
     scope:
-      'Providing absolute control to management over Fixed Assets through physical verification & tagging of assets and building a Fixed Assets Register that tallies with books for Hospital & Healthcare Institutions.',
+      'Helping management control Fixed Assets through physical verification & tagging of assets and building a Fixed Assets Register that tallies with books for Hospital & Healthcare Institutions.',
     image: IMAGES.operations,
     approach: [
       'Study of existing SOP & Fixed Assets Register (FAR)',
@@ -147,11 +147,11 @@ export const CASE_STUDIES = [
   // ── 5 ──────────────────────────────────────────────────────────────────────
   {
     id: 'governance-of-risk-media',
-    title: 'Governance of Risk — Local Search Engine & Media',
+    title: 'Governance of Risk — Media & Technology Company',
     sector: 'Media & Technology',
     category: 'Risk & Governance',
     scope:
-      'Implementing Governance Policies & Enterprise Risk Management for a Local Search Engine and Media company, covering ethical conduct policies, board charters, insider trading policy, and a top-10 risk framework.',
+      'Implementing Governance Policies & Enterprise Risk Management for a media and technology company, covering ethical conduct policies, board charters, insider trading policy, and a top-10 risk framework.',
     image: IMAGES.media,
     approach: [
       'Research on global best practices & regulatory requirements',
@@ -201,7 +201,7 @@ export const CASE_STUDIES = [
     sector: 'IT & Regulatory',
     category: 'Risk & Governance',
     scope:
-      'Conducting a strategic Pricing & Cost Review for an IT & Quasi Regulatory Agency, analysing existing products, pricing policies, and competition to deliver a comprehensive strategic report.',
+      'Conducting a strategic Pricing & Cost Review for a technology services organisation, analysing existing products, pricing policies, and competition to deliver a comprehensive strategic report.',
     image: IMAGES.finance,
     approach: [
       'Understanding existing products, pricing policies and competition',

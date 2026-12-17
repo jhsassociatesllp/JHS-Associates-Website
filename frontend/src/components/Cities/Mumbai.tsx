@@ -222,7 +222,7 @@ export default function Mumbai() {
       {/* ══ STATS RIBBON ══ */}
       <div className="mum-ribbon">
         <div className="mum-ribbon__inner">
-          {([['9', 'Expert Partners'], ['7', 'Sectors Served'], ['13', 'Specialisations'], ['4', 'Mumbai Offices']] as [string, string][]).map(([num, lbl]) => (
+          {([['9', 'Partners'], ['7', 'Sectors Served'], ['13', 'Specialisations'], ['4', 'Mumbai Offices']] as [string, string][]).map(([num, lbl]) => (
             <div key={lbl} className="mum-ribbon__item">
               <span className="mum-ribbon__num">{num}</span>
               <span className="mum-ribbon__lbl">{lbl}</span>
@@ -237,7 +237,7 @@ export default function Mumbai() {
           <div className="mum-section-hdr">
             <span className="mum-section-hdr__tag">Our Team</span>
             <h2 className="mum-section-hdr__title">Mumbai Partners</h2>
-            <p className="mum-section-hdr__sub">Meet the leaders driving excellence across audit, tax, advisory, and assurance in Mumbai.</p>
+            <p className="mum-section-hdr__sub">Partners and team members for audit, tax, advisory and assurance in Mumbai.</p>
           </div>
           <div className="mum-partners-grid">
             {PARTNERS.map(p => (
@@ -309,7 +309,7 @@ export default function Mumbai() {
                       </div>
                     )}
                   </div>
-                  <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="pc-btn pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>
+                  {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="pc-btn pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>}
                 </div>
               </div>
             ))}
@@ -324,9 +324,9 @@ export default function Mumbai() {
             <div className="mum-specials-left">
               <span className="mum-section-hdr__tag mum-section-hdr__tag--white">Expertise</span>
               <h2 className="mum-specials-title">We Specialise In</h2>
-              <p className="mum-specials-body">From cutting-edge cyber assurance to niche social-sector audits, our Mumbai team brings a breadth of specialised capabilities unmatched in the region.</p>
+              <p className="mum-specials-body">From cyber assurance to social-sector audits, the specialised services available through our Mumbai office.</p>
               <div className="mum-specials-accent-line" />
-              <p className="mum-specials-note">Each specialisation is backed by certified professionals with real-world project experience.</p>
+              <p className="mum-specials-note">Specialisations are listed from the profiles of our partners and team.</p>
             </div>
             <div className="mum-specials-right">
               <div className="mum-specials-grid">
@@ -348,7 +348,7 @@ export default function Mumbai() {
           <div className="mum-section-hdr">
             <span className="mum-section-hdr__tag">Industries</span>
             <h2 className="mum-section-hdr__title">Sectors Served</h2>
-            <p className="mum-section-hdr__sub">Deep domain expertise across Mumbai's most dynamic industries built through years of hands on client engagement.</p>
+            <p className="mum-section-hdr__sub">Experience across industries in Mumbai through client engagements.</p>
           </div>
           <div className="mum-sectors-grid">
             {SECTORS.map((s, i) => (
@@ -423,50 +423,47 @@ export default function Mumbai() {
       <section className="city-cs-section">
         <div className="mum-container">
           <div className="mum-section-hdr">
-            <span className="mum-section-hdr__tag">Case Studies</span>
-            <h2 className="mum-section-hdr__title">Success Stories</h2>
-            <p className="mum-section-hdr__sub">Real impact delivered for clients across Mumbai — from audit and compliance to strategic advisory and risk frameworks.</p>
+            <span className="mum-section-hdr__tag">Illustrative Work</span>
+            <h2 className="mum-section-hdr__title">Examples of Our Work</h2>
+            <p className="mum-section-hdr__sub">Examples of the kind of work handled by our team in Mumbai. Details are generalised and no client is identified.</p>
           </div>
           <div className="city-cs-grid">
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Audit & Assurance</span>
-              <h3 className="city-cs-card__title">Statutory Audit for a Leading NBFC</h3>
-              <p className="city-cs-card__body">Delivered end-to-end statutory audit services, identifying critical control gaps and ensuring full RBI compliance within a tight regulatory timeline.</p>
+              <h3 className="city-cs-card__title">Statutory Audit for an NBFC</h3>
+              <p className="city-cs-card__body">Statutory audit of a non-banking finance company, including review of internal controls and RBI reporting requirements.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">BFSI</span>
-                <span className="city-cs-card__result">30% reduction in compliance risk</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Tax Advisory</span>
-              <h3 className="city-cs-card__title">GST Restructuring for a Manufacturing Group</h3>
-              <p className="city-cs-card__body">Redesigned the GST input credit chain for a multi-entity manufacturing group, unlocking significant working capital and eliminating prior exposure.</p>
+              <h3 className="city-cs-card__title">GST Review for a Manufacturing Group</h3>
+              <p className="city-cs-card__body">Review of the GST input tax credit process across the entities of a manufacturing group.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Manufacturing</span>
-                <span className="city-cs-card__result">₹2Cr+ in recovered ITC</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Risk & Governance</span>
-              <h3 className="city-cs-card__title">IFC Framework for a Listed Real Estate Developer</h3>
-              <p className="city-cs-card__body">Built and implemented a robust Internal Financial Controls framework from scratch, meeting SEBI listing obligations with zero audit observations.</p>
+              <h3 className="city-cs-card__title">IFC Framework for a Listed Real Estate Company</h3>
+              <p className="city-cs-card__body">Design and documentation of an Internal Financial Controls framework for a listed real estate company, aligned to SEBI listing requirements.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Real Estate</span>
-                <span className="city-cs-card__result">Zero SEBI audit observations</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ══ RFP CTA ══ */}
+      {/* ══ Office enquiry ══ */}
       <section className="city-rfp-section">
         <div className="city-rfp-inner">
           <div className="city-rfp-text">
-            <h2 className="city-rfp-title">Ready to Work With Us?</h2>
-            <p className="city-rfp-sub">Submit a Request for Proposal and our Mumbai team will respond within 24 hours.</p>
+            <h2 className="city-rfp-title">Contact this office</h2>
+            <p className="city-rfp-sub">Send a proposal enquiry to our Mumbai team.</p>
           </div>
-          <a href="/approval-for-proposal" className="city-rfp-btn">Request for Proposal</a>
+          <a href="/request-proposal" className="city-rfp-btn">Proposal Enquiry</a>
         </div>
       </section>
 

@@ -41,7 +41,7 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'CISA-certified professionals with deep ERP and enterprise IT audit experience',
+  'CISA-certified professionals with ERP and enterprise IT audit experience',
   'Specialist CAAT capability for large volume data analysis and fraud detection',
   'Regulatory IT compliance expertise across RBI, SEBI, IRDAI and DPDPA',
   'SOX IT controls testing experience for listed companies and MNC subsidiaries',
@@ -89,8 +89,7 @@ export default function ITSystemAudit() {
           <h1 className="it-hero__title">IT System<br /><span>Audit</span></h1>
           <p className="it-hero__sub">
             Specialist IT audit, cybersecurity assessment and technology controls
-            advisory for enterprises built on CISA certified expertise and
-            deep knowledge of Indian regulatory IT compliance frameworks.
+            advisory for enterprises delivered by CISA-certified professionals, covering Indian regulatory IT compliance frameworks.
           </p>
           {/* <div className="it-hero__stats">
             {STATS.map((s) => (
@@ -158,15 +157,13 @@ export default function ITSystemAudit() {
       <section className="it-why container" ref={whyRef}>
         <div className="it-why__inner">
           <div className="it-why__left">
-            <span className="it-tag">Why JHS</span>
-            <h2 className="it-why__title">The JHS Advantage in IT System Audit</h2>
+            <span className="it-tag">Experience</span>
+            <h2 className="it-why__title">Our Work in IT System Audit</h2>
             <p className="it-why__sub">
-              We bridge the gap between technology and assurance combining
-              CISA-certified expertise with deep regulatory knowledge to deliver
-              IT audit that boards and regulators trust.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="it-btn it-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="it-why__list">
@@ -182,21 +179,6 @@ export default function ITSystemAudit() {
 
 
       <SectorEngagement sectorKey="ITSystemAudit" sectorLabel="IT System Audit" />
-      {/* ── CTA ── */}
-      <section className="it-cta container">
-        <div className="it-cta__inner">
-          <div className="it-cta__content">
-            <p className="it-cta__eyebrow">Get Started</p>
-            <h2 className="it-cta__title">Ready to strengthen your IT controls?</h2>
-            <p className="it-cta__sub">
-              Speak with a JHS IT audit specialist and get a tailored assessment proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="it-btn it-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

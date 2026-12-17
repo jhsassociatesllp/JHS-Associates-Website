@@ -53,7 +53,7 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Compliance Calendar 2026", description: "Every statutory due date, month by month", href: '/compliance-calendar-2026' },
       { label: "Newsletters", description: "Subscribe to our weekly digest", href: '/newsletters' },
       { label: "Podcasts", description: "Audio Insights on the go", href: '/podcasts' },
-      { label: "Events", description: "Excellencia, Knowledge Setu & more — register to join", href: '/events' },
+      { label: "Events", description: "Knowledge sessions and more — register to join", href: '/events' },
     ],
   },
 
@@ -155,31 +155,16 @@ const NAV_ITEMS: NavItem[] = [
   },
 
   {
-    id: "knowus",
-    label: "Know Us",
-    subLabel: "Know Us",
-    subDesc: "Discover who we are what we stand for and how we work.",
+    id: "about",
+    label: "About JHS",
+    subLabel: "About JHS",
+    subDesc: "The firm, its offices, people and careers.",
     subItems: [
-      { label: "Our Story", description: "History & Founding Vision", href: "/know-us/our-story" },
-      { label: "Mission & Vision", description: "What drives us", href: "/know-us/mission-vision" },
-      // { label: "Leadership", description: "Meet the partners", href: "/know-us/leadership" },
-      // { label: "Culture", description: "Our values & ways of working", href: "/know-us/culture" },
-      // { label: "Partnerships", description: "Strategic alliances & networks", href: "/know-us/partnerships" },
-      // { label: "Awards", description: "Recognition & accolades", href: "/know-us/awards" },
-    ],
-  },
-  {
-    id: "aboutus",
-    label: "About Us",
-    subLabel: "About Us",
-    subDesc: "JHS your trusted partners in finance.",
-    subItems: [
-      // { label: "Company Overview", description: "Who we are", href: '/about/company-overview' },
-      { label: "Our Offices", description: "Mumbai, Delhi, Bangalore & more", href: '/about/our-offices' },
-      // { label: "Global Presence", description: "Our international footprint", href: '/about/global-presence' },
-      { label: "Leadership Team", description: "Governance Council, Partners & Advisory Board Members", href: '/about/leadership' },
-      { label: "Careers", description: "Join our growing team", href: '/about/careers' },
-      // { label: "CSR", description: "Our social responsibility", href: '/about/csr' },
+      { label: "Our Story", description: "History since 1981", href: '/about/our-story' },
+      { label: "Mission & Vision", description: "What guides our work", href: '/about/mission-vision' },
+      { label: "Leadership Team", description: "Governance Council, Partners & Advisors", href: '/about/leadership' },
+      { label: "Our Offices", description: "14 offices across India", href: '/about/our-offices' },
+      { label: "Careers", description: "Open positions", href: '/about/careers' },
     ],
   },
   {
@@ -189,7 +174,7 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     id: "book-appointment",
-    label: "Book Appointment",
+    label: "Appointments",
     href: '/book-appointment',
   },
 ];
@@ -271,13 +256,13 @@ const Navbar = () => {
     };
   }, []);
 
-  const openMenu = () => {
+  const openMenu = (section = 'insights') => {
     if (closeTimer.current) {
       clearTimeout(closeTimer.current);
       closeTimer.current = null;
     }
-    setActiveId('insights');
-    setSelectedId('insights');
+    setActiveId(section);
+    setSelectedId(section);
     setMobileState({ view: 'root' });
     setMenuOpen(true);
   };
@@ -357,13 +342,13 @@ const Navbar = () => {
     <>
       {/* ══════════════ TOP NAVBAR ══════════════ */}
       <header
-        className={`nb ${scrolled ? "nb--scrolled" : ""} ${menuOpen ? "nb--open" : ""} ${hidden ? "nb--hidden" : ""}`}
+        className={`nb ${isHome ? "nb--home" : ""} ${scrolled ? "nb--scrolled" : ""} ${menuOpen ? "nb--open" : ""} ${hidden ? "nb--hidden" : ""}`}
       >
         <div className="nb__left">
           <button
             ref={burgerRef}
             className={`nb__burger ${menuOpen ? "nb__burger--open" : ""}`}
-            onClick={menuOpen ? closeMenu : openMenu}
+            onClick={menuOpen ? closeMenu : () => openMenu()}
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
           >
@@ -402,7 +387,7 @@ const Navbar = () => {
         {/* ── Modal top bar ── */}
         {/* <div className="mega__topbar">
           <div className="mega__topbar-search">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mega__search-ic">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mega__search-ic">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
@@ -444,7 +429,7 @@ const Navbar = () => {
                         onMouseEnter={() => handleNavHover(item.id)}
                       >
                         <span className="mega__nav-label">{item.label}</span>
-                        <svg
+                        <svg aria-hidden="true"
                           className={`mega__nav-arr ${activeId === item.id && item.inlineExpand ? "mega__nav-arr--down" : ""}`}
                           width="14" height="14"
                           viewBox="0 0 24 24" fill="none"
@@ -473,9 +458,9 @@ const Navbar = () => {
               {isInline && (
                 <div className="mega__right-panel mega__right-panel--vis">
                   <div className="mega__right-hdr">
-                    <h2 className="mega__right-title">
+                    <p className="mega__right-title">
                       {activeNavItem.id === 'services' ? 'Our Services' : 'Our Sectors'}
-                    </h2>
+                    </p>
                     <p className="mega__right-desc">
                       {activeNavItem.subDesc}
                     </p>
@@ -484,7 +469,7 @@ const Navbar = () => {
 
                   {activeNavItem.subItems?.map((group) => (
                     <div key={group.label} className="mega__group">
-                      <h3 className="mega__group-title">{group.label}</h3>
+                      <p className="mega__group-title">{group.label}</p>
                       <div className="mega__simple-grid">
                         {(group.children ?? []).map((item) => (
                           <div key={item.label} className="mega__simple-item">
@@ -494,12 +479,12 @@ const Navbar = () => {
                                 className="mega__simple-link"
                                 onClick={closeMenu}
                               >
-                                <h4>{item.label}</h4>
+                                <span className="mega__simple-title">{item.label}</span>
                                 {item.description && <p>{item.description}</p>}
                               </Link>
                             ) : (
                               <div className="mega__simple-link">
-                                <h4>{item.label}</h4>
+                                <span className="mega__simple-title">{item.label}</span>
                                 {item.description && <p>{item.description}</p>}
                               </div>
                             )}
@@ -515,9 +500,9 @@ const Navbar = () => {
               {!isInline && (
                 <div className={`mega__right-panel ${rightChildren ? "mega__right-panel--vis" : ""}`}>
                   {/* Heading */}
-                  {rightTitle && (
+                  {rightTitle && activeNavItem.subItems && (
                     <div className="mega__right-hdr">
-                      <h2 className="mega__right-title">{rightTitle}</h2>
+                      <p className="mega__right-title">{rightTitle}</p>
                       {rightDesc && (
                         <p className="mega__right-desc">{rightDesc}</p>
                       )}
@@ -540,12 +525,12 @@ const Navbar = () => {
                               className="mega__simple-link"
                               onClick={closeMenu}
                             >
-                              <h4>{item.label}</h4>
+                              <span className="mega__simple-title">{item.label}</span>
                               {item.description && <p>{item.description}</p>}
                             </Link>
                           ) : (
                             <div className="mega__simple-link">
-                              <h4>{item.label}</h4>
+                              <span className="mega__simple-title">{item.label}</span>
                               {item.description && <p>{item.description}</p>}
                             </div>
                           )}
@@ -579,7 +564,7 @@ const Navbar = () => {
                     </>
                   ) : (
                     <button type="button" className="mega__mobile-account-btn" onClick={() => { openAuthModal(); closeMenu(); }}>
-                      <User size={14} /> Log In / Sign Up
+                      <User size={14} /> Account Login / Sign Up
                     </button>
                   )}
                 </div>
@@ -600,7 +585,7 @@ const Navbar = () => {
                           onClick={() => setMobileState({ view: 'l1', l1Id: item.id })}
                         >
                           <span>{item.label}</span>
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <polyline points="9 18 15 12 9 6" />
                           </svg>
                         </button>
@@ -614,12 +599,12 @@ const Navbar = () => {
               <div className="mega__mobile-panel">
                 <div className="mega__mobile-hdr">
                   <button className="mega__mobile-back" onClick={() => setMobileState({ view: 'root' })}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <polyline points="15 18 9 12 15 6" />
                     </svg>
                     Back
                   </button>
-                  <h3>{mobileActiveL1.label}</h3>
+                  <p className="mega__mobile-title">{mobileActiveL1.label}</p>
                 </div>
                 <ul className="mega__mobile-sublist">
                   {mobileL1Items.map((sub) => (
@@ -630,7 +615,7 @@ const Navbar = () => {
                           onClick={() => setMobileState({ view: 'l2', l1Id: mobileState.l1Id, l2Label: sub.label })}
                         >
                           <span>{sub.label}</span>
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <polyline points="9 18 15 12 9 6" />
                           </svg>
                         </button>
@@ -649,12 +634,12 @@ const Navbar = () => {
               <div className="mega__mobile-panel">
                 <div className="mega__mobile-hdr">
                   <button className="mega__mobile-back" onClick={() => setMobileState({ view: 'l1', l1Id: mobileState.l1Id })}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <polyline points="15 18 9 12 15 6" />
                     </svg>
                     Back
                   </button>
-                  <h3>{mobileState.l2Label}</h3>
+                  <p className="mega__mobile-title">{mobileState.l2Label}</p>
                 </div>
                 <ul className="mega__mobile-sublist">
                   {mobileL2Items.map((child) => (

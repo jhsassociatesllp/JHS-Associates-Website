@@ -47,11 +47,11 @@ const STATS: { num: string; label: string }[] = [
 ]
 
 const WHY = [
-  'Deep understanding of PSC, NELP, HELP, and DSF contract structures',
-  'Specialist knowledge of DGH reporting, cost recovery and profit petroleum',
+  'Understanding of PSC, NELP, HELP, and DSF contract structures',
+  'Knowledge of DGH reporting, cost recovery and profit petroleum',
   'Experienced across upstream exploration, refining and distribution segments',
   'Integrated tax, audit and regulatory compliance delivery',
-  'Trusted by both Indian public sector undertakings and private operators',
+  'Services for Indian public sector undertakings and private operators',
 ]
 
 export default function OilAndGasIndustry() {
@@ -95,8 +95,7 @@ export default function OilAndGasIndustry() {
           <h1 className="og-hero__title">Oil &amp; Gas<br /><span>Industry</span></h1>
           <p className="og-hero__sub">
             Specialised financial, tax, and compliance advisory for oil &amp; gas
-            operators, refiners, and distribution companies built on deep knowledge
-            of PSC contracts, DGH regulations and sector specific accounting.
+            operators, refiners, and distribution companies covering PSC contracts, DGH regulations and sector specific accounting.
           </p>
           <div className="og-hero__stats">
             {STATS.map((s) => (
@@ -162,14 +161,13 @@ export default function OilAndGasIndustry() {
       <section className="og-why container" ref={whyRef}>
         <div className="og-why__inner">
           <div className="og-why__left">
-            <span className="og-tag">Why JHS</span>
-            <h2 className="og-why__title">The JHS Advantage in Oil &amp; Gas</h2>
+            <span className="og-tag">Experience</span>
+            <h2 className="og-why__title">Our Work in Oil &amp; Gas</h2>
             <p className="og-why__sub">
-              We understand the commercial, contractual and regulatory complexity
-              of India's oil &amp; gas industry and deliver advisory that keeps pace with it.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="og-btn og-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="og-why__list">
@@ -185,21 +183,6 @@ export default function OilAndGasIndustry() {
 
 
       <SectorEngagement sectorKey="OilAndGasIndustry" sectorLabel="Oil & Gas" />
-      {/* ── CTA ── */}
-      <section className="og-cta container">
-        <div className="og-cta__inner">
-          <div className="og-cta__content">
-            <p className="og-cta__eyebrow">Get Started</p>
-            <h2 className="og-cta__title">Ready to power your compliance forward?</h2>
-            <p className="og-cta__sub">
-              Speak with a JHS oil &amp; gas specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="og-btn og-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

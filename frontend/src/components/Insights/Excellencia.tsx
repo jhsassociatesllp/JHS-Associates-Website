@@ -56,7 +56,7 @@ export default function Excellencia() {
         setEntries(Array.isArray(data) ? data : [])
       } catch (err) {
         console.error('[Excellencia] fetch error:', err)
-        setError('Could not load Excellencia right now.')
+        setError('Could not load the library right now.')
       } finally {
         setLoading(false)
       }
@@ -74,8 +74,8 @@ export default function Excellencia() {
         />
         <div className="exc-hero__overlay" />
         <div className="exc-hero__content">
-          <span className="exc-hero__eyebrow">Built for Excellence</span>
-          <h1 className="exc-hero__title">JHS Excellencia Library</h1>
+          <span className="exc-hero__eyebrow">Knowledge resources</span>
+          <h1 className="exc-hero__title">JHS Knowledge Library</h1>
           <p className="exc-hero__sub">
             Our proprietary knowledge base of premium research, industry benchmarks, and strategic frameworks.
           </p>
@@ -95,7 +95,7 @@ export default function Excellencia() {
         {loading && (
           <div className="exc-status">
             <span className="exc-status__spin">⟳</span>
-            <p>Loading Excellencia…</p>
+            <p>Loading the library…</p>
           </div>
         )}
 
@@ -126,7 +126,7 @@ export default function Excellencia() {
                 {/* Default state: white box at bottom */}
                 <div className="exc-card__default-box">
                   <div className="exc-card__meta">
-                    EXCELLENCIA • {formatDate(entry.created_at).toUpperCase()}
+                    KNOWLEDGE LIBRARY • {formatDate(entry.created_at).toUpperCase()}
                   </div>
                   <h3 className="exc-card__title">{entry.heading}</h3>
                 </div>
@@ -135,7 +135,7 @@ export default function Excellencia() {
                 <div className="exc-card__hover-overlay">
                   <div className="exc-card__hover-content">
                     <div className="exc-card__meta">
-                      EXCELLENCIA • {formatDate(entry.created_at).toUpperCase()}
+                      KNOWLEDGE LIBRARY • {formatDate(entry.created_at).toUpperCase()}
                     </div>
                     <h3 className="exc-card__hover-title">{entry.heading}</h3>
                     <p className="exc-card__hover-desc">{entry.short_description}</p>
@@ -172,7 +172,7 @@ export default function Excellencia() {
             <div className="exc-coming-soon__icon">
               <Award size={28} strokeWidth={1.5} />
             </div>
-            <h2>Our Excellencia Library Is in the Works</h2>
+            <h2>Our Library Is in the Works</h2>
             <p>
               We're migrating our vast collection of whitepapers, regulatory updates, and strategic guides
               to a new interactive platform. Thank you for your patience!

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Phone, CalendarCheck, Briefcase, ChevronUp, ChevronDown } from 'lucide-react'
+import { Phone, CalendarCheck, ChevronUp, ChevronDown } from 'lucide-react'
 import './QuickActionsFab.css'
 
 interface QuickAction {
@@ -8,16 +8,16 @@ interface QuickAction {
   label: string
   icon: React.ReactNode
   path: string
-  variant: 'primary' | 'secondary' | 'mixed'
+  variant: 'primary' | 'secondary'
 }
 
 const ACTIONS: QuickAction[] = [
-  { key: 'consulting', label: 'Consulting', icon: <Briefcase size={17} />, path: '/about/leadership', variant: 'mixed' },
   { key: 'appointment', label: 'Book Appointment', icon: <CalendarCheck size={17} />, path: '/book-appointment', variant: 'secondary' },
   { key: 'contact', label: 'Contact Us', icon: <Phone size={17} />, path: '/contact', variant: 'primary' },
 ]
 
-export default function QuickActionsFab() {
+/** Floating button that opens two options: Book Appointment and Contact Us. It sits above the chat assistant when that is switched on. */
+export default function QuickActionsFab({ aboveChat = false }: { aboveChat?: boolean }) {
   const [isOpen, setIsOpen] = useState(false)
   const navigate = useNavigate()
   const containerRef = useRef<HTMLDivElement>(null)
@@ -39,7 +39,7 @@ export default function QuickActionsFab() {
   }
 
   return (
-    <div className="quick-fab" ref={containerRef}>
+    <div className={`quick-fab${aboveChat ? ' quick-fab--above-chat' : ''}`} ref={containerRef}>
       <div className={`quick-fab__menu ${isOpen ? 'quick-fab__menu--open' : ''}`} aria-hidden={!isOpen}>
         {ACTIONS.map((action, index) => (
           <button

@@ -220,7 +220,7 @@ export default function Kolkata() {
         <div className="kol-hero__content">
           {/* <p className="kol-hero__eyebrow">JHS</p> */}
           <h1 className="kol-hero__title">Kolkata</h1>
-          <p className="kol-hero__sub">City of Joy &amp; Eastern India Business Gateway</p>
+          <p className="kol-hero__sub">Eastern India Office</p>
         </div>
         <div className="kol-hero__card">
           <span className="kol-hero__card-brand">JHS</span>
@@ -251,7 +251,7 @@ export default function Kolkata() {
       {/* ══ STATS RIBBON ══ */}
       <div className="kol-ribbon">
         <div className="kol-ribbon__inner">
-          {([[`${PARTNERS.length}`, 'Expert Partners'], [`${SECTORS.length}`, 'Sectors Served'], [`${SPECIALIZATIONS.length}`, 'Specialisations'], [`${MAP_LOCATIONS.length}`, 'Kolkata Offices']] as [string, string][]).map(([num, lbl]) => (
+          {([[`${PARTNERS.length}`, 'Partners'], [`${SECTORS.length}`, 'Sectors Served'], [`${SPECIALIZATIONS.length}`, 'Specialisations'], [`${MAP_LOCATIONS.length}`, 'Kolkata Offices']] as [string, string][]).map(([num, lbl]) => (
             <div key={lbl} className="kol-ribbon__item"><span className="kol-ribbon__num">{num}</span><span className="kol-ribbon__lbl">{lbl}</span></div>
           ))}
         </div>
@@ -263,7 +263,7 @@ export default function Kolkata() {
             <span className="kol-section-hdr__tag">Our Team</span>
             <h2 className="kol-section-hdr__title">Kolkata Partners</h2>
             <p className="kol-section-hdr__sub">
-              Meet the leaders driving excellence across audit, tax, advisory, and assurance in Kolkata.
+              Partners and team members for audit, tax, advisory and assurance in Kolkata.
             </p>
           </div>
           <div className="kol-partners-grid">
@@ -328,7 +328,7 @@ export default function Kolkata() {
                       </div>
                     )}
                   </div>
-                  <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="kol-pc-btn kol-pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>
+                  {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="kol-pc-btn kol-pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>}
                 </div>
               </div>
             ))}
@@ -343,9 +343,9 @@ export default function Kolkata() {
             <div className="kol-specials-left">
               <span className="kol-section-hdr__tag kol-section-hdr__tag--white">Expertise</span>
               <h2 className="kol-specials-title">We Specialise In</h2>
-              <p className="kol-specials-body">Bringing a breadth of specialised capabilities unmatched in the region.</p>
+              <p className="kol-specials-body">Specialised capabilities available through our Kolkata office.</p>
               <div className="kol-specials-accent-line" />
-              <p className="kol-specials-note">Each specialisation is backed by certified professionals with real-world project experience.</p>
+              <p className="kol-specials-note">Specialisations are listed from the profiles of our partners and team.</p>
             </div>
             <div className="kol-specials-right">
               <div className="kol-specials-grid">
@@ -367,7 +367,7 @@ export default function Kolkata() {
           <div className="kol-section-hdr">
             <span className="kol-section-hdr__tag">Industries</span>
             <h2 className="kol-section-hdr__title">Sectors Served</h2>
-            <p className="kol-section-hdr__sub">Deep domain expertise across dynamic industries — built through years of hands-on client engagement.</p>
+            <p className="kol-section-hdr__sub">Experience across industries through client engagements.</p>
           </div>
           <div className="kol-sectors-grid">
             {SECTORS.map((s, i) => (
@@ -448,50 +448,47 @@ export default function Kolkata() {
       <section className="city-cs-section">
         <div className="kol-container">
           <div className="kol-section-hdr">
-            <span className="kol-section-hdr__tag">Case Studies</span>
-            <h2 className="kol-section-hdr__title">Success Stories</h2>
-            <p className="kol-section-hdr__sub">Real impact delivered for clients across Kolkata — from jute and tea sector audits to trading group restructuring and MSME advisory.</p>
+            <span className="kol-section-hdr__tag">Illustrative Work</span>
+            <h2 className="kol-section-hdr__title">Examples of Our Work</h2>
+            <p className="kol-section-hdr__sub">Examples of the kind of work handled by our team in Kolkata. Details are generalised and no client is identified.</p>
           </div>
           <div className="city-cs-grid">
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Statutory Audit</span>
-              <h3 className="city-cs-card__title">Audit for a Leading Tea Estate Conglomerate</h3>
-              <p className="city-cs-card__body">Performed statutory audits across 6 tea estate subsidiaries, standardising accounting policies and resolving multi-year transfer pricing inconsistencies within the group.</p>
+              <h3 className="city-cs-card__title">Audit for a Plantation Group</h3>
+              <p className="city-cs-card__body">Statutory audit of the entities of a plantation group, including alignment of accounting policies.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Tea / Agri</span>
-                <span className="city-cs-card__result">6 subsidiaries aligned</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Tax Restructuring</span>
-              <h3 className="city-cs-card__title">GST Overhaul for a Jute Trading Group</h3>
-              <p className="city-cs-card__body">Rationalised GST compliance across a multi-entity jute trading group, recovering ineligible ITC reversals and restructuring the billing chain to maximise credit flow.</p>
+              <h3 className="city-cs-card__title">GST Review for a Trading Group</h3>
+              <p className="city-cs-card__body">Review of GST compliance and billing practices across the entities of a trading group.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Jute / Trade</span>
-                <span className="city-cs-card__result">₹1.2Cr ITC recovered</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">MSME Advisory</span>
-              <h3 className="city-cs-card__title">Restructuring for a Manufacturing MSME Cluster</h3>
-              <p className="city-cs-card__body">Advised a cluster of engineering MSMEs on financial restructuring, government scheme eligibility, and bank credit facilitation, enabling collective capacity expansion.</p>
+              <h3 className="city-cs-card__title">Advisory for a Group of Small Manufacturers</h3>
+              <p className="city-cs-card__body">Advice on financial restructuring, government scheme eligibility and bank finance documentation for a group of engineering MSMEs.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Engineering / MSME</span>
-                <span className="city-cs-card__result">₹5Cr credit facility secured</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ══ RFP CTA ══ */}
+      {/* ══ Office enquiry ══ */}
       <section className="city-rfp-section">
         <div className="city-rfp-inner">
           <div className="city-rfp-text">
-            <h2 className="city-rfp-title">Ready to Work With Us?</h2>
-            <p className="city-rfp-sub">Submit a Request for Proposal and our Kolkata team will respond within 24 hours.</p>
+            <h2 className="city-rfp-title">Contact this office</h2>
+            <p className="city-rfp-sub">Send a proposal enquiry to our Kolkata team.</p>
           </div>
-          <a href="/approval-for-proposal" className="city-rfp-btn">Request for Proposal</a>
+          <a href="/request-proposal" className="city-rfp-btn">Proposal Enquiry</a>
         </div>
       </section>
 

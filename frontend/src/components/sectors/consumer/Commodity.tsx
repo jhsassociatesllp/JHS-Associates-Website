@@ -43,11 +43,11 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Deep domain expertise in metals, agri and energy sectors',
-  'Dedicated commodity desk with real-time regulatory updates',
-  'Seamless coordination between tax, audit and advisory teams',
-  'Proven track record with large commodity trading houses',
-  'International advisory capability across key trading hubs',
+  'Experience in metals, agri and energy sectors',
+  'Dedicated commodity desk that tracks regulatory updates',
+  'Coordination between tax, audit and advisory teams',
+  'Experience with commodity trading businesses',
+  'Advisory support on cross-border commodity trade matters',
 ]
 
 export default function Commodity() {
@@ -104,9 +104,8 @@ export default function Commodity() {
           </h1>
 
           <p className="com-hero__sub">
-            Expert financial, tax, and compliance advisory for commodity traders,
-            exchanges and market participants built on deep sectoral knowledge
-            and regulatory expertise.
+            Financial, tax and compliance advisory for commodity traders,
+            exchanges and market participants.
           </p>
 
         </div>
@@ -174,16 +173,15 @@ export default function Commodity() {
       <section className="com-why container" ref={whyRef}>
         <div className="com-why__inner">
           <div className="com-why__left">
-            <span className="com-overview__tag">Why JHS</span>
+            <span className="com-overview__tag">Experience</span>
             <h2 className="com-why__title">
-              The JHS Advantage in Commodity
+              Our Work in Commodity
             </h2>
             <p className="com-why__sub">
-              We don't just advise we embed ourselves in your operations
-              to deliver measurable outcomes.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="com-btn com-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
 
@@ -203,20 +201,6 @@ export default function Commodity() {
       {/* ══════════════════════════════════════
           CTA BANNER
       ══════════════════════════════════════ */}
-      <section className="com-cta container">
-        <div className="com-cta__inner">
-          <div className="com-cta__content">
-            <p className="com-cta__eyebrow">Get Started</p>
-            <h2 className="com-cta__title">Ready to strengthen your commodity operations?</h2>
-            <p className="com-cta__sub">
-              Speak with a JHS commodity specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="com-btn com-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

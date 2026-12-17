@@ -28,7 +28,7 @@ export default function CaseStudies() {
         <div className="cs-hero__content">
           <h1 className="cs-title">Our Client Stories</h1>
           <p className="cs-subtitle">
-            Exploring how our strategic partnerships and technical excellence drive tangible impact and sustainable growth for global market leaders.
+            Anonymised notes on engagements: the situation, the approach and what was delivered.
           </p>
         </div>
       </section>
@@ -91,16 +91,6 @@ export default function CaseStudies() {
         </div>
       </main>
 
-      {/* CTA Section */}
-      <section className="cs-cta">
-        <div className="cs-cta__content">
-          <h2>Ready to create your own success story?</h2>
-          <p>
-            Partner with JHS to drive innovation and achieve measurable results. Our experts are ready to help you navigate your most complex challenges.
-          </p>
-          <a href="/contact" className="cs-cta__button">Schedule a Consultation</a>
-        </div>
-      </section>
     </div>
   )
 }

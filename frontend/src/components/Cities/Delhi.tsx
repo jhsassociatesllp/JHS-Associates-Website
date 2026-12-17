@@ -125,7 +125,7 @@ export default function Delhi() {
         <div className="del-hero__content">
           {/* <span className="del-hero__eyebrow">JHS</span> */}
           <h1 className="del-hero__title">Delhi</h1>
-          <p className="del-hero__sub">National Capital &amp; Strategic North India Office</p>
+          <p className="del-hero__sub">North India Office</p>
         </div>
         <div className="del-hero__card">
           <div className="del-hero__card-left">
@@ -143,7 +143,7 @@ export default function Delhi() {
       {/* ══ STATS RIBBON ══ */}
       <div className="del-ribbon">
         <div className="del-ribbon__inner">
-          {([['2', 'Expert Partners'], ['5', 'Sectors Served'], ['3', 'Specialisations'], ['1', 'Delhi Offices']] as [string, string][]).map(([num, lbl]) => (
+          {([['2', 'Partners'], ['5', 'Sectors Served'], ['3', 'Specialisations'], ['1', 'Delhi Offices']] as [string, string][]).map(([num, lbl]) => (
             <div key={lbl} className="del-ribbon__item"><span className="del-ribbon__num">{num}</span><span className="del-ribbon__lbl">{lbl}</span></div>
           ))}
         </div>
@@ -155,7 +155,7 @@ export default function Delhi() {
           <div className="del-section-hdr">
             <span className="del-section-hdr__tag">Our Team</span>
             <h2 className="del-section-hdr__title">Delhi Partners</h2>
-            <p className="del-section-hdr__sub">Meet the leaders driving excellence across audit, tax, advisory, and assurance in Delhi.</p>
+            <p className="del-section-hdr__sub">Partners and team members for audit, tax, advisory and assurance in Delhi.</p>
           </div>
           <div className="del-partners-grid">
             {PARTNERS.map(p => (
@@ -215,7 +215,7 @@ export default function Delhi() {
                       </div>
                     )}
                   </div>
-                  <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="del-pc-btn del-pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>
+                  {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="del-pc-btn del-pc-btn--li"><IconLinkedIn /><span>LinkedIn</span></a>}
                 </div>
               </div>
             ))}
@@ -232,7 +232,7 @@ export default function Delhi() {
               <h2 className="del-specials-title">We Specialise In</h2>
               <p className="del-specials-body">From risk-based audit frameworks to dispute resolution, our Delhi team delivers targeted advisory across North India's real estate and infrastructure sectors.</p>
               <div className="del-specials-accent-line" />
-              <p className="del-specials-note">Each specialisation is backed by certified professionals with real-world project experience.</p>
+              <p className="del-specials-note">Specialisations are listed from the profiles of our partners and team.</p>
             </div>
             <div className="del-specials-right">
               <div className="del-specials-grid">
@@ -253,7 +253,7 @@ export default function Delhi() {
           <div className="del-section-hdr">
             <span className="del-section-hdr__tag">Industries</span>
             <h2 className="del-section-hdr__title">Sectors Served</h2>
-            <p className="del-section-hdr__sub">Deep domain expertise across Delhi-NCR's most dynamic industries — built through years of hands-on client engagement.</p>
+            <p className="del-section-hdr__sub">Experience across industries in Delhi-NCR through client engagements.</p>
           </div>
           <div className="del-sectors-grid">
             {SECTORS.map((s, i) => (
@@ -327,50 +327,47 @@ export default function Delhi() {
       <section className="city-cs-section">
         <div className="del-container">
           <div className="del-section-hdr">
-            <span className="del-section-hdr__tag">Case Studies</span>
-            <h2 className="del-section-hdr__title">Success Stories</h2>
-            <p className="del-section-hdr__sub">Real impact delivered for clients across Delhi-NCR — from government advisory to transfer pricing and IFC frameworks.</p>
+            <span className="del-section-hdr__tag">Illustrative Work</span>
+            <h2 className="del-section-hdr__title">Examples of Our Work</h2>
+            <p className="del-section-hdr__sub">Examples of the kind of work handled by our team in Delhi-NCR. Details are generalised and no client is identified.</p>
           </div>
           <div className="city-cs-grid">
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Government Advisory</span>
-              <h3 className="city-cs-card__title">Internal Audit for a Central PSU</h3>
-              <p className="city-cs-card__body">Conducted a comprehensive internal audit for a Central Public Sector Undertaking, strengthening procurement controls and reporting standards across departments.</p>
+              <h3 className="city-cs-card__title">Internal Audit for a Public Sector Undertaking</h3>
+              <p className="city-cs-card__body">Internal audit covering procurement controls and reporting processes of a public sector undertaking.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Public Sector</span>
-                <span className="city-cs-card__result">40% improvement in control efficiency</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Transfer Pricing</span>
-              <h3 className="city-cs-card__title">TP Documentation for an MNC Subsidiary</h3>
-              <p className="city-cs-card__body">Prepared robust transfer pricing documentation and benchmarking analysis for an MNC's Indian subsidiary, successfully defending a tax authority inquiry.</p>
+              <h3 className="city-cs-card__title">TP Documentation for a Multinational Subsidiary</h3>
+              <p className="city-cs-card__body">Preparation of transfer pricing documentation and benchmarking analysis for the Indian subsidiary of a multinational group.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Multinational</span>
-                <span className="city-cs-card__result">₹3.5Cr exposure defended</span>
               </div>
             </div>
             <div className="city-cs-card">
               <span className="city-cs-card__tag">Risk & Governance</span>
-              <h3 className="city-cs-card__title">IFC Rollout for a Diversified Conglomerate</h3>
-              <p className="city-cs-card__body">Designed and deployed Internal Financial Controls across 8 business verticals of a Delhi-based conglomerate, achieving full Board-level compliance reporting.</p>
+              <h3 className="city-cs-card__title">IFC Design for a Diversified Group</h3>
+              <p className="city-cs-card__body">Design of Internal Financial Controls across the business units of a diversified group.</p>
               <div className="city-cs-card__footer">
                 <span className="city-cs-card__sector">Conglomerate</span>
-                <span className="city-cs-card__result">8 verticals compliant</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ══ RFP CTA ══ */}
+      {/* ══ Office enquiry ══ */}
       <section className="city-rfp-section">
         <div className="city-rfp-inner">
           <div className="city-rfp-text">
-            <h2 className="city-rfp-title">Ready to Work With Us?</h2>
-            <p className="city-rfp-sub">Submit a Request for Proposal and our Delhi-NCR team will respond within 24 hours.</p>
+            <h2 className="city-rfp-title">Contact this office</h2>
+            <p className="city-rfp-sub">Send a proposal enquiry to our Delhi-NCR team.</p>
           </div>
-          <a href="/approval-for-proposal" className="city-rfp-btn">Request for Proposal</a>
+          <a href="/request-proposal" className="city-rfp-btn">Proposal Enquiry</a>
         </div>
       </section>
 

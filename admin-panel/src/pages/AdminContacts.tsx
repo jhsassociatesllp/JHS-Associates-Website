@@ -18,6 +18,7 @@ interface Contact {
   phone?: string;
   company?: string;
   service?: string;
+  office?: string;
   message: string;
   created_at: string;
 }
@@ -277,6 +278,12 @@ const AdminContacts: React.FC = () => {
                       <div className="contacts-info-box">
                         <span className="contacts-info-label">Phone</span>
                         <span className="contacts-info-value">{activeContact.phone}</span>
+                      </div>
+                    )}
+                    {activeContact.office && (
+                      <div className="contacts-info-box">
+                        <span className="contacts-info-label">Preferred office</span>
+                        <span className="contacts-info-value">{activeContact.office}</span>
                       </div>
                     )}
                     <div className="contacts-info-box">

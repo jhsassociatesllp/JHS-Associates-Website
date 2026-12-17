@@ -41,11 +41,11 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  'Specialist knowledge of IRDAI regulations for life, general and health insurers',
-  'Deep expertise in insurance-specific accounting under Ind AS 104 and IFRS 17',
+  'Knowledge of IRDAI regulations for life, general and health insurers',
+  'Experience in insurance-specific accounting under Ind AS 104 and IFRS 17',
   'Experienced across public sector, private and foreign insurance companies',
   'Concurrent audit capability across large branch and distribution networks',
-  'Trusted advisor for IRDAI inspection preparedness and regulatory advisory',
+  'Support with IRDAI inspection preparedness and regulatory advisory',
 ]
 
 export default function Insurance() {
@@ -89,8 +89,7 @@ export default function Insurance() {
           <h1 className="ins-hero__title">Insurance<br /><em>Services</em></h1>
           <p className="ins-hero__sub">
             Specialised audit, tax and regulatory compliance advisory for
-            insurance companies, reinsurers and intermediaries built on
-            deep knowledge of IRDAI regulations and insurance-specific accounting.
+            insurance companies, reinsurers and intermediaries covering IRDAI regulations and insurance-specific accounting.
           </p>
           {/* <div className="ins-hero__stats">
             {STATS.map((s) => (
@@ -108,7 +107,7 @@ export default function Insurance() {
         <div className="ins-overview__inner">
           <div className="ins-overview__text">
             <span className="ins-tag">Our Approach</span>
-            <h2 className="ins-overview__title">Trusted Advisory for India's Insurance Sector</h2>
+            <h2 className="ins-overview__title">Advisory for India's Insurance Sector</h2>
             <p className="ins-overview__body">
               Insurance companies operate under IRDAI's demanding regulatory framework
               solvency margins, investment norms, claims reserving and evolving
@@ -157,15 +156,13 @@ export default function Insurance() {
       <section className="ins-why container" ref={whyRef}>
         <div className="ins-why__inner">
           <div className="ins-why__left">
-            <span className="ins-tag">Why JHS</span>
-            <h2 className="ins-why__title">The JHS Advantage in Insurance</h2>
+            <span className="ins-tag">Experience</span>
+            <h2 className="ins-why__title">Our Work in Insurance</h2>
             <p className="ins-why__sub">
-              We combine deep regulatory knowledge with hands-on insurance
-              audit experience to deliver advisory that meets IRDAI's
-              exacting standards.
+              Areas of regulation and practice in which our teams support clients in this sector.
             </p>
             <a href="/contact" className="ins-btn ins-btn--ghost">
-              Start a Conversation <ArrowUpRight size={14} />
+              Contact Us <ArrowUpRight size={14} />
             </a>
           </div>
           <ul className="ins-why__list">
@@ -181,21 +178,6 @@ export default function Insurance() {
 
 
       <SectorEngagement sectorKey="Insurance" sectorLabel="Insurance" />
-      {/* ── CTA ── */}
-      <section className="ins-cta container">
-        <div className="ins-cta__inner">
-          <div className="ins-cta__content">
-            <p className="ins-cta__eyebrow">Get Started</p>
-            <h2 className="ins-cta__title">Ready to strengthen your insurance compliance?</h2>
-            <p className="ins-cta__sub">
-              Speak with a JHS insurance specialist and get a tailored advisory proposal.
-            </p>
-          </div>
-          {/* <a href="/contact" className="ins-btn ins-btn--cta">
-            Contact Us <ArrowUpRight size={16} />
-          </a> */}
-        </div>
-      </section>
 
     </div>
   )

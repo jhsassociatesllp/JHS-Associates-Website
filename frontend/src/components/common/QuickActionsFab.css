@@ -1,15 +1,19 @@
 /* ============================================================
-   QuickActionsFab — speed-dial button stacked above the ChatBot
+   QuickActionsFab — speed-dial button (sits above the ChatBot when that is switched on)
    ============================================================ */
 .quick-fab {
   position: fixed;
   right: 24px;
-  bottom: 100px; /* chatbot bottom (24) + toggle height (60) + gap (16) */
+  bottom: 24px;
   z-index: 999;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   font-family: var(--font-sans);
+}
+
+.quick-fab--above-chat {
+  bottom: 100px; /* chatbot bottom (24) + toggle height (60) + gap (16) */
 }
 
 .quick-fab__toggle {
@@ -104,6 +108,10 @@
 @media (max-width: 480px) {
   .quick-fab {
     right: 16px;
+    bottom: 16px;
+  }
+
+  .quick-fab--above-chat {
     bottom: 84px; /* chatbot bottom (16) + toggle height (54) + gap (14) */
   }
 

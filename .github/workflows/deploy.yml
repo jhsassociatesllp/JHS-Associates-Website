@@ -246,8 +246,9 @@ jobs:
             if [ "$BRANCH" = "main" ]; then export DAILY_REPORT_ENABLED=true; else export DAILY_REPORT_ENABLED=false; fi
             # Rights / grievance form and account data: staging only until Legal approves, then set the live value to true
             if [ "$BRANCH" = "main" ]; then export PRIVACY_TOOLS_ENABLED=false; else export PRIVACY_TOOLS_ENABLED=true; fi
-            # Notice and consent ticks on forms: placeholder wording, so staging only until the approved texts are in
-            if [ "$BRANCH" = "main" ]; then export CONSENT_NOTICES_ENABLED=false; else export CONSENT_NOTICES_ENABLED=true; fi
+            # Notice and consent ticks on forms: off on every site until Legal's approved texts are in, because the placeholder
+            # wording must not be shown. To test them again on staging, use: if [ "$BRANCH" = "main" ]; then ...=false; else ...=true; fi
+            export CONSENT_NOTICES_ENABLED=false
             export DAILY_REPORT_RECIPIENTS="${{ secrets.DAILY_REPORT_RECIPIENTS || 'vasu.gadde@jhsassociates.in' }}"
             export GOOGLE_CLIENT_ID="${{ secrets.GOOGLE_CLIENT_ID }}"
             export MSG91_AUTH_KEY="${{ secrets.MSG91_AUTH_KEY }}"

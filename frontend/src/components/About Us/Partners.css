@@ -198,24 +198,13 @@
 }
 
 .partner-category__title {
-  font-size: 1.8rem;
+  font-size: 2.4rem;
   font-weight: 800;
   color: #D62049;
   margin-bottom: 2.5rem;
   padding-bottom: 1rem;
   border-bottom: 2px solid rgba(0, 0, 0, 0.06);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.partner-category__title::before {
-  content: '';
-  display: inline-block;
-  width: 8px;
-  height: 24px;
-  background: #0f2340;
-  border-radius: 4px;
+  text-align: center;
 }
 
 /* Grid: four across on laptops; a shorter last row stays in the middle */
@@ -474,7 +463,7 @@
 
 @media (max-width: 768px) {
   .partner-category__title {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
   }
 
   .partners-filterbar {
@@ -502,10 +491,4 @@
   }
 }
 
-.partner-category__note {
-  text-align: center;
-  font-size: 0.92rem;
-  color: #5b6b82;
-  margin: -0.4rem auto 1.6rem;
-  max-width: 640px;
-}
+

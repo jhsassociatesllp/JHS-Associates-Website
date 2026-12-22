@@ -6,7 +6,6 @@ import LazyImage from '../common/LazyImage'
 import { portraitStyle } from './portraitFrames'
 import { useLeadership, ADVISORS_SECTION, ROLE_ORDER, type Member } from '../../data/leadership'
 import { PRACTICE_AREAS } from '../../data/partnerCleanup'
-import { FIRM_NAME } from '../../data/firm'
 import { SITE_URL } from '../../data/seoMeta'
 
 const IconLinkedIn = () => (
@@ -84,7 +83,7 @@ function PartnerCard({ member, showCategory }: { member: Member; showCategory?: 
 
       <div className="partner-card__info">
         <div className="partner-card__plate">
-          {showCategory && member.category !== member.role && (
+          {showCategory && member.category === ADVISORS_SECTION && (
             <span className="partner-card__category">{member.category}</span>
           )}
           <h4 className="partner-card__name">{member.name}</h4>
@@ -285,9 +284,6 @@ export default function Partners() {
               {!loading && sections.map((section) => (
                 <div key={section.category} className="partner-category">
                   <h3 className="partner-category__title">{section.category}</h3>
-                  {section.category === ADVISORS_SECTION && (
-                    <p className="partner-category__note">Advisors support the firm with specialist knowledge. They are not partners of {FIRM_NAME}.</p>
-                  )}
 
                   <div className={`partner-grid ${section.category === 'Governance Council' ? 'partner-grid--senior' : ''}`}>
                     {section.members.map((member) => (

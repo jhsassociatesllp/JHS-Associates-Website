@@ -104,7 +104,9 @@ export const buildMembers = (people: LeadershipPerson[]): Member[] => people.map
 
 /**
  * Groups members into the Leadership page's sections: Governance Council first,
- * then each named section in the order its first member appears (display_order).
+ * then one "Partners" section holding every partner (whatever office they belong to, in
+ * the order the office groups appear) followed by the Advisory Board Members, whose card
+ * badge says so.
  * A person appears once, in their first matching section.
  */
 export const buildSections = (members: Member[]): LeadershipSection[] => {
@@ -128,7 +130,21 @@ export const buildSections = (members: Member[]): LeadershipSection[] => {
   sections.forEach((s) => {
     if (s.category !== GOVERNANCE) s.members.sort((a, b) => cityRank(a.location) - cityRank(b.location))
   })
-  return sections
+  // All partners sit in one section; each card still shows the person's city.
+  const merged: LeadershipSection[] = []
+  let partners: LeadershipSection | null = null
+  sections.forEach((s) => {
+    if (s.category === GOVERNANCE) {
+      merged.push(s)
+      return
+    }
+    if (!partners) {
+      partners = { category: DEFAULT_SECTION, members: [] }
+      merged.push(partners)
+    }
+    partners.members.push(...s.members)
+  })
+  return merged
 }
 
 let cache: Promise<LeadershipPerson[]> | null = null

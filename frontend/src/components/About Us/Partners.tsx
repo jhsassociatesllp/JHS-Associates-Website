@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import './SharedAbout.css'
 import './Partners.css'
 import { bundledUrl } from '../../utils/imageUrl'
@@ -7,6 +8,7 @@ import { portraitStyle } from './portraitFrames'
 import { useLeadership, ADVISORS_SECTION, ROLE_ORDER, type Member } from '../../data/leadership'
 import { PRACTICE_AREAS } from '../../data/partnerCleanup'
 import { SITE_URL } from '../../data/seoMeta'
+import { profileByName, profilePath } from '../../data/partnerProfiles'
 
 const IconLinkedIn = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -57,8 +59,15 @@ const IconClose = () => (
 const BLANK_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 
 function PartnerCard({ member, showCategory }: { member: Member; showCategory?: boolean }) {
+  // a person with a profile page of their own: the whole card opens it
+  const profile = profileByName(member.name)
   return (
-    <article className="partner-card">
+    <article className={`partner-card ${profile ? 'partner-card--linked' : ''}`}>
+      {profile && (
+        <Link to={profilePath(profile)} className="partner-card__cover">
+          <span className="partner-card__cover-text">View the profile of {member.name}</span>
+        </Link>
+      )}
       <div className="partner-card__portrait">
         {member.location && (
           <div className="partner-card__location">

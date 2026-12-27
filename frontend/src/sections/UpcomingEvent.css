@@ -157,7 +157,7 @@
 .ue-more { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .ue-more a {
   display: flex; align-items: center; gap: 10px;
-  padding: 9px 16px; border-radius: 100px; border: 1px solid #e2e8f0; background: #fff;
+  padding: 9px 16px; border-radius: 10px; border: 1px solid #e2e8f0; background: #fff;
   font-size: 0.85rem; text-decoration: none; color: #1e3a5f; transition: border-color 0.2s ease;
 }
 .ue-more a:hover { border-color: #1e3a5f; }
@@ -219,26 +219,17 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 42px;
+  height: 36px;
   box-sizing: border-box;
   z-index: 1100;
   overflow: hidden;
-  background: linear-gradient(90deg, #e4ecf8 0%, #fbe7ed 50%, #e4ecf8 100%);
-  color: #0f2340;
+  background: #f3f6fb;
+  border-bottom: 1px solid rgba(30, 58, 95, 0.12);
+  color: #1e3a5f;
   font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
-  font-size: 14px;
-}
-
-/* thin brand line under the bar */
-.evm::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #1e3a5f 0%, #D62049 50%, #1e3a5f 100%);
-  pointer-events: none;
+  font-size: 13px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
 }
 
 .evm__track {
@@ -258,61 +249,51 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  height: 40px;
-  padding: 0 36px;
+  gap: 12px;
+  height: 35px;
+  padding: 0 28px;
   color: inherit;
   text-decoration: none;
   white-space: nowrap;
 }
 
-/* short divider between two events */
+/* thin line between two events */
 .evm__item::after {
   content: '';
   position: absolute;
   right: 0;
   top: 50%;
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  background: #D62049;
-  opacity: 0.55;
-  transform: translate(50%, -50%) rotate(45deg);
+  width: 1px;
+  height: 14px;
+  background: rgba(30, 58, 95, 0.22);
+  transform: translateY(-50%);
 }
 
 .evm__type {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 4px 11px;
-  border-radius: 100px;
-  background: #fff;
-  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  gap: 6px;
   color: var(--accent);
   font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
   text-transform: uppercase;
 }
-.evm__dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--accent); animation: ue-pulse 1.8s infinite; }
-.evm__title { font-weight: 700; color: #0f2340; }
-.evm__when { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #35486a; }
-.evm__when svg { flex-shrink: 0; color: var(--accent); }
+.evm__dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--accent); animation: ue-pulse 1.8s infinite; }
+.evm__title { font-weight: 600; color: #1e3a5f; }
+.evm__when { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: #5a6b85; }
+.evm__when svg { flex-shrink: 0; color: #8696ad; }
 .evm__cta {
-  padding: 5px 15px;
-  border-radius: 100px;
-  background: #D62049;
-  color: #fff;
+  color: #D62049;
   font-weight: 700;
   font-size: 12px;
   line-height: 1.3;
-  box-shadow: 0 6px 14px -8px rgba(214, 32, 73, 0.9);
-  transition: background 0.2s ease;
+  transition: color 0.2s ease;
 }
-.evm__item:hover .evm__cta { background: #0f2340; }
+.evm__item:hover .evm__cta { color: #12294a; }
 .evm__item:hover .evm__title { text-decoration: underline; text-underline-offset: 3px; }
-.evm__item:focus-visible { outline: 2px solid #0f2340; outline-offset: -3px; }
+.evm__item:focus-visible { outline: 2px solid #1e3a5f; outline-offset: -3px; }
 
 @keyframes evm-scroll {
   from { transform: translateX(0); }
@@ -328,9 +309,9 @@
 /* phones: the content starts lower so it clears the logo pill, which sits under the bar.
    On laptops the content already starts clear of the bar, so the cards keep exactly the same size. */
 @media (max-width: 900px) {
-  html[data-evm] .hero__header { padding-top: 42px; }
+  html[data-evm] .hero__header { padding-top: 36px; }
 }
-html[data-evm] .hero__actions { transform: translateY(34px); }
+html[data-evm] .hero__actions { transform: translateY(28px); }
 
 /* host / speaker on its own line under the date and time */
 .ue-hostline {
@@ -351,77 +332,114 @@ html[data-evm] .hero__actions { transform: translateY(34px); }
 .ue-count div { min-width: 56px; }
 .ue-count strong { font-variant-numeric: tabular-nums; }
 
-/* ── Light banner design (replaces the dark navy background) ── */
+/* ── Plain card design: white, flat, one thin border ── */
 .ue-card {
   color: #0f2340;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 0 40px;
+  padding: 30px 40px;
   border: 1px solid #e3e9f2;
-  background:
-    radial-gradient(55% 130% at 100% 0%, color-mix(in srgb, var(--accent) 13%, transparent) 0%, transparent 62%),
-    radial-gradient(45% 100% at 0% 100%, rgba(30, 58, 95, 0.07) 0%, transparent 65%),
-    radial-gradient(circle at 1px 1px, rgba(15, 35, 64, 0.10) 1px, transparent 1.6px) 0 0 / 22px 22px,
-    linear-gradient(135deg, #ffffff 0%, #f4f8fd 100%);
-  box-shadow: 0 22px 46px -30px rgba(15, 35, 64, 0.32);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 35, 64, 0.04), 0 14px 34px -22px rgba(15, 35, 64, 0.22);
 }
-
-/* soft rings in the top-right corner */
-.ue-card::after {
-  content: '';
-  position: absolute;
-  right: -90px;
-  top: -90px;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
-  box-shadow:
-    0 0 0 36px color-mix(in srgb, var(--accent) 5%, transparent),
-    0 0 0 37px color-mix(in srgb, var(--accent) 14%, transparent),
-    0 0 0 80px color-mix(in srgb, var(--accent) 3%, transparent);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ue-card > * { position: relative; z-index: 1; }
+.ue-card::before,
+.ue-card::after { content: none; }
+.ue-card > * { position: relative; }
 
 .ue-date {
-  background: #fff;
-  border: 1px solid #dbe4f0;
-  box-shadow: 0 10px 22px -16px rgba(15, 35, 64, 0.35);
+  padding: 16px 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #f1f5fa;
+  box-shadow: none;
 }
 .ue-date span { color: #6a7a93; }
-.ue-date strong { color: #0f2340; }
-.ue-date em { color: var(--accent); }
+.ue-date strong { color: #0f2340; font-size: 2.6rem; margin: 8px 0 5px; }
+.ue-date em { color: #D62049; }
 
-.ue-tag { background: #eaf0f8; color: #38506f; }
-.ue-tag--type { background: var(--accent); color: #fff; }
-.ue-tag--spots { background: #0f2340; color: #fff; }
+/* type, format and seats read as one quiet line instead of three coloured pills */
+.ue-tags { align-items: center; gap: 0; margin-bottom: 10px; }
+.ue-tag {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #5a6b85;
+}
+.ue-tag + .ue-tag::before { content: '·'; margin: 0 9px; color: #a3b0c4; font-weight: 700; }
+.ue-tag--type { background: none; color: #D62049; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.ue-tag--spots { background: none; color: #0f7a5c; }
 
-.ue-title { color: #0f2340; }
-.ue-summary { color: #4a5872; }
-.ue-when { color: #0f2340; }
-.ue-when svg { color: var(--accent); }
+.ue-title { color: #0f2340; font-size: clamp(1.35rem, 2.1vw, 1.75rem); font-weight: 700; margin-bottom: 8px; }
+.ue-summary { color: #52627c; font-size: 0.95rem; margin-bottom: 14px; }
+.ue-when { color: #0f2340; font-size: 0.9rem; font-weight: 600; }
+.ue-when svg { color: #8696ad; }
 
-.ue-hostline { color: #0f2340; }
-.ue-hostline svg { color: var(--accent); opacity: 1; }
+.ue-hostline { margin-top: 6px; font-size: 0.9rem; color: #0f2340; }
+.ue-hostline svg { color: #8696ad; opacity: 1; }
 .ue-hostline__label { color: #7b869a; }
 .ue-hostline strong { color: #0f2340; }
 
-.ue-count div {
-  background: #fff;
-  border: 1px solid #dbe4f0;
-  box-shadow: 0 8px 18px -14px rgba(15, 35, 64, 0.4);
+/* right side: countdown and button, set off by one thin line */
+.ue-cta {
+  align-self: stretch;
+  justify-content: center;
+  gap: 18px;
+  min-width: 250px;
+  padding-left: 40px;
+  border-left: 1px solid #e3e9f2;
 }
-.ue-count strong { color: #0f2340; }
-.ue-count span { color: #7b869a; }
+.ue-count-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ue-count-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7b869a; }
+.ue-count { gap: 0; }
+.ue-count div {
+  min-width: 0;
+  padding: 2px 15px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.ue-count div + div { border-left: 1px solid #e3e9f2; }
+.ue-count strong { color: #0f2340; font-size: 1.6rem; font-weight: 700; }
+.ue-count span { color: #7b869a; font-size: 0.6rem; margin-top: 6px; }
 
 .ue-live { color: #0f2340; }
 
 .ue-btn {
-  background: #0f2340;
+  padding: 12px 24px;
+  border-radius: 10px;
+  background: #1e3a5f;
   color: #fff;
-  box-shadow: 0 12px 24px -14px rgba(15, 35, 64, 0.6);
+  font-size: 0.9rem;
+  box-shadow: none;
 }
-.ue-btn:hover { background: var(--accent); color: #fff; }
+.ue-btn:hover { background: #12294a; color: #fff; transform: none; }
+.ue-btn:focus-visible { outline: 2px solid #1e3a5f; outline-offset: 3px; }
+
+@media (max-width: 960px) {
+  .ue-card { grid-template-columns: 88px minmax(0, 1fr); gap: 0 24px; padding: 26px 24px; }
+  .ue-cta {
+    grid-column: 1 / -1;
+    margin-top: 22px;
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid #e3e9f2;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .ue-card { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 22px 20px; }
+  .ue-date { flex-direction: row; justify-content: center; gap: 10px; width: fit-content; margin-bottom: 16px; padding: 10px 16px; }
+  .ue-date strong { font-size: 1.6rem; margin: 0; }
+  .ue-cta { margin-top: 18px; padding-top: 18px; align-items: stretch; }
+  .ue-count { justify-content: center; }
+  .ue-count div { flex: 1; padding: 2px 6px; }
+}
 
 /* phones: in the stacked layout the button had a 200px flex-basis, so it became 200px TALL.
    Give it a normal, compact size. */

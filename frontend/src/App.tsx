@@ -117,6 +117,7 @@ const OfficePage = lazy(() => import('./components/Cities/OfficePage'))
 // About pages
 const OurStory = lazy(() => import('./components/About Us/OurStory'))
 const Leadership = lazy(() => import('./components/About Us/Partners'))
+const PartnerProfile = lazy(() => import('./components/About Us/PartnerProfile'))
 const CSR = lazy(() => import('./components/About Us/CSR'))
 const Careers = lazy(() => import('./components/About Us/Careers'))
 const OurOffices = lazy(() => import('./components/About Us/OurOffices'))
@@ -281,6 +282,7 @@ export default function App() {
           <Route path="/about/our-story" element={<OurStory />} />
           <Route path="/about/mission-vision" element={<MissionVision />} />
           <Route path="/about/leadership" element={<Leadership />} />
+          <Route path="/about/leadership/:slug" element={<PartnerProfile />} />
           <Route path="/about/csr" element={<CSR />} />
           <Route path="/about/careers" element={<Careers />} />
           <Route path="/about/our-offices" element={<OurOffices />} />

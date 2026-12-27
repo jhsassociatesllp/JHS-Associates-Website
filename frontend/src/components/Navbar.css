@@ -1121,3 +1121,198 @@ a.nb__account-logout {
 .mega__simple-title {
   display: block;
 }
+
+/* ── Desktop top bar (1100px and wider) ─────────────
+   A full-width strip fixed to the top edge: menu button and logo, the main sections,
+   and (on the home page) the action buttons on the right. */
+.nb__primary,
+.nb__slot {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --nb-h: 64px;
+  }
+
+  .nb {
+    top: var(--topbar-h, 0px);
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    height: var(--nb-h);
+    padding: 0 28px;
+    border-radius: 0;
+    justify-content: flex-start;
+    background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(30, 58, 95, 0.08);
+    box-shadow: 0 6px 24px rgba(18, 35, 59, 0.06);
+  }
+
+  .nb--scrolled {
+    box-shadow: 0 8px 28px rgba(18, 35, 59, 0.1);
+  }
+
+  .nb__left {
+    gap: 16px;
+  }
+
+  .nb__logo {
+    height: 42px;
+  }
+
+  .nb:not(.nb--open) .nb__burger {
+    width: 40px;
+    height: 40px;
+    background: #1e3a5f;
+    border-radius: 11px;
+  }
+
+  .nb:not(.nb--open) .nb__burger:hover {
+    background: #D62049;
+  }
+
+  .nb__primary {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 18px;
+    padding-left: 18px;
+    border-left: 1px solid rgba(30, 58, 95, 0.14);
+  }
+
+  .nb__primary-link {
+    position: relative;
+    font: 600 13.5px/1 var(--font-sans, 'DM Sans', sans-serif);
+    letter-spacing: 0.01em;
+    color: #1e3a5f;
+    background: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 13px;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .nb__primary-link:hover,
+  .nb__primary-link:focus-visible {
+    background: rgba(30, 58, 95, 0.08);
+    color: #D62049;
+  }
+
+  .nb__primary-link:focus-visible {
+    outline: 2px solid #1e3a5f;
+    outline-offset: 2px;
+  }
+
+  /* the section the visitor is in */
+  .nb__primary-link.is-current {
+    background: rgba(214, 32, 73, 0.09);
+    color: #D62049;
+  }
+
+  /* home-page action buttons, pushed to the right end of the bar */
+  .nb__slot {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .nb__slot .hero__actions {
+    position: static;
+    top: auto;
+    right: auto;
+    max-width: none;
+    margin: 0;
+    flex-wrap: nowrap;
+    gap: 10px;
+    animation: none;
+  }
+
+  .nb__slot .hero__actions::before {
+    content: none;
+  }
+
+  /* the events bar no longer pushes these buttons down: they live in the top bar now */
+  html[data-evm] .nb__slot .hero__actions {
+    transform: none;
+  }
+
+  .nb__slot .hero__actions > * {
+    margin-top: 0;
+    order: 0;
+  }
+
+  .nb__slot .hero__actions .hero__action-btn,
+  .nb__slot .hero__actions .lang-switch__btn,
+  .nb__slot .hero__actions .nb__account--hero .nb__account-btn {
+    box-sizing: border-box;
+    height: 36px;
+    line-height: 1;
+  }
+
+  .nb__slot .hero__actions .hero__action-btn {
+    padding: 0 18px;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .nb__slot .hero__actions .lang-switch__btn {
+    padding: 0 13px !important;
+    font-size: 11.5px !important;
+  }
+
+  .nb__slot .hero__actions .nb__account--hero .nb__account-btn {
+    padding: 0 14px 0 5px;
+  }
+
+  .nb--open .nb__primary,
+  .nb--open .nb__slot {
+    display: none;
+  }
+
+  /* signed-in account chip on inner pages: centred in the bar */
+  .nb-account-fixed {
+    top: calc((var(--nb-h) - 38px) / 2 + var(--topbar-h, 0px));
+    right: 28px;
+  }
+}
+
+@media (max-width: 1239px) and (min-width: 1100px) {
+  .nb {
+    padding: 0 20px;
+  }
+
+  .nb__primary {
+    margin-left: 12px;
+    padding-left: 12px;
+  }
+
+  .nb__primary-link {
+    padding: 10px 10px;
+  }
+
+  .nb__slot .hero__actions {
+    gap: 8px;
+  }
+
+  .nb__slot .hero__actions .hero__action-btn {
+    padding: 0 13px;
+  }
+}
+
+@media (min-width: 1500px) {
+  .nb__primary-link {
+    font-size: 14px;
+    padding: 10px 15px;
+  }
+
+  .nb__slot .hero__actions .hero__action-btn {
+    padding: 0 22px;
+    font-size: 12px;
+  }
+}

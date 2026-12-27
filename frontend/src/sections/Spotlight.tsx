@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Spotlight.css";
 
 interface SpotlightItem {
@@ -77,37 +77,29 @@ export default function Spotlight() {
             onClick={() => navigate('/about/leadership')}
           >
             VIEW LEADERSHIP
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
           </button>
         </div>
 
-        {/* Right Column: List of items */}
+        {/* Right Column: the three topics as cards */}
         <div className="spotlight__right">
-          {spotlightItems.map((item, index) => (
-            <div key={item.id} className="spotlight__item-wrapper">
-              <div
-                className="spotlight__item"
-                onClick={() => navigate(item.path)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    navigate(item.path);
-                  }
-                }}
-              >
-                <div className="spotlight__item-header">
-                  <div className="spotlight__icon">
-                    {item.icon}
-                  </div>
-                  <h3 className="spotlight__item-title">{item.label}</h3>
-                </div>
+          {spotlightItems.map((item) => (
+            <Link key={item.id} to={item.path} className="spotlight__item">
+              <span className="spotlight__icon">{item.icon}</span>
+              <span className="spotlight__item-body">
+                <h3 className="spotlight__item-title">{item.label}</h3>
                 <p className="spotlight__item-desc">{item.description}</p>
-              </div>
-              {/* Divider (except for the last item) */}
-              {index < spotlightItems.length - 1 && (
-                <div className="spotlight__divider"></div>
-              )}
-            </div>
+              </span>
+              <span className="spotlight__item-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </span>
+            </Link>
           ))}
         </div>
 

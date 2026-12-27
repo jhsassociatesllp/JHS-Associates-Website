@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import "./Hero.css";
 import { bundledUrl, imageUrl } from '../utils/imageUrl'
@@ -213,6 +214,17 @@ export default function Hero() {
   const [cards, setCards] = useState<Card[]>(DEFAULT_CARDS);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+
+  // On desktop the top bar is a full-width strip, so the action buttons sit inside it.
+  // Below 1100px they stay in the hero as before.
+  const [barSlot, setBarSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1100px)");
+    const sync = () => setBarSlot(query.matches ? document.getElementById("nb-actions-slot") : null);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
   const [isAnimating, setIsAnimating] = useState(false);
   const autoSlideRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const isPausedRef = useRef(false);
@@ -529,44 +541,42 @@ export default function Hero() {
     );
   };
 
+  const heroActions = (
+    <div className="hero__actions">
+      <button
+        className="hero__action-btn hero__action-btn--navy hero__action-btn--desktop-only"
+        onClick={() => navigate("/request-proposal")}
+      >
+        Proposal Enquiry
+      </button>
+      <button
+        className="hero__action-btn hero__action-btn--solid hero__action-btn--desktop-only"
+        onClick={() => navigate("/about/careers")}
+      >
+        Join Our Team
+      </button>
+      <LanguageSwitcher />
+      {user ? (
+        <AccountMenu className="nb__account--hero" />
+      ) : (
+        <button
+          className="hero__action-btn hero__action-btn--outline hero__action-btn--desktop-only"
+          onClick={() => openAuthModal()}
+          title="Password-protected website account"
+        >
+          Account Login
+        </button>
+      )}
+    </div>
+  );
+
   return (
     <section className="hero">
       <div className="hero__bg" aria-hidden="true" />
       <EventMarquee />
 
-      {/* Top-right action buttons */}
-      <div className="hero__actions">
-        <button
-          className="hero__action-btn hero__action-btn--navy hero__action-btn--desktop-only"
-          onClick={() => navigate("/request-proposal")}
-        >
-          Proposal Enquiry
-        </button>
-        <button
-          className="hero__action-btn hero__action-btn--solid hero__action-btn--desktop-only"
-          onClick={() => navigate("/about/careers")}
-        >
-          Join Our Team
-        </button>
-        <button
-          className="hero__action-btn hero__action-btn--outline hero__action-btn--desktop-only"
-          onClick={() => navigate("/compliance-calendar-2026")}
-        >
-          Compliance Calendar
-        </button>
-        <LanguageSwitcher />
-        {user ? (
-          <AccountMenu className="nb__account--hero" />
-        ) : (
-          <button
-            className="hero__action-btn hero__action-btn--outline hero__action-btn--desktop-only"
-            onClick={() => openAuthModal()}
-            title="Password-protected website account"
-          >
-            Account Login
-          </button>
-        )}
-      </div>
+      {/* Top-right action buttons (in the top bar on desktop) */}
+      {barSlot ? createPortal(heroActions, barSlot) : heroActions}
 
       {/* Header */}
       <div className="hero__header">

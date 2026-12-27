@@ -5,6 +5,8 @@ export const SITE_NAME = 'JHS'
 export const SITE_URL = 'https://jhsassociates.in'
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/Uploads/logo.webp`
 
+import { PARTNER_PROFILES, ADVISER_SLUGS } from './partnerProfiles'
+
 export interface RouteMeta {
   title: string
   description: string
@@ -16,6 +18,24 @@ export const DEFAULT_META: RouteMeta = {
   title: 'JHS & Associates LLP | Chartered Accountants',
   description: 'JHS & Associates LLP, Chartered Accountants, established 1981. Audit, taxation, consulting, corporate finance and outsourcing from 14 offices in India.',
 }
+
+/** One entry per partner profile page (/about/leadership/<name>) */
+const PROFILE_SEO: Record<string, RouteMeta> = Object.fromEntries(
+  PARTNER_PROFILES.map((p) => {
+    const role = ADVISER_SLUGS.has(p.slug) ? 'Advisory Board Member' : 'Partner'
+    const description = p.area
+      ? `${p.siteName}, ${role} at JHS & Associates LLP, Chartered Accountants. ${p.area}.`
+      : `${p.siteName}, ${role} at JHS & Associates LLP, Chartered Accountants: qualifications, experience and areas of work.`
+    return [
+      `/about/leadership/${p.slug}`,
+      {
+        title: `${p.siteName} | ${role} | JHS & Associates`,
+        description: description.length > 158 ? `${description.slice(0, 155).replace(/[ ,;:.]+\S*$/, '')}...` : description,
+        ...(p.photo ? { image: `${SITE_URL}${p.photo.src}` } : {}),
+      },
+    ]
+  }),
+)
 
 export const SEO_META: Record<string, RouteMeta> = {
   '/': { title: 'JHS & Associates LLP | Chartered Accountants in India', description: 'JHS & Associates LLP, Chartered Accountants, established 1981. Audit, taxation, consulting, corporate finance and outsourcing from 14 offices in India.' },
@@ -104,6 +124,7 @@ export const SEO_META: Record<string, RouteMeta> = {
   '/about/our-story': { title: 'Our Story: Chartered Accountants since 1981 | JHS LLP', description: 'The history of JHS & Associates LLP, a firm of Chartered Accountants in practice since 1981.' },
   '/about/mission-vision': { title: 'Our Mission, Vision and Values | JHS & Associates LLP', description: 'The mission, vision and values that guide the work of JHS & Associates LLP, Chartered Accountants.' },
   '/about/leadership': { title: 'Leadership Team: Partners and Advisors | JHS & Associates', description: 'The Governance Council, partners and advisors of JHS & Associates LLP, with qualifications and practice areas.', image: `${SITE_URL}/Uploads/leadership-hero-clean.webp` },
+  ...PROFILE_SEO,
   '/about/csr': { title: 'Corporate Social Responsibility at JHS & Associates', description: 'Community and social responsibility activities of JHS & Associates LLP, Chartered Accountants.' },
   '/about/careers': { title: 'Careers and CA Articleship Openings | JHS & Associates LLP', description: 'Open positions and CA articleship opportunities at JHS & Associates LLP, and how to apply.', image: `${SITE_URL}/Uploads/Career-Hero-Bg.webp` },
   '/about/our-offices': { title: 'Our 14 Offices Across India | JHS & Associates LLP', description: 'Addresses and contact details of the 14 offices of JHS & Associates LLP, Chartered Accountants, in India.' },

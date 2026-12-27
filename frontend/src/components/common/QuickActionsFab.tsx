@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Phone, CalendarCheck, ChevronUp, ChevronDown } from 'lucide-react'
+import { Phone, CalendarCheck, ClipboardCheck, ChevronUp } from 'lucide-react'
 import './QuickActionsFab.css'
 
 interface QuickAction {
@@ -8,15 +8,17 @@ interface QuickAction {
   label: string
   icon: React.ReactNode
   path: string
-  variant: 'primary' | 'secondary'
+  hint: string
+  variant: 'primary' | 'secondary' | 'mixed'
 }
 
 const ACTIONS: QuickAction[] = [
-  { key: 'appointment', label: 'Book Appointment', icon: <CalendarCheck size={17} />, path: '/book-appointment', variant: 'secondary' },
-  { key: 'contact', label: 'Contact Us', icon: <Phone size={17} />, path: '/contact', variant: 'primary' },
+  { key: 'compliance', label: 'Compliance Calendar', hint: 'Due dates, month by month', icon: <ClipboardCheck size={18} />, path: '/compliance-calendar-2026', variant: 'mixed' },
+  { key: 'appointment', label: 'Book Appointment', hint: 'Meet our team', icon: <CalendarCheck size={18} />, path: '/book-appointment', variant: 'secondary' },
+  { key: 'contact', label: 'Contact Us', hint: 'Write or call us', icon: <Phone size={18} />, path: '/contact', variant: 'primary' },
 ]
 
-/** Floating button that opens two options: Book Appointment and Contact Us. It sits above the chat assistant when that is switched on. */
+/** Floating button that opens three options: Compliance Calendar, Book Appointment and Contact Us. It sits above the chat assistant when that is switched on. */
 export default function QuickActionsFab({ aboveChat = false }: { aboveChat?: boolean }) {
   const [isOpen, setIsOpen] = useState(false)
   const navigate = useNavigate()
@@ -46,11 +48,14 @@ export default function QuickActionsFab({ aboveChat = false }: { aboveChat?: boo
             key={action.key}
             type="button"
             className="quick-fab__action"
-            style={{ transitionDelay: isOpen ? `${index * 50}ms` : '0ms' }}
+            style={{ transitionDelay: isOpen ? `${(ACTIONS.length - 1 - index) * 55}ms` : '0ms' }}
             tabIndex={isOpen ? 0 : -1}
             onClick={() => goTo(action.path)}
           >
-            <span>{action.label}</span>
+            <span className="quick-fab__action-text">
+              <span className="quick-fab__action-label">{action.label}</span>
+              <span className="quick-fab__action-hint">{action.hint}</span>
+            </span>
             <span className={`quick-fab__action-icon quick-fab__action-icon--${action.variant}`}>
               {action.icon}
             </span>
@@ -60,12 +65,12 @@ export default function QuickActionsFab({ aboveChat = false }: { aboveChat?: boo
 
       <button
         type="button"
-        className="quick-fab__toggle"
+        className={`quick-fab__toggle${isOpen ? ' quick-fab__toggle--open' : ''}`}
         onClick={() => setIsOpen((open) => !open)}
         aria-label={isOpen ? 'Close quick actions menu' : 'Open quick actions menu'}
         aria-expanded={isOpen}
       >
-        {isOpen ? <ChevronDown size={24} /> : <ChevronUp size={24} />}
+        <ChevronUp size={24} />
       </button>
     </div>
   )

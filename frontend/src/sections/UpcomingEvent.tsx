@@ -32,13 +32,16 @@ function Countdown({ start }: { start: string }) {
   const c = useCountdown(start)
   if (!c) return <span className="ue-live"><i /> Happening now</span>
   return (
-    <div className="ue-count" aria-label="Time until the event starts">
-      {[['Days', c.days], ['Hours', c.hours], ['Mins', c.minutes], ['Secs', c.seconds]].map(([label, value]) => (
-        <div key={label as string}>
-          <strong>{String(value).padStart(2, '0')}</strong>
-          <span>{label}</span>
-        </div>
-      ))}
+    <div className="ue-count-wrap">
+      <span className="ue-count-label">Starts in</span>
+      <div className="ue-count" aria-label="Time until the event starts">
+        {[['Days', c.days], ['Hours', c.hours], ['Mins', c.minutes], ['Secs', c.seconds]].map(([label, value]) => (
+          <div key={label as string}>
+            <strong>{String(value).padStart(2, '0')}</strong>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
@@ -156,7 +159,7 @@ export function HeroEventPill() {
  * upcoming events (admin-managed). It scrolls away with the page; the navbar below it uses
  * the --topbar-h variable to sit just under it and slide up as the bar leaves the screen.
  */
-const MARQUEE_HEIGHT = 42
+const MARQUEE_HEIGHT = 36
 // time one event takes to cross the screen: slow enough to read it while it moves
 const SECONDS_PER_ITEM = 13
 

@@ -234,6 +234,34 @@
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
+.partner-card--linked { cursor: pointer; }
+
+/* a clear link laid over the whole card opens the profile; Connect sits above it and stays its own link */
+.partner-card__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 24px;
+}
+
+.partner-card__cover:focus-visible {
+  outline: 3px solid #0a66c2;
+  outline-offset: 2px;
+}
+
+.partner-card__cover-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.partner-card--linked:hover .partner-card__name {
+  color: #D62049;
+}
+
 .partner-card:hover {
   transform: translateY(-6px);
   border-color: #b8d2ee;
@@ -411,6 +439,8 @@
 }
 
 .partner-card__social {
+  position: relative;
+  z-index: 2;
   align-self: stretch;
   display: flex;
   align-items: center;

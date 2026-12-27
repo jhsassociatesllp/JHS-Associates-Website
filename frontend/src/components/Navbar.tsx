@@ -179,6 +179,16 @@ const NAV_ITEMS: NavItem[] = [
   },
 ];
 
+/** Menu entries shown directly in the top bar on desktop (the logo already leads home). */
+const PRIMARY_ITEMS = NAV_ITEMS.filter((n) => ['insights', 'services', 'sectors', 'about', 'contact'].includes(n.id));
+
+/** True when the page being viewed belongs to this menu section (its own link or any link under it). */
+const ownsPath = (item: NavItem, path: string): boolean => {
+  const hit = (href?: string) => !!href && href !== '/' && (path === href || path.startsWith(href + '/'));
+  if (hit(item.href)) return true;
+  return (item.subItems ?? []).some((sub) => hit(sub.href) || (sub.children ?? []).some((c) => hit(c.href)));
+};
+
 // ─── Component ─────────────────────────────────────────────────
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -188,7 +198,8 @@ const Navbar = () => {
   const [selectedId, setSelectedId] = useState<string>("insights");
   const { user, openAuthModal, logout } = useSiteAuth();
   // The home page shows the account chip in the hero's action row instead.
-  const isHome = useLocation().pathname === "/";
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
 
   const menuOpenRef = useRef(menuOpen);
   useEffect(() => {
@@ -366,6 +377,34 @@ const Navbar = () => {
           </a>
         </div>
 
+        <nav className="nb__primary" aria-label="Main sections">
+          {PRIMARY_ITEMS.map((item) =>
+            item.href ? (
+              <Link
+                key={item.id}
+                to={item.href}
+                className={`nb__primary-link ${ownsPath(item, pathname) ? "is-current" : ""}`}
+                aria-current={ownsPath(item, pathname) ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <button
+                key={item.id}
+                type="button"
+                className={`nb__primary-link ${ownsPath(item, pathname) ? "is-current" : ""}`}
+                aria-haspopup="dialog"
+                aria-current={ownsPath(item, pathname) ? "page" : undefined}
+                onClick={() => openMenu(item.id)}
+              >
+                {item.label}
+              </button>
+            )
+          )}
+        </nav>
+
+        {/* The home page puts its action buttons here (Proposal Enquiry, Join Our Team, language, login) */}
+        <div className="nb__slot" id="nb-actions-slot" />
       </header>
 
       {/* Signed-in account chip: fixed top-right on inner pages */}

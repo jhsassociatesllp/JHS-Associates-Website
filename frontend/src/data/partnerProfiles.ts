@@ -289,6 +289,7 @@ export const PARTNER_PROFILES: PartnerProfile[] = [
       {
         "title": "Experience",
         "items": [
+          "Internal Audit of multiple clientele like Hive Carbon Zero Developers Pvt Ltd, HDB Financials, Kotak Mahindra Bank Limited, Kotak Mahindra Prime Limited, Kotak Asset Management Company Pvt Ltd, Nippon Life India Asset Management Ltd Tata Starbucks Pvt Ltd, Tata Sons Ltd, Tata Industries Ltd, Tata Services Ltd, Associated Company Ltd, HDFC Ltd, Association of Mutual Funds in India, Reliance Capital Ltd, Reliance Home Finance Limited, Reliance Commercial Finance Ltd, Nalco Champion Dai-Ichi India Private Limited and Mary Kom Regional Boxing Foundation.",
           "Vendor Audits for NBFC & Banks as per RBI Guidelines",
           "Internal Audits and Internal Financial Control Implementation for various Asset Management Companies, NBFCs, Portfolio Management Services etc,",
           "Preparation of SOPs for a Quick Restaurant Service, Section 8 Companies and Manufacturing Companies"
@@ -467,7 +468,8 @@ export const PARTNER_PROFILES: PartnerProfile[] = [
     "siteName": "Huzefa Mala",
     "firstName": "Huzefa",
     "designation": "Partner",
-    "experience": "20 years",
+    "area": "Income Tax, Tax Compliances, Tax Advisory, Tax Appeals, Tax Planning, Accounting and Tax Compliance Outsourcing Services, Financial & Tax Due Diligence",
+    "experience": "20+ years",
     "qualifications": [
       "FCA (ICAI)",
       "M.Com.",
@@ -475,9 +477,10 @@ export const PARTNER_PROFILES: PartnerProfile[] = [
       "CA (UK)"
     ],
     "about": [
-      "Huzefa is a seasoned tax professional with over 20 years of extensive experience in direct and indirect taxation. He provides strategic tax advisory and compliance solutions to diverse business organizations and corporate entities, leveraging his deep expertise in the evolving tax ecosystem.",
-      "His core competencies include Tax and GST Audits, litigation support, representation before tax authorities, and facilitating tax refunds. He leads the Tax Outsourcing Services vertical, managing end-to-end tax compliance for a global petroleum company overseeing over 300 fuel stations across India.",
-      "Beyond his professional expertise, Huzefa is an avid endurance athlete, regularly participating in marathons, trekking, and swimming. He is also the Founder and ex-convenor of the Byculla CPE Study Circle contributing actively to professional learning and knowledge-sharing initiatives."
+      "Huzefa is a Chartered Accountant with over 20 years of experience in tax advisory and audits under Income Tax, tax litigation (assessments, appeals and survey matters), financial and tax due diligence, domestic and overseas outsourcing services, and startups and business process automation.",
+      "His areas of specialisation include representation, litigation, tax refunds and due diligence matters. He has a keen interest in developing finance and tax outsourcing services in the USA, UK, Canada and GCC countries, and has recently started working extensively on AI to help businesses automate.",
+      "He leads a tax outsourcing services vertical that manages one of the global petroleum companies operating in India, with over 280 fuel stations.",
+      "Huzefa is NET qualified and a lecturer at Sydenham College of Commerce & Economics and Bharati Vidya Bhavans College. He has also taught taxation at many CA coaching institutions. Outside work, he loves to run marathons and travel across the globe."
     ],
     "sections": [
       {
@@ -502,11 +505,23 @@ export const PARTNER_PROFILES: PartnerProfile[] = [
         ]
       },
       {
-        "title": "Thought Leadership",
+        "title": "Professional Roles",
         "items": [
-          "Huzefa has made several notable contributions to professional bodies and ICAI.",
-          "He is a dynamic speaker and has conducted various training sessions at various events and industry forums under Income tax & GST.",
-          "He has strong inter-personal & representation skills."
+          "Founder Convenor of Byculla CPE Study Circle for FY 2016-17 and 2017-18",
+          "Nominated Member to Internal Audit Committee of WIRC of ICAI for the year 2017-18",
+          "Nominated Member to Indirect Taxes & GST Committee of WIRC of ICAI for the year 2021-22",
+          "Speaker and Mentor to students pursuing professional courses, including the Chartered Accountancy course"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Director, JHS Consulting Pvt. Ltd. (October 2025 - Present)",
+          "Partner, JHS & Associates LLP (December 2019 - October 2025)",
+          "Senior Partner, MOK & Associates (August 2016 - December 2019)",
+          "Proprietor, H. M. Mala & Associates, Chartered Accountants (2015 - 2016)",
+          "Assistant Professor, Sydenham College (2014 - 2015)",
+          "Assistant Professor, Bhartiya Vidya Bhavans College, Chowpatty, Mumbai (April 2013 - March 2014)"
         ]
       }
     ],
@@ -834,6 +849,546 @@ export const PARTNER_PROFILES: PartnerProfile[] = [
       "src": "/Uploads/partner-profiles/raj-shah.webp",
       "blend": true
     }
+  },
+  {
+    "slug": "alpesh-vaniya",
+    "siteName": "Alpesh Vaniya",
+    "firstName": "Alpesh",
+    "designation": "Partner, Ahmedabad",
+    "qualifications": [
+      "Chartered Accountant – Institute of Chartered Accountants of India (Accounting and Finance)",
+      "Bachelor of Commerce, Accounting – Maharaja Sayajirao University of Baroda, Vadodara (June 2022)"
+    ],
+    "about": [
+      "Alpesh is a Partner at JHS & Associates LLP, based in Ahmedabad. His top skills are internal audits, tax preparation and IT audit."
+    ],
+    "sections": [
+      {
+        "title": "Top Skills",
+        "items": [
+          "Internal Audits",
+          "Tax Preparation",
+          "IT Audit"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Partner, JHS & Associates LLP (April 2024 - Present)",
+          "Chartered Accountant, Dhaval D Thakkar & Co., Ahmedabad (May 2022 - February 2023)",
+          "Account and finance manager, BoxBite, Ahmedabad (May 2022 - February 2023)",
+          "Accountant, Shyam Group (December 2016 - May 2022)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "disha-shah",
+    "siteName": "Disha Shah",
+    "firstName": "Disha",
+    "designation": "Partner, GRIC",
+    "area": "Internal Audit & Governance, ERM",
+    "qualifications": [
+      "CA – Institute of Chartered Accountants of India (2008 - 2012)"
+    ],
+    "about": [
+      "Disha is Partner, GRIC at JHS & Associates LLP. She works with business owners and boards on governance, internal audit, internal controls and risk. Before JHS, she was at EY.",
+      "She hosts the JHS Classic Leadership Series, now relaunched as a podcast: conversations with leaders on risk, judgment and the decisions that don't fit on a dashboard."
+    ],
+    "sections": [
+      {
+        "title": "Top Skills",
+        "items": [
+          "Tax",
+          "Accounting",
+          "Financial Reporting"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Partner, JHS & Associates LLP, Mumbai (July 2024 - Present)",
+          "Partner, A S O S & Co. Chartered Accountants, Mumbai (May 2019 - Present)",
+          "Manager, Mazars Business Advisors Private Limited (March 2018 - April 2019)",
+          "Manager, Rent Alpha Private Limited (July 2017 - February 2018)",
+          "Consultant, Ernst & Young LLP, Mumbai (February 2016 - March 2017)",
+          "Qualified Executive - Internal Audit & Advisory, CNK & Associates LLP, Mumbai (August 2013 - January 2016)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "geethika-ghanta",
+    "siteName": "Geethika Ghanta",
+    "firstName": "Geethika",
+    "designation": "Associate Partner",
+    "experience": "7+ years",
+    "qualifications": [
+      "CA, Chartered Accountancy – Institute of Chartered Accountants of India (2011 - 2017)"
+    ],
+    "about": [
+      "Geethika is a Chartered Accountant based in Hyderabad, with over 7 years of finance experience in financial planning and analysis (FP&A), audit and compliance, across industries including recruitment, IT, pharma, healthcare and construction.",
+      "She is Managing Director at NextGen Hire Services Private Limited and Partner at GPN & Company Chartered Accountants. Earlier, she served as AVP – FP&A and Digital Transformation, leading finance transformation projects, improving reporting cycles and enhancing business visibility through automation and process optimisation.",
+      "Her expertise includes preparing IGAAP-compliant financial statements, general ledger maintenance, month-end and year-end closures, statutory, internal and tax audits, and developing SOPs and internal control systems. She has led and mentored finance teams."
+    ],
+    "sections": [
+      {
+        "title": "Top Skills",
+        "items": [
+          "Business Ownership",
+          "Start-up Leadership",
+          "Corporate Finance"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Managing Director, NextGen Hire Services Private Limited, Hyderabad (October 2025 - Present)",
+          "Partner, GPN & Company Chartered Accountants, Hyderabad (June 2024 - Present)",
+          "Financial Consultant & ERP Advisor, Everlogic Business Solutions Pvt Ltd, Hyderabad (September 2024 - October 2025)",
+          "Associate Vice President, Brane Group, Hyderabad (April 2024 - September 2024)",
+          "Finance Solution Leader, Brane Group, Hyderabad (April 2021 - March 2024)",
+          "Associate solution leader, Brane Group (April 2020 - April 2021)",
+          "Manager, Pary and co chartered accountants, Hyderabad (November 2017 - April 2020)",
+          "Article Assistant, MVS & CO, Hyderabad (August 2013 - October 2016)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "huzefa-kaka",
+    "siteName": "Huzefa Kaka",
+    "firstName": "Huzefa",
+    "designation": "Executive Director",
+    "area": "Risk Management, Internal Audit, Concurrent Audit, Consulting",
+    "experience": "20+ years",
+    "qualifications": [
+      "Diploma in Management",
+      "AI Tools Workshop (Certification)",
+      "Certification in Mutual Fund, Business, Management, Marketing, and Related Support Services – National Institute of Securities Markets (NISM) (August 2025 - August 2028)",
+      "CDSL training batch, Depository Participant (2015 - 2019)",
+      "B.Com, Financial Accounts, Direct, Indirect Taxation, Economics, Management Accounts, Costing & Auditing – Burhani College of Commerce & Arts (1991 - 1996)"
+    ],
+    "about": [
+      "Huzefa is Executive Director at JHS Consulting Private Limited and Director at JHS & Associates LLP, based in Mumbai. He has over 20 years of experience in risk management, internal audit, concurrent audit and consulting, with experience in fixed assets management solutions and in internal and concurrent audit assignments across industries.",
+      "He has worked extensively on both the implementation and consulting of projects in financial business process reviews, internal audits, concurrent (V-CIP) KYC/AML audits, SoP creation and review, SEBI mandated internal audits, governance, risk and compliance review, and management audits of brokerage houses.",
+      "He received accolades from the senior most management of a large private bank for identifying gaps in their loan books. He has been recognised for his volunteer work and guides youngsters in education and finding employment."
+    ],
+    "sections": [
+      {
+        "title": "Areas of Work",
+        "items": [
+          "Financial business process reviews",
+          "Internal audits",
+          "Concurrent (V-CIP) KYC/AML audits",
+          "SoP creation and review",
+          "SEBI mandated internal audits",
+          "Governance, Risk & compliance review",
+          "Management audits of brokerage houses"
+        ]
+      },
+      {
+        "title": "Sectors Worked",
+        "items": [
+          "Healthcare",
+          "Construction",
+          "Real Estate",
+          "BFSI",
+          "NGO",
+          "Education"
+        ]
+      },
+      {
+        "title": "Major Projects",
+        "items": [
+          "Internal audit & pre-audit of Construction & real estate companies",
+          "SEBI mandated Internal audits for Custodian, DDP, Brokers & DP, GRC review, etc.",
+          "Internal & Concurrent Audits for Banks",
+          "Review and Creation of Standard Operating Procedures and manuals",
+          "Payroll reviews",
+          "Fixed Assets Management Solutions & Multi location services"
+        ]
+      },
+      {
+        "title": "Clients Worked",
+        "items": [
+          "Supreme Infrastructure",
+          "HDFC Bank",
+          "HDFC Securities",
+          "TATA Securities",
+          "Kotak Mahindra Bank",
+          "Edelweiss",
+          "Reliance Capital",
+          "Fortis",
+          "Price Aly Khan Hospital",
+          "Manipal Ankur",
+          "Swades Foundation",
+          "ICICI Emerging India Fund",
+          "Indira Gandhi IDR (subsidiary of RBI)"
+        ]
+      },
+      {
+        "title": "Languages",
+        "items": [
+          "Hindi",
+          "Gujarati (Professional Working)",
+          "English (Professional Working)"
+        ]
+      },
+      {
+        "title": "Publications",
+        "items": [
+          "Basics of Stock Market"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Executive Director, JHS Consulting Pvt Ltd",
+          "Director, JHS & Associates LLP, Mumbai (May 2020 - Present)",
+          "Associate Director, JHS & Associates LLP, Mumbai (April 2018 - May 2020)",
+          "Principal, JHS & Associates LLP (February 2012 - May 2020)",
+          "Team Lead - Audits & Compliances, Rajeev & Rajesh Chartered Accountants (April 2022 - June 2025)",
+          "Executive Director, WEchartered Consultancy Pvt. Ltd. (February 2025 - April 2025)",
+          "Assistant Manager, NMAH & Associates LLP (April 2012 - September 2015)",
+          "Senior Consultant, Verita Management Advisors Pvt. Ltd (February 2012 - July 2015)",
+          "Assistant Manager, Haribhakti & Co. (November 2007 - February 2012)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "jagdish-solanki",
+    "siteName": "Jagdish Solanki",
+    "firstName": "Jagdish",
+    "designation": "Partner, Bengaluru",
+    "qualifications": [],
+    "about": [
+      "Jagdish is a Partner at JHS & Associates LLP, based in Bengaluru. Before JHS, he held tax and internal audit roles at Lifestyle International, Cadila Pharmaceuticals, Tata Global Beverages, Gujarat Gas and Tata Chemicals."
+    ],
+    "sections": [
+      {
+        "title": "Top Skills",
+        "items": [
+          "MIS",
+          "Gas",
+          "Pipelines"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Partner, JHS & Associates LLP, Bengaluru (August 2021 - Present)",
+          "Assistant Vice President - Group Tax, Lifestyle International Pvt Ltd, Bengaluru (April 2015 - June 2022)",
+          "Head of Tax, Cadila Pharmaceuticals Limited (October 2014 - August 2015)",
+          "Senior Manager - Taxation, Tata Global Beverages, Bengaluru (January 2013 - October 2014)",
+          "Tax Manager, Gujarat Gas Limited, Ahmedabad (January 2005 - December 2012)",
+          "Assistant Manager Internal Audit, Tata Chemicals, Mithapur (January 2003 - December 2004)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "kalpesh-parmar",
+    "siteName": "Kalpesh Parmar",
+    "firstName": "Kalpesh",
+    "designation": "Senior Partner, Vadodara",
+    "experience": "27+ years",
+    "qualifications": [
+      "Chartered Accountant – Institute of Chartered Accountants of India (June 1993 - January 1997)"
+    ],
+    "about": [
+      "Kalpesh has over 27 years of expertise in advising on complex taxation matters, including international taxation and exchange control regulations, across various industries. He specialises in structuring transactions and entities, providing virtual CFO services, and guiding foreign companies in establishing and operating in India.",
+      "As the leader of the Gujarat region, he has managed intricate acquisitions, transfer pricing, and family dispute arrangements. He has a proven track record of successfully arguing tax litigations on unprecedented issues, showcasing deep understanding of financial and regulatory aspects.",
+      "A practising professional with over 27 years of experience in strategic planning, client relationship management, team mentorship, risk and compliance, internal audit and building a culture of innovation and excellence."
+    ],
+    "sections": [
+      {
+        "title": "Top Skills",
+        "items": [
+          "International Tax",
+          "Tax Litigation",
+          "Leadership"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Senior Partner, JHS & Associates LLP, Vadodara (June 2008 - Present)",
+          "Partner, J.R.S. Patel & Co., Vadodara (June 1995 - October 2021)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "narayana-rao-malla",
+    "siteName": "Narayana Rao Malla",
+    "firstName": "Narayana",
+    "designation": "Partner, Bengaluru",
+    "qualifications": [
+      "Chartered Accountant – Institute of Chartered Accountants of India (1999 - 2004)",
+      "Executive Programme in Leadership Management, Organizational Leadership – Indian Institute of Management, Calcutta (June 2017 - March 2018)",
+      "AI Tools Workshop (Certification)",
+      "Government Degree College, Ichapuram (1996 - 1999)"
+    ],
+    "about": [
+      "Narayana is a Partner at JHS & Associates LLP, based in Bengaluru. He has a demonstrated history of working in the retail industry, including as General Manager, Group Accounts and Controls at Lifestyle International Pvt Ltd.",
+      "He is skilled in retail, internal controls, accounting, management information systems (MIS), financial reporting and business analysis, and is a Chartered Accountant from the Institute of Chartered Accountants of India."
+    ],
+    "sections": [
+      {
+        "title": "Top Skills",
+        "items": [
+          "Fraud Prevention",
+          "Internal Audits",
+          "Financial Management"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Partner, JHS & Associates LLP, Bengaluru (August 2021 - Present)",
+          "General Manager Group Accounts and Controls, Lifestyle International Pvt Ltd (January 2009 - July 2021)",
+          "Manager Commercial, Reliance Footprint Limited (February 2007 - January 2009)",
+          "Oracle Application Consultant, Lifestyle International Pvt Ltd (March 2005 - February 2007)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "parth-shah",
+    "siteName": "Parth Shah",
+    "firstName": "Parth",
+    "designation": "Partner, Ahmedabad",
+    "area": "Internal Audits, Virtual CFO, Consulting, Book Keeping, Tax Advisory",
+    "experience": "10+ years",
+    "qualifications": [
+      "Chartered Accountant – Institute of Chartered Accountants of India",
+      "Bachelor of Commerce – H. L. College of Commerce (March 2008 - March 2011)"
+    ],
+    "about": [
+      "Parth is a Chartered Accountant with over a decade of professional experience in internal audits, direct and indirect tax, financial statements and operations management.",
+      "His career includes leadership roles in accounts and audit within the manufacturing sector, coupled with strategic financial services that span ESG reporting, risk management and tax resolution. These experiences equip him to deliver tailored solutions that drive operational efficiency and financial control."
+    ],
+    "sections": [
+      {
+        "title": "Top Skills",
+        "items": [
+          "Internal Audits",
+          "Project Finance",
+          "Operations Management"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Partner, JHS & Associates LLP, Ahmedabad (June 2026 - Present)",
+          "Partner, JPPS And Associates (April 2019 - Present)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "raj-dabburi",
+    "siteName": "Raj Dabburi",
+    "firstName": "Raj",
+    "designation": "Partner and Head of Corporate Finance & Strategic CFO Services",
+    "area": "Corporate Finance, Fund Raising, Strategic CFO & Advisory, Transaction Advisory & PPP",
+    "experience": "25+ years",
+    "qualifications": [
+      "Chartered Accountant – Institute of Chartered Accountants of India",
+      "General Management Program (GMP) – Harvard Business School (2016)",
+      "Leadership Program, Maximising Your Leadership Potential – Harvard Business School Executive Education (2014)"
+    ],
+    "about": [
+      "Raj has over 25 years of experience across India and international markets with Citibank, HSBC, KPMG, Aurobindo, AKDN and Government. He has led and advised on 200+ transactions and strategic initiatives aggregating over US$7 billion, from mobilising capital and structuring complex deals to establishing institutions, investment platforms and large-scale infrastructure initiatives.",
+      "At JHS, he founded and leads an AI-enabled Corporate Finance & Strategic CFO practice that combines domain expertise with digital and AI tools to enhance research, analysis, financial modelling, transaction execution and strategic decision support. The vertical serves startups, MSMEs, large corporates and not-for-profit institutions, with active mandates spanning fund raising, strategic CFO services, business planning, growth strategy, transaction advisory and institutional partnerships."
+    ],
+    "sections": [
+      {
+        "title": "Areas of Work",
+        "items": [
+          "Corporate Finance & Fund Raising: structuring and closing capital raises, transactions and strategic partnerships",
+          "Strategic CFO & Advisory: serving as a CFO-level partner to organisations navigating growth, transformation and institutional complexity",
+          "Transaction Advisory & PPP: infrastructure finance, PPP structuring, project preparation and investment mobilisation across government, DFIs and private sector stakeholders"
+        ]
+      },
+      {
+        "title": "Key Areas of Focus at JHS",
+        "items": [
+          "Debt and Equity Fund Raising",
+          "Project Finance and Structured Transactions",
+          "Strategic CFO and Finance Transformation Services",
+          "Business Planning and Growth Strategy",
+          "IPO and Capital Market Readiness Support",
+          "Founder and Promoter Transition Support",
+          "Board, Governance and Stakeholder Advisory"
+        ]
+      },
+      {
+        "title": "Top Skills",
+        "items": [
+          "CFO",
+          "Regulatory Compliance",
+          "Auditing"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Partner and Head of Corporate Finance & Strategic CFO services, JHS Consulting Pvt Ltd (August 2025 - Present)",
+          "Founder, DCF Advisory (September 2025 - Present)",
+          "Strategic CFO, Aga Khan Agency for Habitat India (November 2025 - Present)",
+          "Partner, Transaction Advisory, Cities Forum (November 2025 - June 2026)",
+          "Chief Financial Officer - Projects, India, Aga Khan Development Network (January 2023 - August 2025)",
+          "VP and Head - Corporate Finance, Treasury and Strategy, Aurobindo Realty & Infrastructure Private Limited (May 2021 - December 2022)",
+          "Vice President and Chief Investment Officer, Andhra Pradesh Urban Infrastructure Asset Management Ltd and Andhra Pradesh Urban Development Fund (December 2016 - April 2021)",
+          "Co Founder, EduSmile (October 2015 - December 2016)",
+          "Chief Executive Officer, ARMMAN (February 2016 - September 2016)",
+          "VP and Head of Corporate Finance and Debt Syndication, Karvy Financial Services Limited (February 2014 - October 2015)",
+          "Director and Head of Corporate Finance and Debt Advisory, KPMG, Bahrain & Qatar (January 2009 - February 2014)",
+          "Associate Vice President, HSS, HSCI, HSBC (October 2007 - January 2009)",
+          "Manager, Structured Corporate Finance, Corporate & Investment Banking, Citibank (November 2004 - October 2007)",
+          "Senior Analyst, Business Analytics, Dun & Bradstreet (August 2002 - November 2004)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "saurabh-shah",
+    "siteName": "Saurabh Shah",
+    "firstName": "Saurabh",
+    "designation": "Partner, Vadodara",
+    "qualifications": [],
+    "about": [
+      "Saurabh is a Partner at JHS & Associates LLP, based in Vadodara, Gujarat."
+    ],
+    "sections": []
+  },
+  {
+    "slug": "sharad-mohata",
+    "siteName": "Sharad Mohata",
+    "firstName": "Sharad",
+    "designation": "Senior Partner, Kolkata",
+    "experience": "27+ years",
+    "qualifications": [
+      "Chartered Accountant – Institute of Chartered Accountants of India (Accountancy and Taxation)"
+    ],
+    "about": [
+      "Sharad is a practising Chartered Accountant with over 27 years of experience in the field of audits, assurances, taxation, accountancy and business strategic planning."
+    ],
+    "sections": [
+      {
+        "title": "Top Skills",
+        "items": [
+          "Business Development",
+          "Accounting",
+          "Taxation"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Senior Partner, JHS & Associates LLP (April 2019 - Present)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "shreena-panara",
+    "siteName": "Shreena Panara",
+    "firstName": "Shreena",
+    "designation": "Partner",
+    "qualifications": [
+      "Chartered Accountant – Institute of Chartered Accountants of India (2015 - 2020)",
+      "Bachelor of Commerce – Saurashtra University (2015 - 2018)"
+    ],
+    "about": [
+      "Shreena is a Chartered Accountant based in Rajkot, Gujarat, with a Bachelor of Commerce from Saurashtra University. Her experience is in accounting, taxation, auditing and finance."
+    ],
+    "sections": [
+      {
+        "title": "Top Skills",
+        "items": [
+          "Accounting",
+          "Indirect Taxation",
+          "Taxation"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Chartered Accountant, H T A and Associates, Rajkot (July 2022 - Present)",
+          "Chartered Accountant, Ghanshyam Engineering Company, Rajkot (February 2021 - December 2022)",
+          "Article Assistant, R. Harsoda and Associates, Rajkot (February 2017 - February 2020)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "tausif-shaikh",
+    "siteName": "Tausif Shaikh",
+    "firstName": "Tausif",
+    "designation": "Partner, Mumbai",
+    "qualifications": [
+      "CA – Institute of Chartered Accountants of India (Taxation)",
+      "Artificial Intelligence for CA (AICA) - Level 1"
+    ],
+    "about": [
+      "Tausif is a Partner at JHS & Associates LLP, based in Mumbai."
+    ],
+    "sections": [
+      {
+        "title": "Top Skills",
+        "items": [
+          "Microsoft Office",
+          "Microsoft Excel",
+          "Customer Service"
+        ]
+      },
+      {
+        "title": "Experience",
+        "items": [
+          "Partner, JHS & Associates LLP (April 2021 - Present)",
+          "Managing Partner, Self employed, Mumbai Metropolitan Region (February 2018 - August 2021)",
+          "Audit Assistant, V J Kulkarni & Associates (October 2016 - December 2017)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "viranch-modi",
+    "siteName": "Viranch Modi",
+    "firstName": "Viranch",
+    "designation": "Partner, Vadodara",
+    "qualifications": [
+      "Chartered Accountant – Institute of Chartered Accountants of India (Taxation)"
+    ],
+    "about": [
+      "Viranch is a Partner at JHS & Associates LLP, based in Vadodara, Gujarat. He has been with JHS & Associates LLP since July 2006."
+    ],
+    "sections": [
+      {
+        "title": "Top Skills",
+        "items": [
+          "Direct Tax",
+          "Indirect Tax",
+          "Auditing",
+          "Indian Taxation"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "virendra-nayyar",
+    "siteName": "Virendra Nayyar",
+    "firstName": "Virendra",
+    "designation": "Partner, Vadodara",
+    "qualifications": [],
+    "about": [
+      "Virendra is a Chartered Accountant at JHS & Associates LLP, based in Vadodara, Gujarat."
+    ],
+    "sections": []
   }
 ]
 
@@ -846,6 +1401,9 @@ export const profileBySlug = (slug: string): PartnerProfile | undefined =>
   PARTNER_PROFILES.find((p) => p.slug === slug)
 
 /** Advisory Board Members: their pages and tags never call them partners */
-export const ADVISER_SLUGS = new Set(['amitkumar-more', 'dipika-bisawa', 'huzefa-mala'])
+export const ADVISER_SLUGS = new Set(['amitkumar-more', 'dipika-bisawa', 'huzefa-kaka', 'huzefa-mala', 'raj-dabburi'])
+
+/** Associate Partners: named as such in the page description */
+export const ASSOCIATE_PARTNER_SLUGS = new Set(['geethika-ghanta'])
 
 export const profilePath = (p: PartnerProfile): string => `/about/leadership/${p.slug}`

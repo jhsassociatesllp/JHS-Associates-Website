@@ -5,7 +5,7 @@ export const SITE_NAME = 'JHS'
 export const SITE_URL = 'https://jhsassociates.in'
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/Uploads/logo.webp`
 
-import { PARTNER_PROFILES, ADVISER_SLUGS } from './partnerProfiles'
+import { PARTNER_PROFILES, ADVISER_SLUGS, ASSOCIATE_PARTNER_SLUGS } from './partnerProfiles'
 
 export interface RouteMeta {
   title: string
@@ -22,7 +22,7 @@ export const DEFAULT_META: RouteMeta = {
 /** One entry per partner profile page (/about/leadership/<name>) */
 const PROFILE_SEO: Record<string, RouteMeta> = Object.fromEntries(
   PARTNER_PROFILES.map((p) => {
-    const role = ADVISER_SLUGS.has(p.slug) ? 'Advisory Board Member' : 'Partner'
+    const role = ADVISER_SLUGS.has(p.slug) ? 'Advisory Board Member' : ASSOCIATE_PARTNER_SLUGS.has(p.slug) ? 'Associate Partner' : 'Partner'
     const description = p.area
       ? `${p.siteName}, ${role} at JHS & Associates LLP, Chartered Accountants. ${p.area}.`
       : `${p.siteName}, ${role} at JHS & Associates LLP, Chartered Accountants: qualifications, experience and areas of work.`

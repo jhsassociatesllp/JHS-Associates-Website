@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import {
   EVENT_TYPES_ACCENT,
+  eventTypeLabel,
   formatDay,
   formatMonth,
   formatTime,
@@ -23,7 +24,7 @@ function EventCard({ event }: { event: SiteEvent }) {
         <img src={eventImageUrl(event.image_id)} alt="" loading="lazy" className="ev-card__img" />
       ) : (
         <div className="ev-card__placeholder" aria-hidden="true">
-          <span>{event.event_type}</span>
+          <span>{eventTypeLabel(event.event_type)}</span>
           <strong>{formatDay(event.start_at)}</strong>
           <em>{formatMonth(event.start_at)}</em>
         </div>
@@ -32,7 +33,7 @@ function EventCard({ event }: { event: SiteEvent }) {
 
       <div className="ev-card__box">
         <div className="ev-card__meta">
-          {event.event_type} · {when}
+          {eventTypeLabel(event.event_type)} · {when}
         </div>
         <h3>{event.title}</h3>
         <div className="ev-card__foot">
@@ -60,7 +61,7 @@ export default function Events() {
           <p className="ev-hero__crumb">Home <span aria-hidden="true">/</span> Events</p>
           <h1>Events &amp; Webinars</h1>
           <p className="ev-hero__sub">
-            Join our monthly Excellencia and Knowledge Setu sessions and other JHS events. Register in a minute — we'll send you the details.
+            Join our monthly knowledge sessions and other JHS events. Register in a minute — we'll send you the details.
           </p>
         </div>
       </section>

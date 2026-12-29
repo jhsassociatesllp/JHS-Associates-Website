@@ -96,7 +96,7 @@ export default function Insights() {
           {/* TOP RIGHT - PODCAST */}
           <div className="insights__card insights__card--podcast" ref={rightTopRef}>
             <div className="insights__card-content">
-              <span className="insights__eyebrow insights__eyebrow--dark">EXPERT PODCASTS</span>
+              <span className="insights__eyebrow insights__eyebrow--dark">PODCASTS</span>
               <h2 className="insights__title insights__title--dark">
                 How Industry Leaders are Adapting
               </h2>

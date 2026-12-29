@@ -42,6 +42,9 @@ export const EVENT_TYPES_ACCENT: Record<string, string> = {
   Other: '#5b6b82',
 }
 
+/** Plain label shown to visitors for an event type (the stored value is unchanged). */
+export const eventTypeLabel = (type: string) => (type === 'Excellencia' ? 'Knowledge Session' : type)
+
 /* ── formatting (always Indian Standard Time, whatever the visitor's timezone) ── */
 const IST = 'Asia/Kolkata'
 

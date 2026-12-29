@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   EVENT_TYPES_ACCENT,
+  eventTypeLabel,
   formatDay,
   formatMonth,
   formatTime,
@@ -82,7 +83,7 @@ export default function UpcomingEvent() {
 
           <div className="ue-main">
             <div className="ue-tags">
-              <span className="ue-tag ue-tag--type">{next.event_type}</span>
+              <span className="ue-tag ue-tag--type">{eventTypeLabel(next.event_type)}</span>
               <span className="ue-tag">{next.mode}</span>
               {next.spots_left !== null && next.registration_open && (
                 <span className="ue-tag ue-tag--spots">{next.spots_left} seats left</span>
@@ -141,7 +142,7 @@ export function HeroEventPill() {
   const inner = (
     <>
       <i className="hep-dot" aria-hidden="true" />
-      <span className="hep-type">{e.event_type}</span>
+      <span className="hep-type">{eventTypeLabel(e.event_type)}</span>
       <span className="hep-title">{e.title}</span>
       <span className="hep-when">{formatDay(e.start_at)} {formatMonth(e.start_at)} · {formatTime(e.start_at)}</span>
       <span className="hep-cta">{e.registration_open ? 'Register' : 'Details'} →</span>
@@ -194,7 +195,7 @@ export function EventMarquee() {
     const external = Boolean(e.external_registration_url)
     const inner = (
       <>
-        <b className="evm__type"><i className="evm__dot" aria-hidden="true" />{e.event_type}</b>
+        <b className="evm__type"><i className="evm__dot" aria-hidden="true" />{eventTypeLabel(e.event_type)}</b>
         <span className="evm__title">{e.title}</span>
         <span className="evm__when">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>

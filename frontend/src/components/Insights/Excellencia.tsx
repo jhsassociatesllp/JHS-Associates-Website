@@ -77,7 +77,7 @@ export default function Excellencia() {
           <span className="exc-hero__eyebrow">Knowledge resources</span>
           <h1 className="exc-hero__title">JHS Knowledge Library</h1>
           <p className="exc-hero__sub">
-            Our proprietary knowledge base of premium research, industry benchmarks, and strategic frameworks.
+            Our knowledge base of research, industry benchmarks and frameworks.
           </p>
 
           <ul className="exc-hero__topics">

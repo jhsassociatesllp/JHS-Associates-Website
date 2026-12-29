@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useSiteAuth } from '../context/SiteAuthContext'
 import {
   EVENT_TYPES_ACCENT,
+  eventTypeLabel,
   downloadCalendarFile,
   eventImageUrl,
   formatDate,
@@ -96,7 +97,7 @@ export default function EventDetail() {
         <div className="ev-hero__inner">
           <p className="ev-hero__crumb"><Link to="/">Home</Link> <span aria-hidden="true">/</span> <Link to="/events">Events</Link></p>
           <div className="ev-hero__tags">
-            <span className="ev-chip ev-chip--type">{event.event_type}</span>
+            <span className="ev-chip ev-chip--type">{eventTypeLabel(event.event_type)}</span>
             <span className="ev-chip">{event.mode}</span>
             {event.state === 'live' && <span className="ev-chip ev-chip--live">Live now</span>}
             {event.state === 'past' && <span className="ev-chip">Completed</span>}

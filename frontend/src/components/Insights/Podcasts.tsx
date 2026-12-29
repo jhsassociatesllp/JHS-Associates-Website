@@ -21,10 +21,10 @@ export default function Podcasts() {
         <div className="pod-hero__bg" style={{ backgroundImage: HERO_BG }} />
         <div className="pod-hero__overlay" />
         <div className="pod-hero__content">
-          <span className="pod-hero__eyebrow">Expert Podcasts</span>
+          <span className="pod-hero__eyebrow">Podcasts</span>
           <h1 className="pod-hero__title">How Industry Leaders are Adapting</h1>
           <p className="pod-hero__sub">
-            Exclusive audio insights on the go. Hear directly from top executives and our senior partners.
+            Audio conversations with business leaders and our partners, to listen to on the go.
           </p>
         </div>
       </section>

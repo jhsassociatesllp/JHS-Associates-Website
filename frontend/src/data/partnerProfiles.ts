@@ -332,7 +332,7 @@ export const PARTNER_PROFILES: PartnerProfile[] = [
       "Samad brings over 10 years of comprehensive experience in Assurance, having worked across industries such as Banks, NBFC, Insurance & Reinsurance, Media & Entertainment, Manufacturing, Power, Infrastructure, and IT. His expertise encompasses statutory audit, GAAP advisory and implementation, governance risk and compliance, CFO services, accounting & compliance and vendor payment validation.",
       "Samad has excelled in various dynamic roles, including statutory auditor, audit support & the design & testing of financial controls. He has successfully managed both structured & unstructured assignments, including audit and certification, preparation & review of consolidated financial statements, GAAP conversion, business process consulting, control reviews, accounting manual preparation, SAP and Oracle (NetSuite) system implementation, and audit support. Additionally, Samad has excelled in Outsourced Accounting & Compliance, Vendor Payment Validation & financial consolidation services. His CFO services are comprehensive, encompassing accounting, compliance, and vendor payment validation, ensuring a holistic approach to financial management & operational efficiency.",
       "Samad's approach is client-centric, working closely with clients to tailor reviews to their specific needs. He oversees accounts and finance while ensuring compliance with taxation and applicable laws, consistently delivering value through his multifaceted expertise.",
-      "His in-depth business knowledge and diverse industry background enable him to provide exceptional service to clients, driving value and fostering compliance within organizations."
+      "His business knowledge and varied industry background inform the services he provides to clients on value and compliance within organizations."
     ],
     "sections": [],
     "photo": {
@@ -1099,7 +1099,7 @@ export const PARTNER_PROFILES: PartnerProfile[] = [
     ],
     "about": [
       "Kalpesh has over 27 years of expertise in advising on complex taxation matters, including international taxation and exchange control regulations, across various industries. He specialises in structuring transactions and entities, providing virtual CFO services, and guiding foreign companies in establishing and operating in India.",
-      "As the leader of the Gujarat region, he has managed intricate acquisitions, transfer pricing, and family dispute arrangements. He has a proven track record of successfully arguing tax litigations on unprecedented issues, showcasing deep understanding of financial and regulatory aspects.",
+      "As the leader of the Gujarat region, he has managed intricate acquisitions, transfer pricing, and family dispute arrangements. He has argued tax litigation matters on unprecedented issues, involving financial and regulatory aspects.",
       "A practising professional with over 27 years of experience in strategic planning, client relationship management, team mentorship, risk and compliance, internal audit and building a culture of innovation and excellence."
     ],
     "sections": [

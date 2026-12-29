@@ -196,7 +196,7 @@ export default function Partners() {
         <div className="ap-hero__bg" style={{ backgroundImage: `url(${bundledUrl('leadership-hero-clean.webp')})`, backgroundPosition: 'center 40%' }} />
         <div className="ap-hero__overlay" />
         <div className="ap-hero__content">
-          <p className="ap-hero__eyebrow">Our Experts</p>
+          <p className="ap-hero__eyebrow">Our People</p>
           <h1 className="ap-hero__title">Leadership Team</h1>
           <p className="ap-hero__sub">
             The Governance Council, Partners and Advisors of JHS.

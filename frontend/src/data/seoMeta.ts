@@ -143,7 +143,7 @@ export const SEO_META: Record<string, RouteMeta> = {
   '/terms-and-conditions': { title: 'Terms and Conditions of Website Use | JHS & Associates LLP', description: 'Terms and conditions for using the website of JHS & Associates LLP, Chartered Accountants.' },
   '/terms-of-business': { title: 'Terms of Business for Client Engagements | JHS & Associates', description: 'Terms of business that apply to engagements with JHS & Associates LLP, Chartered Accountants.' },
   '/posh-policy': { title: 'POSH Policy and Internal Committee | JHS & Associates LLP', description: 'The JHS Prevention of Sexual Harassment policy, Internal Committee and how to file a complaint.' },
-  '/compliance-calendar-2026': { title: 'Annual Compliance Calendar 2026: Due Dates | JHS LLP LLP', description: 'Key statutory due dates for 2026 under GST, Income Tax, Company Law, FEMA, RBI, SEBI and Labour Codes.', image: `${SITE_URL}/Uploads/Compliance-Hero-Bg.webp` },
+  '/compliance-calendar-2026': { title: 'Annual Compliance Calendar 2026: Due Dates | JHS LLP', description: 'Key statutory due dates for 2026 under GST, Income Tax, Company Law, FEMA, RBI, SEBI and Labour Codes.', image: `${SITE_URL}/Uploads/Compliance-Hero-Bg.webp` },
 
   // Standalone articles
   '/articles/boardrooms-in-transition': { title: 'Boardrooms in Transition: Governance Changes | JHS', description: 'How Indian boardrooms are changing with new governance and regulatory expectations.' },

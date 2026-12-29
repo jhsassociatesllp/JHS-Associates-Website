@@ -122,12 +122,12 @@ const Manufacturing: React.FC = () => {
     {
       icon: <TrendingUp size={24} />,
       title: 'Productivity Improvement',
-      description: '20-40% productivity gains through optimized workflows',
+      description: 'Review and improvement of workflows and processes in manufacturing operations',
     },
     {
       icon: <Package size={24} />,
       title: 'Inventory Management',
-      description: 'Reduced carrying costs and improved working capital',
+      description: 'Review of inventory carrying costs and working capital',
     },
     {
       icon: <Users size={24} />,

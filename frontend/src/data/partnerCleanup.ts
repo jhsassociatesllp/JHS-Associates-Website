@@ -56,7 +56,7 @@ export function practiceAreas(name: string, specializations: string[]): string[]
 
 /** Fixes known typing mistakes and a sentence that ends in a comma. */
 export const cleanText = (text: string): string =>
-  text.replace(/\bAccouting\b/g, 'Accounting').trim().replace(/[,;]$/, '.')
+  text.replace(/\bAccouting\b/g, 'Accounting').trim().replace(/[,;]$/, '.').replace(/^Expert(ise)? in\s+/i, 'Areas of work: ')
 
 /** Only a real profile address counts; a bare "linkedin.com/" is treated as no link. */
 export const profileLink = (url: string | null | undefined): string =>

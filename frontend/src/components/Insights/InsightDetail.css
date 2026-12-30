@@ -1,0 +1,199 @@
+/* One article, one page. Same colours and font as the Articles list. */
+.artd-page {
+  --artd-red: #d62049;
+  --artd-ink: #0f2340;
+  --artd-text: #2d3748;
+  --artd-muted: #64748b;
+  --artd-line: #e2e8f0;
+  min-height: 80vh;
+  background: #f8fafc;
+  color: var(--artd-ink);
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
+  padding: calc(var(--nb-h-mobile, 60px) + 24px) 20px 72px; /* clear of the fixed top menu */
+}
+
+.artd-wrap { max-width: 880px; margin: 0 auto; }
+
+/* white papers: sign-in box, short notes, and the two PDF buttons */
+.artd-gate {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  margin: 24px 0; padding: 28px 20px; text-align: center;
+  border: 1px dashed rgba(214, 32, 73, 0.35); border-radius: 14px; background: #fdf6f8; color: #0f2340;
+}
+.artd-gate p { margin: 0; font-weight: 600; }
+.artd-ref { margin: 0 0 8px; font-size: 0.82rem; color: #5b6b85; }
+.artd-note { margin: 24px 0; text-align: center; color: #5b6b85; }
+.artd-footer__pdf { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 767px) {
+  .artd-footer__pdf { flex-direction: column; align-self: stretch; width: 100%; }
+}
+
+@media (min-width: 768px) {
+  .artd-page { padding-top: calc(var(--nb-h, 70px) + 24px); }
+}
+
+.artd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--artd-muted);
+  text-decoration: none;
+}
+.artd-back:hover { color: var(--artd-red); }
+
+.artd-card {
+  background: #fff;
+  border: 1px solid var(--artd-line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(15, 35, 64, 0.08);
+}
+
+/* picture */
+.artd-figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: #eef2f7;
+  border-bottom: 1px solid var(--artd-line);
+}
+.artd-figure__blur {
+  position: absolute;
+  inset: -40px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(30px);
+  opacity: 0.45;
+}
+.artd-figure__img {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-height: 560px;
+  object-fit: contain;
+}
+
+/* text */
+.artd-inner { padding: 40px 64px 44px; }
+
+.artd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 18px; }
+.artd-meta__item { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; color: var(--artd-muted); }
+.artd-tag {
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(214, 32, 73, 0.22);
+  background: rgba(214, 32, 73, 0.08);
+  color: var(--artd-red);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.artd-title {
+  margin: 0 0 22px;
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.artd-summary {
+  margin: 0 0 32px;
+  padding: 18px 22px;
+  border-left: 4px solid var(--artd-red);
+  border-radius: 0 12px 12px 0;
+  background: #fdf5f7;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--artd-text);
+}
+
+.artd-body { font-size: 1.05rem; line-height: 1.85; color: var(--artd-text); overflow-wrap: break-word; }
+.artd-body p { margin: 0 0 18px; }
+.artd-body h2 {
+  margin: 38px 0 14px;
+  font-size: 1.4rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--artd-ink);
+}
+.artd-body h2::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  margin-bottom: 12px;
+  background: var(--artd-red);
+}
+.artd-body > h2:first-child { margin-top: 0; }
+.artd-body h3 { margin: 24px 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--artd-ink); }
+
+.artd-body ul { margin: 0 0 20px; padding: 0; list-style: none; }
+.artd-body li { position: relative; margin: 0 0 8px; padding-left: 26px; }
+.artd-body li::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 0.78em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--artd-red);
+}
+.artd-body li.artd-li--numbered { padding-left: 40px; }
+.artd-body li.artd-li--numbered::before { display: none; }
+.artd-li__marker { position: absolute; left: 4px; font-weight: 700; color: var(--artd-red); }
+
+.artd-table { margin: 0 0 24px; overflow-x: auto; border: 1px solid var(--artd-line); border-radius: 12px; }
+.artd-table table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.55; }
+.artd-table td { padding: 10px 14px; vertical-align: top; border-bottom: 1px solid var(--artd-line); }
+.artd-table tr:first-child td { font-weight: 700; background: #f1f5f9; }
+.artd-table tr:last-child td { border-bottom: 0; }
+
+/* buttons */
+.artd-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 26px;
+  border-top: 1px solid var(--artd-line);
+}
+.artd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 100px;
+  border: 1.5px solid transparent;
+  font: 600 0.92rem/1.2 "DM Sans", "Helvetica Neue", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.artd-btn--solid { background: var(--artd-red); color: #fff; }
+.artd-btn--solid:hover { background: #b81a3e; }
+.artd-btn--solid:disabled { opacity: 0.6; cursor: wait; }
+.artd-btn--ghost { background: transparent; color: var(--artd-red); border-color: rgba(214, 32, 73, 0.3); }
+.artd-btn--ghost:hover { background: rgba(214, 32, 73, 0.07); border-color: var(--artd-red); }
+.artd-btn:focus-visible,
+.artd-back:focus-visible { outline: 2px solid var(--artd-red); outline-offset: 2px; }
+
+.artd-status { max-width: 520px; margin: 80px auto; text-align: center; color: var(--artd-muted); }
+.artd-status h2 { color: var(--artd-ink); margin-bottom: 8px; }
+.artd-status p { margin-bottom: 18px; }
+.artd-status .artd-btn { margin: 0 6px; }
+
+@media (max-width: 768px) {
+  .artd-page { padding-left: 12px; padding-right: 12px; padding-bottom: 48px; }
+  .artd-card { border-radius: 14px; }
+  .artd-inner { padding: 24px 20px 28px; }
+  .artd-body { font-size: 1rem; line-height: 1.8; }
+  .artd-footer .artd-btn { width: 100%; }
+}

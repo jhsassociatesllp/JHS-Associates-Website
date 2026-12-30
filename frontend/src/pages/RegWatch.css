@@ -110,6 +110,7 @@
 .rw-card:hover .rw-card__hover-actions, .rw-card:focus-within .rw-card__hover-actions { transform: translateY(0); transition-delay: 0.1s; }
 
 .rw-card__view-btn {
+  text-decoration: none;
   display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; border: none; border-radius: 100px;
   background: linear-gradient(135deg, #D62049 0%, #d62b3e 100%); color: #fff;
   font: inherit; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.03em; padding: 0.8rem 1.5rem;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FileText, ArrowUpRight, Bell, Download, ArrowRight } from 'lucide-react'
 import LazyImage from '../common/LazyImage'
@@ -37,23 +37,34 @@ const formatDate = (iso?: string) => {
   }
 }
 
+/* Kept while the visitor reads an update, so coming back returns to the same place in the list. */
+let listScroll = 0
+
 export default function RegulatoryPage() {
+  const returnTo = useRef(listScroll)
   const [papers, setPapers] = useState<Regulatory[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [downloadError, setDownloadError] = useState<string | null>(null)
   const { openFile } = useGatedDownload()
 
-  const handleOpen = async (paper: Regulatory, mode: 'view' | 'download') => {
+  const handleDownload = async (paper: Regulatory) => {
     setDownloadError(null)
     try {
-      await openFile(pdfUrl(paper.pdf_id), `${paper.title}.pdf`, mode)
+      await openFile(pdfUrl(paper.pdf_id), `${paper.title}.pdf`, 'download')
     } catch (err) {
-      setDownloadError(err instanceof Error ? err.message : 'Could not open this document.')
+      setDownloadError(err instanceof Error ? err.message : 'Could not download this document.')
     }
   }
 
-  useEffect(() => { window.scrollTo({ top: 0 }) }, [])
+  useEffect(() => { window.scrollTo({ top: 0 }); listScroll = 0 }, [])
+
+  useEffect(() => {
+    if (!returnTo.current || loading || !papers.length) return
+    const y = returnTo.current
+    const timer = window.setTimeout(() => { returnTo.current = 0; window.scrollTo({ top: y, behavior: 'instant' }) }, 80)
+    return () => window.clearTimeout(timer)
+  }, [loading, papers.length])
 
   useEffect(() => {
     const fetchPapers = async () => {
@@ -159,19 +170,19 @@ export default function RegulatoryPage() {
                   </div>
 
                   <div className="reg-card__hover-actions">
-                    <button
-                      type="button"
+                    <Link
+                      to={`/regulatory/${paper.id}`}
                       className="reg-card__view-btn"
-                      onClick={() => handleOpen(paper, 'view')}
+                      onClick={() => { listScroll = window.scrollY }}
                     >
-                      View PDF <ArrowRight size={16} />
-                    </button>
+                      View More <ArrowRight size={16} />
+                    </Link>
 
                     <button
                       type="button"
                       className="reg-card__download-btn"
                       title="Download PDF"
-                      onClick={() => handleOpen(paper, 'download')}
+                      onClick={() => handleDownload(paper)}
                     >
                       <Download size={16} />
                     </button>

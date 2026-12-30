@@ -9,6 +9,7 @@ from app.controllers import activity as activity_ctrl
 from app.schemas.whitepaper import WhitePaperCreate, WhitePaperUpdate, WhitePaperResponse
 from app.controllers import whitepaper as whitepaper_ctrl
 from app.utils.http import content_disposition
+from app.utils.pdf_text import cached_text
 from io import BytesIO
 from typing import Optional
 
@@ -114,6 +115,26 @@ async def get_whitepaper(whitepaper_id: str):
     if not whitepaper:
         raise HTTPException(status_code=404, detail="White paper not found")
     return whitepaper
+
+
+@router.get("/{whitepaper_id}/text")
+async def get_whitepaper_text(whitepaper_id: str, response: Response, user: dict = Depends(get_current_user)):
+    """The words inside the white paper's PDF, for reading on the website. Same sign-in rule as the PDF."""
+    try:
+        whitepaper = await whitepaper_ctrl.get_whitepaper_by_id(whitepaper_id)
+        if not whitepaper:
+            raise HTTPException(status_code=404, detail="White paper not found")
+        pdf_id = whitepaper["pdf_id"]
+        text = await cached_text(pdf_id, whitepaper_ctrl.get_file_from_gridfs)
+        # recorded in the same way as opening the PDF
+        await activity_ctrl.log_download(user, "whitepaper", pdf_id, whitepaper.get("title") or "White paper")
+        response.headers["Cache-Control"] = "private, no-store"
+        return {"text": text}
+    except HTTPException:
+        raise
+    except Exception:
+        logging.getLogger("api").exception("request failed")
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @router.put("/{whitepaper_id}", status_code=status.HTTP_200_OK)

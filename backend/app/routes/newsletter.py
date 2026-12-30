@@ -9,6 +9,7 @@ from app.controllers import activity as activity_ctrl
 from app.schemas.newsletter import NewsletterCreate, NewsletterUpdate, NewsletterResponse
 from app.controllers import newsletter as newsletter_ctrl
 from app.utils.http import content_disposition
+from app.utils.pdf_text import cached_text
 from io import BytesIO
 from typing import Optional
 
@@ -114,6 +115,25 @@ async def get_newsletter(newsletter_id: str):
     if not newsletter:
         raise HTTPException(status_code=404, detail="Newsletter not found")
     return newsletter
+
+
+@router.get("/{newsletter_id}/text")
+async def get_newsletter_text(newsletter_id: str, response: Response, user: dict = Depends(get_current_user)):
+    """The words inside the PDF, for reading on the website. Same sign-in rule as the PDF."""
+    try:
+        item = await newsletter_ctrl.get_newsletter_by_id(newsletter_id)
+        if not item:
+            raise HTTPException(status_code=404, detail="Newsletter not found")
+        text = await cached_text(item["pdf_id"], newsletter_ctrl.get_file_from_gridfs)
+        # recorded in the same way as opening the PDF
+        await activity_ctrl.log_download(user, "newsletter", item["pdf_id"], item.get("heading") or "Newsletter")
+        response.headers["Cache-Control"] = "private, no-store"
+        return {"text": text}
+    except HTTPException:
+        raise
+    except Exception:
+        logging.getLogger("api").exception("request failed")
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @router.put("/{newsletter_id}", status_code=status.HTTP_200_OK)

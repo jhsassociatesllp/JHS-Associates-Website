@@ -9,6 +9,7 @@ from app.controllers import activity as activity_ctrl
 from app.schemas.regulatory import RegulatoryCreate, RegulatoryUpdate, RegulatoryResponse
 from app.controllers import regulatory as regulatory_ctrl
 from app.utils.http import content_disposition
+from app.utils.pdf_text import cached_text
 from io import BytesIO
 from typing import Optional
 
@@ -114,6 +115,25 @@ async def get_regulatory(regulatory_id: str):
     if not regulatory:
         raise HTTPException(status_code=404, detail="Regulatory not found")
     return regulatory
+
+
+@router.get("/{regulatory_id}/text")
+async def get_regulatory_text(regulatory_id: str, response: Response, user: dict = Depends(get_current_user)):
+    """The words inside the PDF, for reading on the website. Same sign-in rule as the PDF."""
+    try:
+        item = await regulatory_ctrl.get_regulatory_by_id(regulatory_id)
+        if not item:
+            raise HTTPException(status_code=404, detail="Regulatory document not found")
+        text = await cached_text(item["pdf_id"], regulatory_ctrl.get_file_from_gridfs)
+        # recorded in the same way as opening the PDF
+        await activity_ctrl.log_download(user, "regulatory", item["pdf_id"], item.get("title") or "Regulatory document")
+        response.headers["Cache-Control"] = "private, no-store"
+        return {"text": text}
+    except HTTPException:
+        raise
+    except Exception:
+        logging.getLogger("api").exception("request failed")
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @router.put("/{regulatory_id}", status_code=status.HTTP_200_OK)

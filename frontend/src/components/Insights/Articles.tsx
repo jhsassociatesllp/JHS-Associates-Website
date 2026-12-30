@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight, Download, X, Calendar, User, ChevronLeft, RefreshCw, Search, Filter } from 'lucide-react'
+import { ArrowRight, Download, RefreshCw, Search, Filter } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import LazyImage from '../common/LazyImage'
 import { useGatedDownload } from '../../hooks/useGatedDownload'
 import './Articles.css'
@@ -45,25 +46,27 @@ const formatDate = (iso?: string) => {
   }
 }
 
+/* Kept while the visitor reads an article, so coming back shows the list as they left it. */
+let listMemory: { searchTerm: string; selectedAuthor: string; sortBy: string; showFilters: boolean; y: number } | null = null
+
 /* ── Component ───────────────────────────────────────────────── */
 export default function Articles() {
   const [articles,        setArticles]        = useState<Article[]>([])
   const [filteredArticles, setFilteredArticles] = useState<Article[]>([])
   const [loading,         setLoading]         = useState(true)
   const [error,           setError]           = useState<string | null>(null)
-  const [selectedArticle, setSelectedArticle] = useState<Article | null>(null)
   const [downloading,     setDownloading]     = useState(false)
   const { openFile } = useGatedDownload()
   
   // Filter states
-  const [searchTerm,      setSearchTerm]      = useState('')
-  const [selectedAuthor,  setSelectedAuthor]  = useState('')
-  const [sortBy,          setSortBy]          = useState('newest')
-  const [showFilters,     setShowFilters]     = useState(false)
+  const [searchTerm,      setSearchTerm]      = useState(listMemory?.searchTerm ?? '')
+  const [selectedAuthor,  setSelectedAuthor]  = useState(listMemory?.selectedAuthor ?? '')
+  const [sortBy,          setSortBy]          = useState(listMemory?.sortBy ?? 'newest')
+  const [showFilters,     setShowFilters]     = useState(listMemory?.showFilters ?? false)
+  const returnTo = useRef(listMemory?.y ?? 0)
 
   const heroRef = useRef<HTMLDivElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
-  const modalBodyRef = useRef<HTMLDivElement>(null)
 
   /* ── Fetch ─────────────────────────────────────────────────── */
   const fetchArticles = async () => {
@@ -88,8 +91,17 @@ export default function Articles() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    listMemory = null
     fetchArticles()
   }, [])
+
+  // back from an article: return to the same place in the list once the cards are on screen
+  useEffect(() => {
+    if (!returnTo.current || loading || !filteredArticles.length) return
+    const y = returnTo.current
+    const timer = window.setTimeout(() => { returnTo.current = 0; window.scrollTo({ top: y, behavior: 'instant' }) }, 80)
+    return () => window.clearTimeout(timer)
+  }, [loading, filteredArticles.length])
 
   /* ── Filter and sort articles ──────────────────────────────── */
   useEffect(() => {
@@ -152,25 +164,6 @@ export default function Articles() {
     })
     return () => ctx.revert()
   }, [loading, error, filteredArticles.length])
-
-  /* ── Lock body scroll when modal open ─────────────────────── */
-  useEffect(() => {
-    if (selectedArticle) {
-      // Lock body scroll
-      document.body.style.overflow = 'hidden'
-      document.body.style.touchAction = 'none'  // Prevent layout shift from scrollbar
-    } else {
-      // Restore body scroll
-      document.body.style.overflow = ''
-      document.body.style.touchAction = ''
-    }
-    
-    // Cleanup on unmount
-    return () => {
-      document.body.style.overflow = ''
-      document.body.style.touchAction = ''
-    }
-  }, [selectedArticle])
 
   /* ── PDF download ──────────────────────────────────────────── */
   const handleDownload = async (article: Article) => {
@@ -345,12 +338,13 @@ export default function Articles() {
                   </div>
 
                   <div className="art-card__hover-actions">
-                    <button
+                    <Link
+                      to={`/articles/${article.id}`}
                       className="art-card__learn-btn"
-                      onClick={() => setSelectedArticle(article)}
+                      onClick={() => { listMemory = { searchTerm, selectedAuthor, sortBy, showFilters, y: window.scrollY } }}
                     >
                       View More <ArrowRight size={16} />
-                    </button>
+                    </Link>
 
                     {article.pdf_id && (
                       <button
@@ -401,93 +395,6 @@ export default function Articles() {
             </button>
           </div>
         </section>
-      )}
-
-      {/* ══ DETAIL MODAL ══════════════════════════════════════ */}
-      {selectedArticle && (
-        <div
-          className="art-modal-backdrop"
-          onClick={(e) => {
-            // Only close if clicking the backdrop itself, not the modal content
-            if (e.target === e.currentTarget) {
-              setSelectedArticle(null)
-            }
-          }}
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedArticle.title}
-        >
-          <div 
-            className="art-modal" 
-            onClick={(e) => e.stopPropagation()}
-          >
-
-            {/* Close button */}
-            <button
-              className="art-modal__close"
-              onClick={() => setSelectedArticle(null)}
-              aria-label="Close"
-            >
-              <X size={20} />
-            </button>
-
-            {/* Body */}
-            <div
-              className="art-modal__body"
-              ref={modalBodyRef}
-              onWheel={(e) => e.stopPropagation()}
-            >
-              {/* Meta */}
-              <div className="art-modal__meta">
-                <span className="art-tag">Article</span>
-                {selectedArticle.author && (
-                  <span className="art-modal__meta-item">
-                    <User size={13} /> {selectedArticle.author}
-                  </span>
-                )}
-                <span className="art-modal__meta-item">
-                  <Calendar size={13} /> {selectedArticle.publish_date ? formatDate(selectedArticle.publish_date) : 'Date not available'}
-                </span>
-              </div>
-
-              {/* Title */}
-              <h2 className="art-modal__title">{selectedArticle.title}</h2>
-
-              {/* Short description callout */}
-              <p className="art-modal__short-desc">{selectedArticle.short_description}</p>
-
-              <hr className="art-modal__divider" />
-
-              {/* Full content */}
-              <div className="art-modal__content">
-                {selectedArticle.content.split('\n').map((para, i) =>
-                  para.trim() ? <p key={i}>{para}</p> : <br key={i} />
-                )}
-              </div>
-
-              {/* Footer */}
-              <div className="art-modal__footer">
-                <button
-                  className="art-btn art-btn--ghost"
-                  onClick={() => setSelectedArticle(null)}
-                >
-                  <ChevronLeft size={16} /> Back to Articles
-                </button>
-
-                {selectedArticle.pdf_id && (
-                  <button
-                    className="art-btn art-btn--solid"
-                    onClick={() => handleDownload(selectedArticle)}
-                    disabled={downloading}
-                  >
-                    <Download size={16} />
-                    {downloading ? 'Downloading…' : 'Download PDF'}
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
       )}
 
     </div>

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Search, Filter, X, Download } from 'lucide-react'
+import { Search, Filter, Download } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { imageUrl } from '../../utils/imageUrl'
 import LazyImage from '../common/LazyImage'
 import { useGatedDownload } from '../../hooks/useGatedDownload'
@@ -44,24 +45,26 @@ const formatDate = (iso?: string) => {
   }
 }
 
+/* Kept while the visitor reads a resource, so coming back shows the list as they left it. */
+let listMemory: { searchTerm: string; sortBy: string; showFilters: boolean; y: number } | null = null
+
 /* ── Component ───────────────────────────────────────────────── */
 export default function Resources() {
   const [resources,        setResources]        = useState<KnowledgeResource[]>([])
   const [filteredResources, setFilteredResources] = useState<KnowledgeResource[]>([])
   const [loading,          setLoading]          = useState(true)
   const [error,            setError]            = useState<string | null>(null)
-  const [selectedResource, setSelectedResource] = useState<KnowledgeResource | null>(null)
   const [downloading,      setDownloading]      = useState(false)
   const { openFile } = useGatedDownload()
   
   // Filter states
-  const [searchTerm,       setSearchTerm]       = useState('')
-  const [sortBy,           setSortBy]           = useState('newest')
-  const [showFilters,      setShowFilters]      = useState(false)
+  const [searchTerm,       setSearchTerm]       = useState(listMemory?.searchTerm ?? '')
+  const [sortBy,           setSortBy]           = useState(listMemory?.sortBy ?? 'newest')
+  const [showFilters,      setShowFilters]      = useState(listMemory?.showFilters ?? false)
+  const returnTo = useRef(listMemory?.y ?? 0)
 
   const heroRef = useRef<HTMLDivElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
-  const modalBodyRef = useRef<HTMLDivElement>(null)
 
   /* ── Fetch ─────────────────────────────────────────────────── */
   const fetchResources = async () => {
@@ -86,8 +89,17 @@ export default function Resources() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    listMemory = null
     fetchResources()
   }, [])
+
+  // back from a resource: return to the same place in the list once the cards are on screen
+  useEffect(() => {
+    if (!returnTo.current || loading || !filteredResources.length) return
+    const y = returnTo.current
+    const timer = window.setTimeout(() => { returnTo.current = 0; window.scrollTo({ top: y, behavior: 'instant' }) }, 80)
+    return () => window.clearTimeout(timer)
+  }, [loading, filteredResources.length])
 
   /* ── Filter and sort resources ─────────────────────────────── */
   useEffect(() => {
@@ -141,25 +153,6 @@ export default function Resources() {
     })
     return () => ctx.revert()
   }, [loading, error, filteredResources.length])
-
-  /* ── Lock body scroll when modal open ─────────────────────── */
-  useEffect(() => {
-    if (selectedResource) {
-      // Lock body scroll
-      document.body.style.overflow = 'hidden'
-      document.body.style.touchAction = 'none' 
-    } else {
-      // Restore body scroll
-      document.body.style.overflow = ''
-      document.body.style.touchAction = ''
-    }
-    
-    // Cleanup on unmount
-    return () => {
-      document.body.style.overflow = ''
-      document.body.style.touchAction = ''
-    }
-  }, [selectedResource])
 
   /* ── PDF download ──────────────────────────────────────────── */
   const handleDownload = async (resource: KnowledgeResource) => {
@@ -329,12 +322,13 @@ export default function Resources() {
                   </div>
 
                   <div className="res-card__hover-actions">
-                    <button
+                    <Link
+                      to={`/resources/${resource.id}`}
                       className="res-card__learn-btn"
-                      onClick={() => setSelectedResource(resource)}
+                      onClick={() => { listMemory = { searchTerm, sortBy, showFilters, y: window.scrollY } }}
                     >
                       View More →
-                    </button>
+                    </Link>
 
                     <button
                       className="res-card__download-btn"
@@ -382,94 +376,6 @@ export default function Resources() {
             </button>
           </div>
         </section>
-      )}
-
-      {/* ══ DETAIL MODAL ══════════════════════════════════════ */}
-      {selectedResource && (
-        <div
-          className="res-modal-backdrop"
-          onClick={(e) => {
-            // Only close if clicking the backdrop itself, not the modal content
-            if (e.target === e.currentTarget) {
-              setSelectedResource(null)
-            }
-          }}
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedResource.title}
-        >
-          <div 
-            className="res-modal" 
-            onClick={(e) => e.stopPropagation()}
-          >
-
-            {/* Header image */}
-            <div className="res-modal__img-wrap">
-              <LazyImage
-                src={knowledgeImageUrl(selectedResource.image_id)}
-                alt={selectedResource.title}
-                className="res-modal__img"
-              />
-              <div className="res-modal__img-overlay" />
-              <button
-                className="res-modal__close"
-                onClick={() => setSelectedResource(null)}
-                aria-label="Close"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            {/* Body */}
-            <div
-  className="res-modal__body"
-  ref={modalBodyRef}
-  onWheel={(e) => e.stopPropagation()}
->
-              {/* Meta */}
-              <div className="res-modal__meta">
-                <span className="res-tag">Resource</span>
-                <span className="res-modal__meta-item">
-                  📅 {formatDate(selectedResource.created_at)}
-                </span>
-              </div>
-
-              {/* Title */}
-              <h2 className="res-modal__title">{selectedResource.title}</h2>
-
-              {/* Short description callout */}
-              <p className="res-modal__short-desc">{selectedResource.short_description}</p>
-
-              <hr className="res-modal__divider" />
-
-              {/* Full content */}
-              <div className="res-modal__content">
-                {selectedResource.content.split('\n').map((para, i) =>
-                  para.trim() ? <p key={i}>{para}</p> : <br key={i} />
-                )}
-              </div>
-
-              {/* Footer */}
-              <div className="res-modal__footer">
-                <button
-                  className="res-btn res-btn--ghost"
-                  onClick={() => setSelectedResource(null)}
-                >
-                  ← Back to Resources
-                </button>
-
-                <button
-                  className="res-btn res-btn--solid"
-                  onClick={() => handleDownload(selectedResource)}
-                  disabled={downloading}
-                >
-                  <Download size={16} />
-                  {downloading ? 'Downloading…' : 'Download PDF'}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
       )}
 
     </div>

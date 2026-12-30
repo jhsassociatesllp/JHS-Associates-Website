@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight, Mail } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import LazyImage from '../common/LazyImage'
-import { useGatedDownload } from '../../hooks/useGatedDownload'
 import './Newsletters.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -19,7 +19,6 @@ interface Newsletter {
   created_at: string
 }
 
-const pdfUrl = (pdfId: string) => `${API_BASE}/newsletters/pdf/${pdfId}`
 const imageUrl = (imageId: string) => `${API_BASE}/newsletters/image/${imageId}`
 
 const formatDate = (iso?: string) => {
@@ -31,26 +30,26 @@ const formatDate = (iso?: string) => {
   }
 }
 
+/* Kept while the visitor reads a newsletter, so coming back returns to the same place in the list. */
+let listScroll = 0
+
 export default function Newsletters() {
+  const returnTo = useRef(listScroll)
   const [newsletters, setNewsletters] = useState<Newsletter[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [downloadError, setDownloadError] = useState<string | null>(null)
   const heroRef = useRef<HTMLDivElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
-  const { openFile } = useGatedDownload()
-
-  const handleOpen = async (nl: Newsletter) => {
-    setDownloadError(null)
-    try {
-      await openFile(pdfUrl(nl.pdf_id), `${nl.heading}.pdf`, 'view')
-    } catch (err) {
-      setDownloadError(err instanceof Error ? err.message : 'Could not open this newsletter.')
-    }
-  }
+  useEffect(() => {
+    if (!returnTo.current || loading || !newsletters.length) return
+    const y = returnTo.current
+    const timer = window.setTimeout(() => { returnTo.current = 0; window.scrollTo({ top: y, behavior: 'instant' }) }, 80)
+    return () => window.clearTimeout(timer)
+  }, [loading, newsletters.length])
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    listScroll = 0
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -124,14 +123,6 @@ export default function Newsletters() {
         </div>
       </section>
 
-      {downloadError && (
-        <section className="container nl-empty" role="alert">
-          <div className="nl-empty__box">
-            <p>{downloadError}</p>
-          </div>
-        </section>
-      )}
-
       {/* Loading */}
       {loading && (
         <section className="container nl-empty">
@@ -189,13 +180,13 @@ export default function Newsletters() {
                     <p className="nl-card__hover-desc">{nl.short_description}</p>
                   </div>
 
-                  <button
-                    type="button"
+                  <Link
+                    to={`/newsletters/${nl.id}`}
                     className="nl-card__learn-btn"
-                    onClick={() => handleOpen(nl)}
+                    onClick={() => { listScroll = window.scrollY }}
                   >
-                    Read Newsletter <ArrowRight size={16} />
-                  </button>
+                    View More <ArrowRight size={16} />
+                  </Link>
                 </div>
 
               </article>

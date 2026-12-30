@@ -39,6 +39,7 @@ PUBLIC_ON_PURPOSE = {
     ("GET", "/api/rights/config"),
     ("POST", "/api/rights/requests"),        # the public rights / grievance form
     ("POST", "/api/rights/confirm"),         # the link in the acknowledgement email
+    ("GET", "/api/reg-watch/{item_id}"),      # one published update, the same data as the public list
     ("GET", "/api/events/"),
     ("GET", "/api/events/{event_id}"),
     ("GET", "/api/events/image/{image_id}"),

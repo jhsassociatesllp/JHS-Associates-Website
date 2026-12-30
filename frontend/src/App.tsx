@@ -81,6 +81,7 @@ const Logistics = lazy(() => import('./components/sectors/Other/Logistics'))
 // Insights components
 const Resources = lazy(() => import('./components/Insights/Resources'))
 const Articles = lazy(() => import('./components/Insights/Articles'))
+const InsightDetail = lazy(() => import('./components/Insights/InsightDetail'))
 const CaseStudies = lazy(() => import('./components/Insights/CaseStudies'))
 const CaseStudyDetail = lazy(() => import('./components/Insights/CaseStudyDetail'))
 const ThoughtLeadership = lazy(() => import('./components/Insights/ThoughtLeadership'))
@@ -265,15 +266,21 @@ export default function App() {
 
           {/* Insights — paths must match navbar hrefs exactly */}
           <Route path="/resources" element={<Resources />} />
+          <Route path="/resources/:id" element={<InsightDetail kind="resource" />} />
           <Route path="/white-papers" element={<WhitePapers />} />
+          <Route path="/white-papers/:id" element={<InsightDetail kind="whitepaper" />} />
           <Route path="/regulatory" element={<Regulatory />} />
+          <Route path="/regulatory/:id" element={<InsightDetail kind="regulatory" />} />
           <Route path="/reg-watch" element={<RegWatch />} />
+          <Route path="/reg-watch/:id" element={<InsightDetail kind="regwatch" />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />
           <Route path="/articles" element={<Articles />} />
+          <Route path="/articles/:id" element={<InsightDetail kind="article" />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/case-studies/:id" element={<CaseStudyDetail />} />
           <Route path="/thought-leadership" element={<ThoughtLeadership />} />
           <Route path="/newsletters" element={<Newsletters />} />
+          <Route path="/newsletters/:id" element={<InsightDetail kind="newsletter" />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/podcasts" element={<Podcasts />} />
           <Route path="/excellencia" element={<Excellencia />} />

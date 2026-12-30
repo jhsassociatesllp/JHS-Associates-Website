@@ -107,6 +107,15 @@ async def list_public(limit: int = 30, regulator: Optional[str] = None) -> list[
     return [_out(d) async for d in cursor]
 
 
+async def get_public(item_id: str) -> dict:
+    """One published item (drafts stay hidden)."""
+    doc = await get_database()[COLLECTION].find_one(
+        {"_id": _oid(item_id), "status": "published"}, {"status": 0, "updated_at": 0, "last_edited_by": 0})
+    if not doc:
+        raise RegWatchError(404, "Not found")
+    return _out(doc)
+
+
 async def list_admin() -> list[dict]:
     cursor = get_database()[COLLECTION].find({}).sort([("published_on", -1), ("created_at", -1)])
     return [_out(d) async for d in cursor]

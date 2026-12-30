@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Download, FileText, Radar } from 'lucide-react'
 import { useGatedDownload } from '../hooks/useGatedDownload'
@@ -13,13 +13,24 @@ import {
 } from '../data/regwatch'
 import './RegWatch.css'
 
+/* Kept while the visitor reads an update, so coming back shows the list as they left it. */
+let listMemory: { filter: string; y: number } | null = null
+
 export default function RegWatch() {
+  const returnTo = useRef(listMemory?.y ?? 0)
   const { items, loading, error } = useRegWatch(100)
   const { openFile } = useGatedDownload()
-  const [filter, setFilter] = useState('All')
+  const [filter, setFilter] = useState(listMemory?.filter ?? 'All')
   const [notice, setNotice] = useState<string | null>(null)
 
-  useEffect(() => { window.scrollTo({ top: 0 }) }, [])
+  useEffect(() => { window.scrollTo({ top: 0 }); listMemory = null }, [])
+
+  useEffect(() => {
+    if (!returnTo.current || loading || !items?.length) return
+    const y = returnTo.current
+    const timer = window.setTimeout(() => { returnTo.current = 0; window.scrollTo({ top: y, behavior: 'instant' }) }, 80)
+    return () => window.clearTimeout(timer)
+  }, [loading, items?.length])
 
   const regulators = useMemo(() => {
     const present = Array.from(new Set((items ?? []).map((i) => i.regulator)))
@@ -31,12 +42,12 @@ export default function RegWatch() {
     [items, filter],
   )
 
-  const handleOpen = async (item: RegWatchItem, mode: 'view' | 'download') => {
+  const handleDownload = async (item: RegWatchItem) => {
     setNotice(null)
     try {
-      await openFile(regWatchPdfUrl(item.pdf_id), `${item.title}.pdf`, mode)
+      await openFile(regWatchPdfUrl(item.pdf_id), `${item.title}.pdf`, 'download')
     } catch (err) {
-      setNotice(err instanceof Error ? err.message : 'Could not open this document.')
+      setNotice(err instanceof Error ? err.message : 'Could not download this document.')
     }
   }
 
@@ -108,15 +119,15 @@ export default function RegWatch() {
                       {item.reference && <p className="rw-card__ref">Ref: {item.reference}</p>}
                     </div>
                     <div className="rw-card__hover-actions">
-                      <button type="button" className="rw-card__view-btn" onClick={() => handleOpen(item, 'view')}>
-                        Read <ArrowRight size={16} />
-                      </button>
+                      <Link to={`/reg-watch/${item.id}`} className="rw-card__view-btn" onClick={() => { listMemory = { filter, y: window.scrollY } }}>
+                        View More <ArrowRight size={16} />
+                      </Link>
                       <button
                         type="button"
                         className="rw-card__download-btn"
                         title="Download PDF"
                         aria-label={`Download ${item.title}`}
-                        onClick={() => handleOpen(item, 'download')}
+                        onClick={() => handleDownload(item)}
                       >
                         <Download size={16} />
                       </button>

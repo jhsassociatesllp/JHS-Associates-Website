@@ -12,6 +12,7 @@ from app.controllers import regwatch as ctrl
 from app.schemas.admin import AdminInDB, AdminRole
 from app.schemas.regwatch import RegWatchAdmin, RegWatchPublic
 from app.utils.http import content_disposition
+from app.utils.pdf_text import cached_text
 
 router = APIRouter(prefix="/reg-watch", tags=["Reg-Watch"])
 
@@ -63,6 +64,30 @@ async def get_pdf(pdf_id: str, user: dict = Depends(get_current_user)):
     return Response(content=content, media_type="application/pdf",
                     headers={"Content-Disposition": content_disposition(filename),
                              "Cache-Control": "private, max-age=3600"})
+
+
+@router.get("/{item_id}", response_model=RegWatchPublic)
+async def get_reg_watch(item_id: str):
+    try:
+        return await ctrl.get_public(item_id)
+    except ctrl.RegWatchError as exc:
+        _fail(exc)
+
+
+@router.get("/{item_id}/text")
+async def get_reg_watch_text(item_id: str, response: Response, user: dict = Depends(get_current_user)):
+    """The words inside the PDF, for reading on the website. Same sign-in rule as the PDF."""
+    try:
+        item = await ctrl.get_public(item_id)
+        text = await cached_text(item["pdf_id"], ctrl.read_file)
+    except ctrl.RegWatchError as exc:
+        _fail(exc)
+    try:
+        await activity_ctrl.log_download(user, "reg_watch", item["pdf_id"], item.get("title") or "Reg-Watch update")
+    except Exception:
+        pass
+    response.headers["Cache-Control"] = "private, no-store"
+    return {"text": text}
 
 
 # ── admin (Admin / Super Admin only) ─────────────────────────────────────────

@@ -1,6 +1,7 @@
 """Daily report for the Founder: everything that came in through the website yesterday, by email.
 
-Every morning (10:00 AM Indian time by default) one email goes to the recipients in DAILY_REPORT_RECIPIENTS with:
+Every morning (10:00 AM Indian time by default) an email goes to DAILY_REPORT_RECIPIENTS with the addresses in
+DAILY_REPORT_CC in copy, with:
   * a summary table (résumés, contact messages, requests for proposal, appointments, client feedback, ...),
   * the details of each new item in the email itself,
   * JHS_Daily_Report_<date>.xlsx  - one Excel file, one sheet per kind of submission,
@@ -234,29 +235,42 @@ def recipients() -> list[str]:
     return _split_recipients(settings.daily_report_recipients)
 
 
+def cc_recipients() -> list[str]:
+    from app.services.email_service import _split_recipients
+    return _split_recipients(settings.daily_report_cc)
+
+
 async def send_report(day: date, to: str | None = None) -> dict:
-    """Builds and sends the report for `day`. Returns {sent, counts, recipients, attachments}."""
+    """Builds and sends the report for `day`. Returns {sent, counts, recipients, attachments}.
+    With `to` given (a test send) the mail goes to that address only: nobody is copied."""
     from app.services import email_service as es
     to_list = es._split_recipients(to) if to else recipients()
     if not to_list:
         return {"sent": False, "error": "No recipient: set DAILY_REPORT_RECIPIENTS", "counts": {}}
+    taken = {a.lower() for a in to_list}
+    cc_list = [] if to else [a for a in cc_recipients() if a.lower() not in taken]
     report = await build_report(day)
+    # with people in copy it is one mail (everyone sees To and CC); without, one mail per person,
+    # so one failure never repeats the mail for the others
+    mails = [(", ".join(to_list), cc_list)] if cc_list else [(address, []) for address in to_list]
     results = []
-    for address in to_list:   # one mail per person, so one failure never repeats the mail for the others
+    for address, cc in mails:
+        copy = {"cc": cc} if cc else {}
         sent_files = report["attachments"]
-        ok = await es._send_email_one(address, "", report["subject"], report["html"], None, sent_files)
+        ok = await es._send_email_one(address, "", report["subject"], report["html"], None, sent_files, **copy)
         error = "" if ok else es.last_error
         if not ok:   # attachments can be what the mail server refuses: still get the numbers to the reader
             logger.warning("Daily report: send to %s with attachments failed (%s); retrying with the Excel file only", address, error)
             sent_files = report["attachments"][:1]
-            ok = await es._send_email_one(address, "", report["subject"], report["html"], None, sent_files)
+            ok = await es._send_email_one(address, "", report["subject"], report["html"], None, sent_files, **copy)
             error = "" if ok else es.last_error
-        results.append({"to": address, "ok": bool(ok), "method": es.last_method if ok else "", "error": error,
-                        "attachments": [a[0] for a in sent_files] if ok else []})
-        logger.info("Daily report to %s: %s", address, "sent via " + es.last_method if ok else "FAILED " + error)
+        for person, in_copy in [(p, False) for p in es._split_recipients(address)] + [(p, True) for p in cc]:
+            results.append({"to": person, "cc": in_copy, "ok": bool(ok), "method": es.last_method if ok else "", "error": error,
+                            "attachments": [a[0] for a in sent_files] if ok else []})
+        logger.info("Daily report to %s (cc %s): %s", address, ", ".join(cc) or "-", "sent via " + es.last_method if ok else "FAILED " + error)
     all_ok = all(r["ok"] for r in results)
     first_error = next((r["error"] for r in results if not r["ok"]), "")
-    return {"sent": all_ok, "counts": report["counts"], "recipients": to_list, "results": results,
+    return {"sent": all_ok, "counts": report["counts"], "recipients": to_list + cc_list, "results": results,
             "attachments": [a[0] for a in report["attachments"]], "error": first_error}
 
 
@@ -321,7 +335,7 @@ async def prepare_first_start(started: datetime) -> None:
 
 
 async def worker_loop() -> None:
-    logger.info("Daily report scheduler started: sends at %02d:00 IST to %s", settings.daily_report_hour, recipients())
+    logger.info("Daily report scheduler started: sends at %02d:00 IST to %s, cc %s", settings.daily_report_hour, recipients(), cc_recipients())
     started, prepared = datetime.now(timezone.utc), False
     while True:
         wait = CHECK_MINUTES

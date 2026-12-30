@@ -47,8 +47,8 @@ cx.AsyncIOMotorGridFSBucket = FakeBucket
 sent = []
 
 
-async def fake_send(to, name, subject, html, headers=None, attachments=None):
-    sent.append({"to": to, "subject": subject, "html": html, "attachments": attachments})
+async def fake_send(to, name, subject, html, headers=None, attachments=None, cc=None):
+    sent.append({"to": to, "cc": cc, "subject": subject, "html": html, "attachments": attachments})
     return True
 
 
@@ -92,6 +92,25 @@ async def main():
     assert len(pdfs) == 2 and any(n.endswith("Tracker.xlsx") for n in z.namelist()), z.namelist()
     assert "Asha Rao" in mail["html"] and "Old One" not in mail["html"] and "Today One" not in mail["html"]
     assert "3 contacts" in mail["subject"] and "2 resumes" in mail["subject"], mail["subject"]
+
+    # To + CC: one mail for everyone; an address in both lists is not repeated; a test send copies nobody
+    dr.settings.daily_report_recipients = "founder@example.com"
+    dr.settings.daily_report_cc = "ea@example.com, founder@example.com, hr@example.com"
+    sent.clear()
+    result = await dr.send_report(DAY)
+    assert result["sent"] and len(sent) == 1, result
+    assert sent[0]["to"] == "founder@example.com" and sent[0]["cc"] == ["ea@example.com", "hr@example.com"], sent[0]["cc"]
+    assert result["recipients"] == ["founder@example.com", "ea@example.com", "hr@example.com"]
+    assert [r["cc"] for r in result["results"]] == [False, True, True]
+    sent.clear()
+    await dr.send_report(DAY, "tester@example.com")
+    assert len(sent) == 1 and sent[0]["to"] == "tester@example.com" and not sent[0]["cc"], sent
+    payload = es._graph_payload("founder@example.com", "", "s", "<p></p>", None, None, ["ea@example.com"])["message"]
+    assert payload["toRecipients"] == [{"emailAddress": {"address": "founder@example.com"}}]
+    assert payload["ccRecipients"] == [{"emailAddress": {"address": "ea@example.com"}}]
+    msg = es._build_message("founder@example.com", "", "s", "<p></p>", None, "from@example.com", cc=["ea@example.com", "hr@example.com"])
+    assert msg["To"] == "founder@example.com" and msg["Cc"] == "ea@example.com, hr@example.com"
+    dr.settings.daily_report_cc = ""
 
     # sent once a day: first call claims and sends, second finds the mark
     dr.settings.daily_report_hour = 0

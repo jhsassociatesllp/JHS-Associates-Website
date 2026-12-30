@@ -96,6 +96,7 @@ class Settings(BaseSettings):
     # OFF by default so a laptop that shares the live database never emails the Founder: switch it on only on the server.
     daily_report_enabled: bool = False
     daily_report_recipients: str = "vasu.gadde@jhsassociates.in"   # comma-separated
+    daily_report_cc: str = ""                                        # comma-separated; when set, one mail goes To + CC
     daily_report_hour: int = 10                                      # Indian time (IST), 0-23
 
     # Privacy tools (DPDP Act): the public rights / grievance form and "my account data".

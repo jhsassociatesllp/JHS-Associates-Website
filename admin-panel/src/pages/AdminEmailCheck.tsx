@@ -30,6 +30,7 @@ interface FounderPreview {
   day: string;
   counts: Record<string, number>;
   recipients: string[];
+  cc?: string[];
   sends_at_ist: string;
   enabled: boolean;
 }
@@ -62,7 +63,7 @@ const AdminEmailCheck: React.FC = () => {
 
   const [founder, setFounder] = useState<FounderPreview | null>(null);
   const [founderSending, setFounderSending] = useState(false);
-  const [founderResults, setFounderResults] = useState<{ to: string; ok: boolean; method: string; error: string; attachments: string[] }[]>([]);
+  const [founderResults, setFounderResults] = useState<{ to: string; cc?: boolean; ok: boolean; method: string; error: string; attachments: string[] }[]>([]);
   const [founderError, setFounderError] = useState('');
 
   useEffect(() => {
@@ -75,7 +76,7 @@ const AdminEmailCheck: React.FC = () => {
   }, [token]);
 
   const sendFounder = async () => {
-    const who = founder?.recipients.join(', ') || 'the Founder';
+    const who = [...(founder?.recipients ?? []), ...(founder?.cc ?? [])].join(', ') || 'the Founder';
     if (!window.confirm(`Send yesterday's website report (with the resumes) to ${who} now?`)) return;
     setFounderSending(true);
     setFounderResults([]);
@@ -226,6 +227,7 @@ const AdminEmailCheck: React.FC = () => {
       <div className="ec-card ec-hr">
         <h3>Founder's daily report <span className={`ec-tag ${founder?.enabled ? 'ec-tag--ok' : 'ec-tag--warn'}`}>{founder?.enabled ? `Automatic at ${founder.sends_at_ist} IST` : 'Automatic send is off'}</span></h3>
         <Row label="Goes to" value={founder?.recipients.join(', ') || '…'} />
+        {!!founder?.cc?.length && <Row label="Copy (CC)" value={founder.cc.join(', ')} />}
         {founder && (
           <>
             <Row label="Day covered" value={founder.day.split('-').reverse().join('-')} />
@@ -244,7 +246,7 @@ const AdminEmailCheck: React.FC = () => {
             <strong>{founderResults.every((r) => r.ok) ? 'Report sent to everyone.' : 'The report did not reach everyone.'}</strong>
             {founderResults.map((r) => (
               <p className="ec-detail" key={r.to}>
-                <b>{r.to}</b>: {r.ok ? `sent through ${r.method === 'graph' ? 'Microsoft Graph' : 'SMTP'}, attached: ${r.attachments.join(', ')}` : `FAILED. ${r.error}`}
+                <b>{r.to}</b>{r.cc ? ' (CC)' : ''}: {r.ok ? `sent through ${r.method === 'graph' ? 'Microsoft Graph' : 'SMTP'}, attached: ${r.attachments.join(', ')}` : `FAILED. ${r.error}`}
               </p>
             ))}
             <p className="ec-detail">If it says sent but nothing arrived, look in Junk and the Microsoft 365 quarantine.</p>

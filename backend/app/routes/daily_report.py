@@ -26,7 +26,7 @@ async def preview(day: str | None = Query(None, max_length=10), current_admin: A
     data = await dr.collect(d)
     from app.config.settings import settings
     return {"day": d.isoformat(), "counts": {k: len(v) for k, v in data.items()}, "enabled": settings.daily_report_enabled,
-            "sends_at_ist": f"{settings.daily_report_hour:02d}:00", "recipients": dr.recipients()}
+            "sends_at_ist": f"{settings.daily_report_hour:02d}:00", "recipients": dr.recipients(), "cc": dr.cc_recipients()}
 
 
 @router.post("/test")

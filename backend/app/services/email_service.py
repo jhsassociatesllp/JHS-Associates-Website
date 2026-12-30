@@ -22,8 +22,10 @@ import logging
 import re
 import time
 from html import escape as esc
+from pathlib import Path
 import base64
 from email.mime.application import MIMEApplication
+from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
@@ -71,6 +73,16 @@ GRAPH_TIMEOUT = 30
 GRAPH_MAX_ATTACHMENT_BYTES = 2_800_000
 
 
+# ── Company logo in the letterhead ──────────────────────────
+# Sent inside each mail (not linked from the website), so it shows without "download pictures".
+LOGO_CID = "jhs-logo"
+LOGO_FILE = Path(__file__).resolve().parents[1] / "assets" / "email_logo.png"
+
+
+def _uses_logo(html_body: str) -> bool:
+    return f"cid:{LOGO_CID}" in html_body
+
+
 # ── Low‑level sender ────────────────────────────────────────
 # What went wrong with the most recent send (empty when it worked). Read by scripts/check_email.py.
 last_error: str = ""
@@ -99,15 +111,29 @@ def _is_send_as_denied(exc: Exception) -> bool:
 
 
 def _build_message(to_email: str, to_name: str, subject: str, html_body: str, extra_headers: dict | None,
-                   from_email: str, reply_to: str | None = None, attachments: list | None = None) -> MIMEMultipart:
-    message = MIMEMultipart("mixed" if attachments else "alternative")
+                   from_email: str, reply_to: str | None = None, attachments: list | None = None, cc: list | None = None) -> MIMEMultipart:
+    body = MIMEText(html_body, "html")
+    if _uses_logo(html_body):
+        body = MIMEMultipart("related")
+        body.attach(MIMEText(html_body, "html"))
+        image = MIMEImage(LOGO_FILE.read_bytes(), "png")
+        image.add_header("Content-ID", f"<{LOGO_CID}>")
+        image.add_header("Content-Disposition", "inline", filename="jhs-logo.png")
+        body.attach(image)
+    message = MIMEMultipart("mixed" if attachments else "related" if _uses_logo(html_body) else "alternative")
     message["From"] = f"{SENDER_NAME} <{from_email}>"
     safe_name = "".join(c for c in " ".join(str(to_name or "").split()) if c not in '<>"')[:100]
     message["To"] = f"{safe_name} <{to_email}>" if safe_name else to_email
+    if cc:
+        message["Cc"] = ", ".join(cc)   # the SMTP library also delivers to the addresses in this header
     message["Subject"] = " ".join(str(subject).split())[:200]   # no line breaks: blocks header injection
     if reply_to:
         message["Reply-To"] = reply_to
-    message.attach(MIMEText(html_body, "html"))
+    if _uses_logo(html_body) and not attachments:
+        for part in body.get_payload():   # the message is itself the "related" group: html + logo
+            message.attach(part)
+    else:
+        message.attach(body)
     for filename, data, mime in (attachments or []):
         part = MIMEApplication(data, _subtype=(mime.split("/", 1)[1] if "/" in mime else "octet-stream"))
         part.add_header("Content-Disposition", "attachment", filename=filename)
@@ -136,6 +162,7 @@ async def _send_via_smtp(
     html_body: str,
     extra_headers: dict | None = None,
     attachments: list | None = None,
+    cc: list | None = None,
 ) -> bool:
     """Send a single email via Outlook/Office 365 SMTP. Returns True on success.
 
@@ -151,7 +178,7 @@ async def _send_via_smtp(
 
     wanted_sender = SENDER_EMAIL or SMTP_USERNAME
     try:
-        await _smtp_send(_build_message(to_email, to_name, subject, html_body, extra_headers, wanted_sender, attachments=attachments))
+        await _smtp_send(_build_message(to_email, to_name, subject, html_body, extra_headers, wanted_sender, attachments=attachments, cc=cc))
         last_error = ""
         logger.info("Email sent -> %s  subject=%s", to_email, subject)
         return True
@@ -159,7 +186,7 @@ async def _send_via_smtp(
         if _is_send_as_denied(exc) and wanted_sender.lower() != SMTP_USERNAME.lower():
             logger.warning("Mail server refused From=%s; sending from %s instead (Reply-To %s)", wanted_sender, SMTP_USERNAME, wanted_sender)
             try:
-                await _smtp_send(_build_message(to_email, to_name, subject, html_body, extra_headers, SMTP_USERNAME, reply_to=wanted_sender, attachments=attachments))
+                await _smtp_send(_build_message(to_email, to_name, subject, html_body, extra_headers, SMTP_USERNAME, reply_to=wanted_sender, attachments=attachments, cc=cc))
                 last_error = ""
                 logger.info("Email sent -> %s  subject=%s (from login mailbox)", to_email, subject)
                 return True
@@ -241,17 +268,20 @@ async def _graph_post(token: str, payload: dict) -> tuple[int, str]:
     return resp.status_code, resp.text
 
 
-def _graph_payload(to_email: str, to_name: str, subject: str, html_body: str, extra_headers: dict | None, attachments: list | None = None) -> dict:
+def _graph_payload(to_email: str, to_name: str, subject: str, html_body: str, extra_headers: dict | None, attachments: list | None = None, cc: list | None = None) -> dict:
     safe_name = "".join(c for c in " ".join(str(to_name or "").split()) if c not in '<>"')[:100]
-    recipient = {"address": to_email}
-    if safe_name:
-        recipient["name"] = safe_name
+    to_list = _split_recipients(to_email) or [to_email]   # "a@x.com, b@y.com" = one mail to both
+    recipients = [{"address": a} for a in to_list]
+    if safe_name and len(recipients) == 1:
+        recipients[0]["name"] = safe_name
     message: dict = {
         "subject": " ".join(str(subject).split())[:200],   # no line breaks, same as the SMTP path
         "body": {"contentType": "HTML", "content": html_body},
-        "toRecipients": [{"emailAddress": recipient}],
+        "toRecipients": [{"emailAddress": r} for r in recipients],
         "from": {"emailAddress": {"address": GRAPH_SENDER, "name": SENDER_NAME}},
     }
+    if cc:
+        message["ccRecipients"] = [{"emailAddress": {"address": a}} for a in cc]
     headers = [{"name": k, "value": " ".join(str(v).split())[:250]} for k, v in (extra_headers or {}).items()]
     if headers:
         message["internetMessageHeaders"] = headers
@@ -261,6 +291,10 @@ def _graph_payload(to_email: str, to_name: str, subject: str, html_body: str, ex
              "contentBytes": base64.b64encode(data).decode("ascii")}
             for filename, data, mime in attachments
         ]
+    if _uses_logo(html_body):
+        message.setdefault("attachments", []).append(
+            {"@odata.type": "#microsoft.graph.fileAttachment", "name": "jhs-logo.png", "contentType": "image/png",
+             "contentBytes": base64.b64encode(LOGO_FILE.read_bytes()).decode("ascii"), "isInline": True, "contentId": LOGO_CID})
     return {"message": message, "saveToSentItems": True}
 
 
@@ -269,9 +303,9 @@ def _graph_can_carry(extra_headers: dict | None) -> bool:
     return all(str(k).lower().startswith("x-") for k in (extra_headers or {}))
 
 
-async def _send_via_graph(to_email: str, to_name: str, subject: str, html_body: str, extra_headers: dict | None = None, attachments: list | None = None) -> bool:
+async def _send_via_graph(to_email: str, to_name: str, subject: str, html_body: str, extra_headers: dict | None = None, attachments: list | None = None, cc: list | None = None) -> bool:
     """Send through Microsoft Graph. Returns True when Microsoft accepted it (HTTP 202); raises GraphError otherwise."""
-    payload = _graph_payload(to_email, to_name, subject, html_body, extra_headers, attachments)
+    payload = _graph_payload(to_email, to_name, subject, html_body, extra_headers, attachments, cc)
     try:
         token = await _graph_token()
         status, body = await _graph_post(token, payload)
@@ -327,22 +361,24 @@ async def _send_email_one(
     html_body: str,
     extra_headers: dict | None = None,
     attachments: list | None = None,
+    cc: list | None = None,
 ) -> bool:
-    """Send one email to one address: Microsoft Graph first, SMTP as the fallback. Returns True on success."""
+    """Send one email: Microsoft Graph first, SMTP as the fallback. Returns True on success."""
     global last_error, last_method
+    copy = {"cc": cc} if cc else {}
     graph_error = ""
     # Graph's simple send accepts about 4 MB in all (attachments grow by a third when encoded): bigger mail goes by SMTP
     small_enough = sum(len(a[1]) for a in (attachments or [])) <= GRAPH_MAX_ATTACHMENT_BYTES
     if _graph_configured() and _graph_can_carry(extra_headers) and small_enough:
         try:
-            await _send_via_graph(to_email, to_name, subject, html_body, extra_headers, attachments)
+            await _send_via_graph(to_email, to_name, subject, html_body, extra_headers, attachments, **copy)
             last_error, last_method = "", "graph"
             logger.info("Email sent (Graph) -> %s  subject=%s", to_email, subject)
             return True
         except GraphError as exc:
             graph_error = str(exc)
             logger.error("Graph send error -> %s: %s", to_email, graph_error)
-    smtp_ok = await _send_via_smtp(to_email, to_name, subject, html_body, extra_headers, attachments)
+    smtp_ok = await _send_via_smtp(to_email, to_name, subject, html_body, extra_headers, attachments, **copy)
     if smtp_ok:
         last_method = "smtp"
         if graph_error:
@@ -415,12 +451,8 @@ def _wrap_html(title: str, body_rows: str, phone: str = FIRM_PHONE) -> str:
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
               <tr>
                 <td style="padding:34px 36px 20px;">
-                  <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-                    <td style="border-left:5px solid {CRIMSON};padding-left:12px;">
-                      <div style="font-size:34px;line-height:34px;font-weight:800;letter-spacing:0.02em;color:{CRIMSON};">JHS</div>
-                      <div style="font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:{NAVY};padding-top:5px;">Chartered Accountants</div>
-                    </td>
-                  </tr></table>
+                  <img src="cid:{LOGO_CID}" width="280" height="61" alt="JHS &amp; Associates LLP, Chartered Accountants"
+                       style="display:block;border:0;width:280px;max-width:100%;height:auto;">
                 </td>
               </tr>
               <tr>

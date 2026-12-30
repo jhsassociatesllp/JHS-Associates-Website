@@ -171,7 +171,7 @@ def render_email(kind: str, title: str, summary: str, user_name: str, uid: str) 
       <a href="{esc(link, quote=True)}" style="display:inline-block;background:#0f2340;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 26px;border-radius:100px;">Read it now</a>
     </td></tr>
     <tr><td colspan="2" style="padding:0;line-height:1.7;color:#2b3445;">
-      Warm regards,<br><strong>JHS</strong>
+      Warm regards,<br><strong>JHS &amp; Associates LLP</strong>
     </td></tr>
     <tr><td colspan="2" style="padding:22px 0 0;font-size:12px;color:#8a93a3;line-height:1.6;">
       You are receiving this because you signed in to the JHS website with Google.

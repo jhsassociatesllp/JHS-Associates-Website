@@ -555,7 +555,7 @@ async def notify_hr_new_contact(data: dict) -> None:
           We have received your message and our team will get back to you shortly.<br><br>
           If your query is urgent, please feel free to call us directly.<br><br>
           Warm regards,<br>
-          <strong>JHS</strong>
+          <strong>JHS &amp; Associates LLP</strong>
         </td></tr>
         """,
     )
@@ -599,7 +599,7 @@ async def notify_hr_new_alumni(data: dict) -> None:
           We're delighted to stay connected with you!<br><br>
           Our team will review your details and reach out if there are any upcoming alumni events or opportunities.<br><br>
           Warm regards,<br>
-          <strong>JHS</strong>
+          <strong>JHS &amp; Associates LLP</strong>
         </td></tr>
         """,
         phone=HR_PHONE,
@@ -735,7 +735,7 @@ async def notify_hr_new_application(data: dict, job_title: str) -> None:
           If your profile matches our requirements, we will reach out to schedule the next steps.<br><br>
           We appreciate your interest in joining JHS and wish you all the best.<br><br>
           Warm regards,<br>
-          <strong>HR Team<br>JHS</strong>
+          <strong>HR Team<br>JHS &amp; Associates LLP</strong>
         </td></tr>
         """,
         phone=HR_PHONE,
@@ -791,7 +791,7 @@ async def notify_hr_new_appointment(data: dict) -> None:
           Our team will call you on <strong>+91 {esc(mobile)}</strong> shortly to confirm
           a convenient time for your appointment.<br><br>
           Warm regards,<br>
-          <strong>JHS</strong>
+          <strong>JHS &amp; Associates LLP</strong>
         </td></tr>
         """,
     )
@@ -839,7 +839,7 @@ async def notify_hr_new_consultation_request(data: dict) -> None:
           <strong>{esc(partner_name)}</strong> at <strong>JHS</strong>.<br><br>
           Our team will reach out to you on <strong>{esc(email)}</strong> shortly to confirm the schedule.<br><br>
           Warm regards,<br>
-          <strong>JHS</strong>
+          <strong>JHS &amp; Associates LLP</strong>
         </td></tr>
         """,
     )
@@ -879,7 +879,7 @@ async def notify_hr_new_proposal(data: dict) -> None:
           Thank you for reaching out to <strong>JHS</strong>{f" regarding <strong>{esc(subject_line)}</strong>" if data.get("user_id") else ""}.<br><br>
           Our team has received your request and will get back to you within one business day.<br><br>
           Warm regards,<br>
-          <strong>JHS</strong>
+          <strong>JHS &amp; Associates LLP</strong>
         </td></tr>
         """,
     )
@@ -910,7 +910,7 @@ async def send_user_welcome_email(user: dict) -> None:
           open roles, request a proposal and book appointments — all using this
           one sign-in.<br><br>
           Warm regards,<br>
-          <strong>JHS</strong>
+          <strong>JHS &amp; Associates LLP</strong>
         </td></tr>
         """,
     )
@@ -960,7 +960,7 @@ async def notify_event_registration(event: dict, name: str, email: str, referenc
         {rows}
         <tr><td colspan="2" style="padding:16px 0 0;line-height:1.7;color:#333;">
           Please keep this email — it has everything you need to join.<br><br>
-          Warm regards,<br><strong>JHS</strong>
+          Warm regards,<br><strong>JHS &amp; Associates LLP</strong>
         </td></tr>
         """,
     )

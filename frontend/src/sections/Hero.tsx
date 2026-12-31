@@ -215,6 +215,19 @@ export default function Hero() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
+  // Width / height of each card picture, so the card can lay itself out to suit its shape.
+  const [pictureShapes, setPictureShapes] = useState<Record<string, number>>({});
+  useEffect(() => {
+    cards.forEach((card) => {
+      const picture = new Image();
+      picture.onload = () => {
+        const shape = picture.naturalWidth / picture.naturalHeight;
+        setPictureShapes((known) => (known[card.image] === shape ? known : { ...known, [card.image]: shape }));
+      };
+      picture.src = card.image;
+    });
+  }, [cards]);
+
   // On desktop the top bar is a full-width strip, so the action buttons sit inside it.
   // Below 1100px they stay in the hero as before.
   const [barSlot, setBarSlot] = useState<HTMLElement | null>(null);
@@ -467,12 +480,20 @@ export default function Hero() {
     const isSide = position === "prev" || position === "next";
     const showContent = isCenter || isSide;
 
+    // Upright pictures fill the card. Wide ones are framed on a navy cover, and very narrow or
+    // nearly square ones are shown whole over the blurred copy. Until the shape is known, fill.
+    const shape = pictureShapes[card.image];
+    const fit = shape > 1.15 ? "wide" : shape < 0.64 || shape > 0.85 ? "whole" : "fill";
+
     return (
       <article
         key={card.id}
-        className={`hero__carousel-card hero__carousel-card--${position} ${gone ? `hero__carousel-card--gone hero__carousel-card--gone-${offset < 0 ? "l" : "r"}` : ""} ${isHovered && isCenter ? "hero__carousel-card--hovered" : ""
+        className={`hero__carousel-card hero__carousel-card--${position} hero__carousel-card--${fit} ${gone ? `hero__carousel-card--gone hero__carousel-card--gone-${offset < 0 ? "l" : "r"}` : ""} ${isHovered && isCenter ? "hero__carousel-card--hovered" : ""
           }`}
-        style={jumped ? { transition: "opacity 0.35s ease" } : undefined}
+        style={{
+          ...(jumped ? { transition: "opacity 0.35s ease" } : {}),
+          ...(fit === "wide" ? { "--picture-shape": shape } : {}),
+        } as React.CSSProperties}
         onClick={() => {
           if (!isCenter && !gone) jumpTo(index);
         }}
@@ -497,7 +518,7 @@ export default function Hero() {
           style={{ backgroundImage: `url(${card.image})` }}
         />
 
-        {/* the picture itself, shown whole */}
+        {/* the picture itself */}
         <div
           className="hero__carousel-card-bg"
           style={{ backgroundImage: `url(${card.image})` }}

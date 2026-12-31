@@ -233,7 +233,7 @@
   will-change: transform, opacity;
 }
 
-/* the picture is never cut; the blurred copy under it fills whatever space its shape leaves */
+/* blurred copy, seen only behind pictures that do not fill the card */
 .hero__carousel-card-blur {
   position: absolute;
   inset: -30px;
@@ -246,7 +246,7 @@
 .hero__carousel-card-bg {
   position: absolute;
   inset: 0;
-  background-size: contain;
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   transition: transform 0.5s ease;
@@ -1591,4 +1591,33 @@
 .hero__carousel-card-cta:focus-visible {
   outline: 3px solid rgba(30, 58, 95, 0.45);
   outline-offset: 3px;
+}
+
+/* =============================================
+   PICTURE SHAPES
+   ============================================= */
+.hero__carousel-card--whole .hero__carousel-card-bg {
+  background-size: contain;
+}
+
+/* wide picture: framed and uncut on a navy cover, with the usual title box underneath */
+.hero__carousel-card.hero__carousel-card--wide {
+  container-type: size;
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(214, 32, 73, 0.42), rgba(214, 32, 73, 0) 60%),
+    radial-gradient(90% 60% at 0% 55%, rgba(72, 126, 196, 0.35), rgba(72, 126, 196, 0) 70%),
+    linear-gradient(165deg, #1e3a5f 0%, #0d1f3a 100%);
+}
+
+.hero__carousel-card--wide .hero__carousel-card-blur {
+  display: none;
+}
+
+.hero__carousel-card--wide .hero__carousel-card-bg {
+  inset: auto 4cqw;
+  top: calc(33cqh - 92cqw / var(--picture-shape) / 2);
+  height: calc(92cqw / var(--picture-shape));
+  background-size: cover;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 18px 30px -10px rgba(0, 0, 0, 0.6);
 }

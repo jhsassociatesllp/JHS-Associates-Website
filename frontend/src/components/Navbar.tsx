@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { User, LogOut } from "lucide-react";
 import AccountMenu from "./common/AccountMenu";
 import "./Navbar.css";
-import { imageUrl } from '../utils/imageUrl'
+import { bundledUrl } from '../utils/imageUrl'
 import { useSiteAuth } from '../context/SiteAuthContext'
 
 // ─── Types ─────────────────────────────────────────────────────
@@ -370,9 +370,11 @@ const Navbar = () => {
 
           <a href="/" className="nb__brand" onClick={closeMenu}>
             <img
-              src={imageUrl('logo.webp')}
-              alt="JHS"
+              src={bundledUrl('jhs-associates-logo.webp')}
+              alt="JHS & Associates LLP, Chartered Accountants"
               className="nb__logo"
+              width={783}
+              height={142}
             />
           </a>
         </div>

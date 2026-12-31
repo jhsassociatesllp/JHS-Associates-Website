@@ -185,11 +185,35 @@
   text-decoration: none;
 }
 
+/* wide logo with the firm name, so it is sized by height for each screen width */
 .nb__logo {
-  height: 60px;
+  height: 28px;
   width: auto;
-  max-width: 350px;
+  flex-shrink: 0;
   object-fit: contain;
+}
+
+/* phones: less space around the logo, so it stays clear of the language button on the right */
+@media (max-width: 767px) {
+  .nb:not(.nb--open) {
+    padding: 0 12px;
+  }
+
+  .nb__left {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 374px) {
+  .nb__logo {
+    height: 22px;
+  }
+}
+
+@media (min-width: 768px) {
+  .nb__logo {
+    height: 44px;
+  }
 }
 
 /* @media (min-width: 768px) {
@@ -1160,7 +1184,7 @@ a.nb__account-logout {
   }
 
   .nb__logo {
-    height: 42px;
+    height: 36px;
   }
 
   .nb:not(.nb--open) .nb__burger {
@@ -1306,6 +1330,10 @@ a.nb__account-logout {
 }
 
 @media (min-width: 1500px) {
+  .nb__logo {
+    height: 44px;
+  }
+
   .nb__primary-link {
     font-size: 14px;
     padding: 10px 15px;
@@ -1314,5 +1342,70 @@ a.nb__account-logout {
   .nb__slot .hero__actions .hero__action-btn {
     padding: 0 22px;
     font-size: 12px;
+  }
+}
+
+/* narrow desktops: tighter menu and buttons so the wider logo is not squeezed */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .nb {
+    padding: 0 14px;
+  }
+
+  .nb__left {
+    gap: 10px;
+  }
+
+  .nb__logo {
+    height: 30px;
+  }
+
+  .nb__primary {
+    gap: 0;
+    margin-left: 8px;
+    padding-left: 8px;
+  }
+
+  .nb__primary-link {
+    font-size: 12.5px;
+    padding: 9px 6px;
+  }
+
+  .nb__slot .hero__actions {
+    gap: 6px;
+  }
+
+  .nb__slot .hero__actions .hero__action-btn {
+    padding: 0 10px;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .nb__slot .hero__actions .lang-switch__btn {
+    padding: 0 9px !important;
+    font-size: 10.5px !important;
+  }
+}
+
+/* phones: the signed-in button shows only the picture, so it does not run under the logo */
+@media (max-width: 600px) {
+  .nb-account-fixed .nb__account-btn .nb__account-name,
+  .nb__account--hero .nb__account-btn .nb__account-name {
+    display: none;
+  }
+
+  .nb-account-fixed .nb__account-btn,
+  .nb__account--hero .nb__account-btn {
+    padding: 4px 8px 4px 5px;
+  }
+
+  /* home page: language and account sit side by side here, so both are icons only when signed in */
+  .hero__actions .nb__account--hero .nb__account-chevron,
+  .hero__actions:has(.nb__account--hero) .lang-switch__code,
+  .hero__actions:has(.nb__account--hero) .lang-switch__btn svg + .lang-switch__code + svg {
+    display: none;
+  }
+
+  .hero__actions .nb__account--hero .nb__account-btn {
+    padding: 4px 5px;
   }
 }

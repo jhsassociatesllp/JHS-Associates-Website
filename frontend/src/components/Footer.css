@@ -164,7 +164,8 @@
 
 /* ── Brand column ──────────────────────────────────────── */
 .footer__brand-logo {
-  width: 90px;
+  width: 290px;
+  max-width: 100%;
   margin-bottom: 20px;
 }
 

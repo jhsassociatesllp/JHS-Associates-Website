@@ -1,7 +1,7 @@
 import './Footer.css'
 import { Link } from 'react-router-dom'
 import { MapPin, Mail, Phone } from 'lucide-react'
-import { imageUrl } from '../utils/imageUrl'
+import { bundledUrl } from '../utils/imageUrl'
 import LazyImage from './common/LazyImage'
 import { OPEN_COOKIE_SETTINGS } from './common/CookieConsent'
 import { CONTACT_EMAIL, CONTACT_PHONE, FIRM_ADDRESS, FIRM_CONTACT_ADDRESS, FIRM_DESIGNATION, FIRM_ESTABLISHED, FIRM_FRN, FIRM_LINE, FIRM_LLPIN, FIRM_NAME, SOCIAL_LINKS } from '../data/firm'
@@ -94,7 +94,7 @@ export default function Footer() {
           {/* Col 1 — Brand + Services */}
           <div className="footer__col footer__col--brand">
             <div className="footer__brand-logo">
-              <LazyImage src={imageUrl('logo.webp')} alt="JHS" />
+              <LazyImage src={bundledUrl('jhs-associates-logo.webp')} alt="JHS & Associates LLP, Chartered Accountants" />
             </div>
             <p className="footer__brand-desc">
               {FIRM_LINE}

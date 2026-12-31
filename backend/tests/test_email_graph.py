@@ -40,7 +40,7 @@ def setup(graph=True, graph_status=202, smtp_ok=True, token_error=None):
         log.append(("graph", token, payload))
         return graph_status, '{"error":{"code":"ErrorAccessDenied","message":"Access is denied."}}' if graph_status != 202 else ""
 
-    async def fake_smtp(to, name, subject, html, headers=None):
+    async def fake_smtp(to, name, subject, html, headers=None, *extra, **options):
         log.append("smtp")
         es.last_error = "" if smtp_ok else "smtp broke"
         return smtp_ok

@@ -67,7 +67,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pip-audit
-      - run: pip-audit -r backend/requirements.txt
+      # GHSA-rr9w-vmjp-9cg9: no fixed Pillow release yet, and this project does not use Pillow's ImageMath.
+      # Remove the --ignore-vuln line once a newer Pillow is released.
+      - run: >
+          pip-audit -r backend/requirements.txt
+          --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
   node-dependencies:
     name: Website, admin panel and chatbot library vulnerabilities

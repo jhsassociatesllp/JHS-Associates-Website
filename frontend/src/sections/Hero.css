@@ -233,11 +233,20 @@
   will-change: transform, opacity;
 }
 
-/* Background Image - Full Cover */
+/* the picture is never cut; the blurred copy under it fills whatever space its shape leaves */
+.hero__carousel-card-blur {
+  position: absolute;
+  inset: -30px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.75);
+  z-index: 0;
+}
+
 .hero__carousel-card-bg {
   position: absolute;
   inset: 0;
-  background-size: cover;
+  background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
   transition: transform 0.5s ease;
@@ -1247,14 +1256,14 @@
    ============================================= */
 @media (min-width: 901px) {
   .hero {
-    --hero-card-h: clamp(250px, calc(82vh - 240px), 520px);
+    --hero-card-h: clamp(250px, min(calc(76vh - 176px), 36vw), 540px);
     --hero-card-w: calc(var(--hero-card-h) * 0.7308);
     padding: 100px 48px 8px;   /* room for the button row above the heading */
   }
 
   .hero__header {
     margin-top: 0;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     gap: 5px;
   }
 
@@ -1363,11 +1372,6 @@
 /* wide windows: five cards in a row - the centre card, a smaller card each side and a smaller
    one beyond that - all sized from the card width, so they keep their spacing at any size. */
 @media (min-width: 1201px) {
-  .hero {
-    --hero-card-h: clamp(256px, min(calc(82vh - 232px), 25vw), 540px);
-    --hero-card-w: calc(var(--hero-card-h) * 0.86);
-  }
-
   .hero__carousel-card--prev2,
   .hero__carousel-card--next2 {
     opacity: 0.92;
@@ -1421,12 +1425,26 @@
    so the hero no longer needs room for a button row above the heading. */
 @media (min-width: 1100px) {
   .hero {
-    padding-top: 92px;
+    padding-top: 76px;
+    /* as tall as the window allows while the card, dots and arrows stay on the first screen */
+    --hero-card-h: clamp(256px, min(calc(76.4vh - 150px), 36vw), 560px);
   }
 
   /* while the events bar is showing, the top bar sits 42px lower, so the content does too */
   html[data-evm] .hero {
-    padding-top: 128px;
+    padding-top: 112px;
+    --hero-card-h: clamp(256px, min(calc(76.4vh - 186px), 36vw), 560px);
+  }
+}
+
+/* five cards in a row from here, so the width also limits the size */
+@media (min-width: 1201px) {
+  .hero {
+    --hero-card-h: clamp(256px, min(calc(76.4vh - 150px), 29vw), 560px);
+  }
+
+  html[data-evm] .hero {
+    --hero-card-h: clamp(256px, min(calc(76.4vh - 186px), 29vw), 560px);
   }
 }
 

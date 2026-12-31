@@ -490,7 +490,14 @@ export default function Hero() {
         }}
         tabIndex={isCenter ? 0 : -1}
       >
-        {/* Background Image - Full Cover */}
+        {/* soft blurred copy behind, so the whole picture can be shown without empty edges */}
+        <div
+          className="hero__carousel-card-blur"
+          aria-hidden="true"
+          style={{ backgroundImage: `url(${card.image})` }}
+        />
+
+        {/* the picture itself, shown whole */}
         <div
           className="hero__carousel-card-bg"
           style={{ backgroundImage: `url(${card.image})` }}

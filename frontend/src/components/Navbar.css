@@ -1253,7 +1253,8 @@ a.nb__account-logout {
     max-width: none;
     margin: 0;
     flex-wrap: nowrap;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
     animation: none;
   }
 
@@ -1275,23 +1276,47 @@ a.nb__account-logout {
   .nb__slot .hero__actions .lang-switch__btn,
   .nb__slot .hero__actions .nb__account--hero .nb__account-btn {
     box-sizing: border-box;
-    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
     line-height: 1;
   }
 
   .nb__slot .hero__actions .hero__action-btn {
-    padding: 0 18px;
-    font-size: 11.5px;
+    padding: 0 14px;
+    font-size: 10.5px;
     letter-spacing: 0.04em;
   }
 
   .nb__slot .hero__actions .lang-switch__btn {
-    padding: 0 13px !important;
-    font-size: 11.5px !important;
+    padding: 0 11px !important;
+    font-size: 10.5px !important;
+  }
+
+  .nb__slot .hero__actions .lang-switch__btn svg {
+    width: 13px;
+    height: 13px;
   }
 
   .nb__slot .hero__actions .nb__account--hero .nb__account-btn {
-    padding: 0 14px 0 5px;
+    padding: 0 10px 0 3px;
+    font-size: 10.5px;
+    gap: 6px;
+  }
+
+  .nb__slot .hero__actions .nb__account--hero .nb__account-avatar {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nb__slot .hero__actions .nb__account--hero .nb__account-avatar svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .nb__slot .hero__actions .nb__account--hero .nb__account-name {
+    max-width: 95px;
   }
 
   .nb--open .nb__primary,
@@ -1301,8 +1326,21 @@ a.nb__account-logout {
 
   /* signed-in account chip on inner pages: centred in the bar */
   .nb-account-fixed {
-    top: calc((var(--nb-h) - 38px) / 2 + var(--topbar-h, 0px));
+    top: calc((var(--nb-h) - 32px) / 2 + var(--topbar-h, 0px));
     right: 28px;
+  }
+
+  .nb-account-fixed .nb__account-btn {
+    box-sizing: border-box;
+    min-height: 32px;
+    height: 32px;
+    font-size: 10.5px;
+    padding: 0 10px 0 3px;
+  }
+
+  .nb-account-fixed .nb__account-avatar {
+    width: 24px;
+    height: 24px;
   }
 }
 
@@ -1325,7 +1363,7 @@ a.nb__account-logout {
   }
 
   .nb__slot .hero__actions .hero__action-btn {
-    padding: 0 13px;
+    padding: 0 11px;
   }
 }
 
@@ -1340,8 +1378,8 @@ a.nb__account-logout {
   }
 
   .nb__slot .hero__actions .hero__action-btn {
-    padding: 0 22px;
-    font-size: 12px;
+    padding: 0 16px;
+    font-size: 11px;
   }
 }
 
@@ -1376,13 +1414,13 @@ a.nb__account-logout {
 
   .nb__slot .hero__actions .hero__action-btn {
     padding: 0 10px;
-    font-size: 10.5px;
+    font-size: 10px;
     letter-spacing: 0.02em;
   }
 
   .nb__slot .hero__actions .lang-switch__btn {
-    padding: 0 9px !important;
-    font-size: 10.5px !important;
+    padding: 0 8px !important;
+    font-size: 10px !important;
   }
 }
 
